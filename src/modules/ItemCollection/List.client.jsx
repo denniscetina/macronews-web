@@ -34,11 +34,12 @@ export default function List({ items, showNumbering, imagePosition, accent, dark
 				const isActive = index === active;
 				const Tag = item.level;
 				// `mobile` under 768px, `desktop` from there up; each falls back to the other when the CMS sends only one.
-				const image = isActive ? (item.image.desktop ?? item.image.mobile) : null;
-				const imageMobile = isActive ? (item.image.mobile ?? item.image.desktop) : null;
+				// Always mounted so the opening can animate (grid rows, min-height and the image's opacity); hidden while inactive.
+				const image = item.image.desktop ?? item.image.mobile;
+				const imageMobile = item.image.mobile ?? item.image.desktop;
 				return (
 					<li key={`${index}-${item.title}`} style={{ boxShadow: `inset 0 -1px 0 0 ${line}` }}
-						className={`relative flex ${isActive ? "md:min-h-[220px]" : ""} ${left && image ? "md:pl-[371px]" : ""}`}>
+						className={`relative flex motion-safe:transition-[min-height] motion-safe:duration-300 ${isActive ? "md:min-h-[220px]" : "md:min-h-0"} ${left && image && isActive ? "md:pl-[371px]" : ""}`}>
 						{showNumbering ? (
 							<span
 								className="w-11 shrink-0 pb-6 pt-6 font-display text-sm/7 md:pb-8 md:pt-8"
@@ -62,7 +63,9 @@ export default function List({ items, showNumbering, imagePosition, accent, dark
 							{item.description ? (
 								<p className={`text-sm ${isActive ? "max-w-[703px] leading-[22px]" : "leading-5"} ${dark ? "text-white/70" : "text-[#555552]"}`}>{item.description}</p>
 							) : null}
-							{isActive && item.cta ? (
+							{item.cta ? (
+								<div className={`grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-300 ${isActive ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`} inert={!isActive}>
+									<div className="overflow-hidden">
 								<SiteLink
 									href={item.cta.href}
 									external={item.cta.external}
@@ -75,13 +78,15 @@ export default function List({ items, showNumbering, imagePosition, accent, dark
 										<path d="M5 12h14M12 5l7 7-7 7" />
 									</svg>
 								</SiteLink>
+									</div>
+								</div>
 							) : null}
-							{imageMobile ? (
+							{imageMobile && isActive ? (
 								<CmsImage image={imageMobile} alt={imageMobile.alt} width={IMAGE.width} height={IMAGE.height} className="mt-3 h-[180px] w-full max-w-[371px] object-contain object-left opacity-75 md:hidden" />
 							) : null}
 						</div>
 						{image ? (
-							<div className={`pointer-events-none absolute top-1/2 hidden -translate-y-1/2 md:block ${left ? "left-0" : "right-0"}`}>
+							<div aria-hidden={!isActive} className={`pointer-events-none absolute top-1/2 hidden -translate-y-1/2 motion-safe:transition-opacity motion-safe:duration-300 md:block ${isActive ? "opacity-100" : "opacity-0"} ${left ? "left-0" : "right-0"}`}>
 								<CmsImage image={image} alt={image.alt} width={IMAGE.width} height={IMAGE.height} className="h-[180px] w-[371px] object-contain object-right opacity-75" />
 							</div>
 						) : null}

@@ -477,16 +477,17 @@ function mapSidebarPost(raw) {
 	};
 }
 
-/** Location of the sidebar tree (`children` are its municipalities; `count` already includes theirs). */
-function mapLocation(raw) {
-	const item = asObject(raw);
-	return {
-		id: number(item.id, 0),
-		name: text(item.name),
-		url: resolveHref(item.url).href ?? "#",
-		count: number(item.count, 0),
-		children: asArray(item.children).map(mapLocation).filter((child) => child.name),
-	};
+/**
+ * Locations of the sidebar. The core sends a tree (a state brings its municipalities as `children`), the design draws one
+ * flat level of chips: the tree is flattened depth-first (the parent, then its municipalities).
+ */
+function mapLocations(raw) {
+	return asArray(raw).flatMap((entry) => {
+		const item = asObject(entry);
+		const name = text(item.name);
+		const own = name ? [{ id: number(item.id, 0), name, url: resolveHref(item.url).href ?? "#", count: number(item.count, 0) }] : [];
+		return [...own, ...mapLocations(item.children)];
+	});
 }
 
 /** Sidebar block of BlogListing: `latest`, `most_read`, `locations` or `ad`; unknown types are dropped. */
@@ -498,7 +499,7 @@ function mapSidebarBlock(raw) {
 		return items.length > 0 ? { type: block.type, title, items } : null;
 	}
 	if (block.type === "locations") {
-		const items = asArray(block.items).map(mapLocation).filter((item) => item.name);
+		const items = mapLocations(block.items);
 		return items.length > 0 ? { type: "locations", title, items } : null;
 	}
 	return block.type === "ad" ? { type: "ad", title, ads: mapAdSlot(block.ads) } : null;

@@ -21,23 +21,15 @@ function clock(iso) {
 }
 
 /** Sidebar card (Figma `Background+Border+Shadow`): 244px, radius 16, 1px #E5E5E5, 20/16 padding, 16px gap, 0 1px 2px 5% shadow. */
-/**
- * Locations as a tree (core 1.0.0: a state brings its municipalities as `children`). The design draws flat chips: the
- * children are the same chips nested under their parent with a left line (provisional, until design draws the tree).
- */
+/** Locations as one flat level of chips (the mapper already flattened the CMS tree). */
 function Places({ items }) {
 	return (
 		<ul className="flex flex-wrap gap-2">
 			{items.map((place) => (
-				<li key={place.id} className={place.children.length > 0 ? "w-full" : undefined}>
+				<li key={place.id}>
 					<SiteLink href={place.url} className="inline-block cursor-pointer rounded-full bg-[#a3a3a3]/20 px-3.5 py-2 text-xs/[15px] text-black hover:bg-[#a3a3a3]/35">
 						{place.name}
 					</SiteLink>
-					{place.children.length > 0 ? (
-						<div className="ml-3 mt-2 border-l border-[#e5e5e5] pl-3">
-							<Places items={place.children} />
-						</div>
-					) : null}
 				</li>
 			))}
 		</ul>
@@ -57,8 +49,8 @@ function Box({ title, children }) {
  * Posts list of a section page (CMS `BlogListing`; Figma `Category Page > Section\AHORA CERCA DE TI`, 1120px, 828px list +
  * 244px sidebar, 48px apart): the section title over a 1px line, an ad, the posts (an ad every 4) and "Cargar más".
  * The sidebar blocks follow the order the CMS sends: `latest` (time + title), `most_read` (numbered), `locations` (chips)
- * and `ad`. Not drawn in the design, so not built: the category `filters`, the `kicker` on each post and the children of
- * a location. Not in the core docs yet (dev-01 has not pushed it).
+ * and `ad`. Not drawn in the design, so not built: the category `filters`, the `kicker` on each post (locations are
+ * flattened to one level). Not in the core docs yet (dev-01 has not pushed it).
  * @param {{ data: ReturnType<typeof import("@/server/cms/mappers/sections").mapSections>[number]["data"], lang: string }} props
  */
 export default async function BlogListing({ data, lang }) {
