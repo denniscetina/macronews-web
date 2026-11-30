@@ -14,8 +14,10 @@ const VISITOR_HEADERS = {
 /**
  * News of the reader's location (`GET /news/nearby`). The CMS call leaves from the server and carries the
  * reader's location in its own headers, because a Cloudflare in front of the CMS would replace `cf-*` with ours.
- * Never cached: the answer depends on who asks.
- * @param {{ selectionCriteria: string, postsLimit: number, categories: number[], tags: number[], dateRange: string | null, lang: string | null, topics: boolean, topicsLimit: number }} params
+ * Never cached: the answer depends on who asks. When the reader's browser gave its position, `params.place` is the municipality it is
+ * in and replaces the IP location: the CMS gets Mexico, Quintana Roo and that municipality's public name as the city, which it
+ * resolves to that municipality (rules 1-4 of the core "Reglas de resolución"; the city name is compared with the terms).
+ * @param {{ selectionCriteria: string, postsLimit: number, categories: number[], tags: number[], dateRange: string | null, lang: string | null, topics: boolean, topicsLimit: number, place?: { name: string } | null }} params
  * @param {Headers} requestHeaders Headers of the reader's request
  * @returns {Promise<{ location: { name: string } | null, items: ReturnType<typeof mapNewsItem>[] } | null>}
  */
@@ -31,9 +33,15 @@ export async function getNearbyNews(params, requestHeaders) {
 	}
 
 	const headers = {};
-	for (const [name, sources] of Object.entries(VISITOR_HEADERS)) {
-		const value = sources.map((source) => requestHeaders.get(source)).find(Boolean);
-		if (value) headers[name] = value;
+	if (params.place) {
+		headers["X-MacroPress-Visitor-Country"] = "MX";
+		headers["X-MacroPress-Visitor-Region-Code"] = "ROO";
+		headers["X-MacroPress-Visitor-City"] = params.place.name;
+	} else {
+		for (const [name, sources] of Object.entries(VISITOR_HEADERS)) {
+			const value = sources.map((source) => requestHeaders.get(source)).find(Boolean);
+			if (value) headers[name] = value;
+		}
 	}
 
 	const raw = await cmsFetch(endpoints.newsNearby(query), { headers, noStore: true });

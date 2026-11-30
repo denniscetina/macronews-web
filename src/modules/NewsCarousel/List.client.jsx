@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { hasPlace, readSaved, subscribe } from "@/lib/browser-location";
 import SiteLink from "@/components/ui/SiteLink";
 import { NewsImage } from "./Cards";
 import CardMeta from "./CardMeta";
@@ -78,31 +79,55 @@ export default function List({ items: initialItems, nearby, notice, playback, ca
 	const [paused, setPaused] = useState(false);
 	const [reducedMotion, setReducedMotion] = useState(false);
 
+	// The reader's place from their browser (saved by the top bar weather after they accept the prompt): the news follow it instead of
+	// the IP location. It is read here, when the effect runs in the browser (not during render), so there is no extra request made
+	// before the saved place is known, and the list refreshes if they accept the prompt while the page is open.
 	useEffect(() => {
 		if (!nearby) {
 			return undefined;
 		}
-		const controller = new AbortController();
-		const query = new URLSearchParams({ selectionCriteria: nearby.selectionCriteria, postsLimit: String(nearby.postsLimit) });
-		if (nearby.categories.length) query.set("categories", nearby.categories.join(","));
-		if (nearby.tags.length) query.set("tags", nearby.tags.join(","));
-		if (nearby.dateRange) query.set("dateRange", nearby.dateRange);
-		if (nearby.lang) query.set("lang", nearby.lang);
-		if (nearby.topics) {
-			query.set("topics", "1");
-			query.set("topicsLimit", String(nearby.topicsLimit));
-		}
-		fetch(`/api/news/nearby?${query}`, { signal: controller.signal })
-			.then((response) => (response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`))))
-			.then((result) => {
-				setItems(result.items ?? []);
-				setTopics(result.topics ?? []);
-				setStatus("ready");
-			})
-			.catch((error) => {
-				if (error.name !== "AbortError") setStatus("ready");
-			});
-		return () => controller.abort();
+		let controller = new AbortController();
+		let lastKey = null;
+		const load = () => {
+			const saved = readSaved();
+			const key = hasPlace(saved) ? `${saved.lat},${saved.lon}` : "";
+			if (key === lastKey) {
+				return;
+			}
+			lastKey = key;
+			controller.abort();
+			controller = new AbortController();
+			const query = new URLSearchParams({ selectionCriteria: nearby.selectionCriteria, postsLimit: String(nearby.postsLimit) });
+			if (nearby.categories.length) query.set("categories", nearby.categories.join(","));
+			if (nearby.tags.length) query.set("tags", nearby.tags.join(","));
+			if (nearby.dateRange) query.set("dateRange", nearby.dateRange);
+			if (nearby.lang) query.set("lang", nearby.lang);
+			if (nearby.topics) {
+				query.set("topics", "1");
+				query.set("topicsLimit", String(nearby.topicsLimit));
+			}
+			if (key) {
+				const [lat, lon] = key.split(",");
+				query.set("lat", lat);
+				query.set("lon", lon);
+			}
+			fetch(`/api/news/nearby?${query}`, { signal: controller.signal })
+				.then((response) => (response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`))))
+				.then((result) => {
+					setItems(result.items ?? []);
+					setTopics(result.topics ?? []);
+					setStatus("ready");
+				})
+				.catch((error) => {
+					if (error.name !== "AbortError") setStatus("ready");
+				});
+		};
+		load();
+		const unsubscribe = subscribe(load);
+		return () => {
+			controller.abort();
+			unsubscribe();
+		};
 	}, [nearby]);
 
 	useEffect(() => {

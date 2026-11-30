@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getPlaceName } from "@/server/services/widgets/place";
+import { nearestMunicipality } from "@/lib/locations";
 import { getWeather } from "@/server/services/widgets/weather";
 
 /** Headers of the reader's request that carry the location (Cloudflare first, then Vercel). */
@@ -34,8 +34,9 @@ const round = (value) => Math.round(value * 100) / 100;
 
 /**
  * GET /api/weather: weather where the reader is, for the top bar.
- * - `?lat=&lon=`: the position the reader's browser gave (they accepted the permission prompt). Rounded to ~1 km, named with
- *   `getPlaceName` (`label` is "" when it cannot be named) and never stored.
+ * - `?lat=&lon=`: the position the reader's browser gave (they accepted the permission prompt). Rounded to ~1 km and named with the
+ *   municipality of Quintana Roo it is in (`lib/locations.js`, no third-party service); `label` is "" when it is elsewhere (the
+ *   client then says "Tu ubicación"). Nothing is stored.
  * - Without them: the city and coordinates the edge adds to the request (the fallback when the reader denies the permission).
  *   Without those either (local development, no proxy, the managed transform off) it answers the configured default city with
  *   `located: false`, so the bar still shows something.
@@ -48,9 +49,7 @@ export async function GET(request) {
 	if (validCoordinates(browserLatitude, browserLongitude)) {
 		const latitude = round(browserLatitude);
 		const longitude = round(browserLongitude);
-		const lang = /^[a-z]{2,3}$/.test(query.get("lang") ?? "") ? query.get("lang") : "es";
-		const label = await getPlaceName(latitude, longitude, lang);
-		const weather = await getWeather({ label, latitude, longitude });
+		const weather = await getWeather({ label: nearestMunicipality(latitude, longitude)?.name ?? "", latitude, longitude });
 		return NextResponse.json({ weather, located: Boolean(weather), source: "browser" }, { headers: { "Cache-Control": "private, no-store" } });
 	}
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { hasPlace, readSaved, save } from "@/lib/browser-location";
 
 function PinIcon() {
 	return (
@@ -13,34 +14,12 @@ function PinIcon() {
 
 const POSITION_OPTIONS = { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 };
 
-/** The reader's choice and place, kept in the browser so the permission is asked once and a reload does not ask or locate again. */
-const STORAGE_KEY = "macronews:browser-location";
 /** With the permission granted the position is refreshed (silently) after a day; without it, a saved place is used up to a week. */
 const REFRESH_MS = 24 * 60 * 60 * 1000;
 const KEEP_MS = 7 * 24 * 60 * 60 * 1000;
 
-function readSaved() {
-	try {
-		const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "null");
-		return saved && typeof saved === "object" ? saved : null;
-	} catch {
-		return null;
-	}
-}
-function save(value) {
-	try {
-		if (value) {
-			window.localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
-		} else {
-			window.localStorage.removeItem(STORAGE_KEY);
-		}
-	} catch {
-		// Storage blocked (private window): it just asks again next time.
-	}
-}
 /** Coordinates rounded to ~1 km: all that is kept, and all the server receives. */
 const round = (value) => Math.round(value * 100) / 100;
-const hasPlace = (saved) => Number.isFinite(saved?.lat) && Number.isFinite(saved?.lon);
 
 /**
  * Weather of the reader's location in the top bar. The page is cached (ISR) and the same for everyone, so the server
@@ -48,7 +27,8 @@ const hasPlace = (saved) => Number.isFinite(saved?.lat) && Number.isFinite(saved
  * position: it asks for it **once** (the permission prompt is the reader's choice) and keeps the answer in `localStorage` (the
  * place rounded to ~1 km, or that the reader said no), so a reload neither asks again nor locates again; `/api/weather?lat=&lon=`
  * answers the weather and the name of that place. While the permission is undecided, if the reader denies it, or without
- * geolocation, the place the edge detects from the IP (`/api/weather`) is shown, or the default city.
+ * geolocation, the place the edge detects from the IP (`/api/weather`) is shown, or the default city. The name is the municipality of
+ * Quintana Roo the position is in (`lib/locations.js`); elsewhere it says "Tu ubicación".
  * @param {{ initial: { label: string, temperature: number, condition: string }, conditions: Record<string, string>, label: string, yourLocation: string, lang: string }} props
  */
 export default function LocalWeather({ initial, conditions, label, yourLocation, lang }) {

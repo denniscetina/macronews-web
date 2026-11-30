@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { nearestMunicipality } from "@/lib/locations";
 import { getNearbyNews } from "@/server/services/news-nearby";
 
 const CRITERIA = ["latest", "featured", "random"];
@@ -6,7 +7,7 @@ const ids = (value) => String(value ?? "").split(",").map(Number).filter((id) =>
 
 /**
  * Public face of the CMS `news/nearby` endpoint for the browser, which must never hold the CMS key.
- * Validates the query, adds the reader's location headers and answers `private, no-store`.
+ * Validates the query, adds the reader's location (from the browser position when it comes, else from the IP headers) and answers `private, no-store`.
  */
 export async function GET(request) {
 	const query = request.nextUrl.searchParams;
@@ -20,6 +21,9 @@ export async function GET(request) {
 		lang: /^[a-z]{2,3}$/.test(query.get("lang") ?? "") ? query.get("lang") : null,
 		topics: query.get("topics") === "1",
 		topicsLimit: Math.min(10, Math.max(1, Number(query.get("topicsLimit")) || 6)),
+		// The reader's browser position (`lat`, `lon`), when they gave it: the municipality of Quintana Roo it is in. Elsewhere, or
+		// without a position, the location comes from the IP as before.
+		place: query.has("lat") && query.has("lon") ? nearestMunicipality(Number(query.get("lat")), Number(query.get("lon"))) : null,
 	};
 	try {
 		const result = await getNearbyNews(params, request.headers);
