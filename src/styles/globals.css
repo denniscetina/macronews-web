@@ -93,12 +93,24 @@ body {
 	}
 }
 
-/* HeroCarousel (Splide): 40px round arrows over the edges and 32x4px position bars under the text (Figma). */
-.hero-splide .splide__arrow {
+/* HeroCarousel (Splide): 40px round arrows and 32x4px position bars under the text (Figma). From 640px the arrows float over the edges; on
+   mobile they sit at the right end of the text, level with the button, and the bars are centered. */
+.hero-splide .splide__arrows {
 	position: absolute;
-	top: 50%;
+	right: 0;
+	/* Level with the button: the bars (4px) and their 24px margin sit under it. */
+	bottom: 1.75rem;
 	z-index: 1;
-	display: none;
+	display: flex;
+	gap: 0.5rem;
+	@media (min-width: 40rem) {
+		position: static;
+		display: contents;
+	}
+}
+.hero-splide .splide__arrow {
+	z-index: 1;
+	display: flex;
 	width: 2.5rem;
 	height: 2.5rem;
 	align-items: center;
@@ -108,10 +120,12 @@ body {
 	background: rgb(0 0 0 / 0.6);
 	backdrop-filter: blur(4px);
 	color: #fff;
-	transform: translateY(-50%);
+	cursor: pointer;
 	transition: background-color 0.2s;
 	@media (min-width: 40rem) {
-		display: flex;
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
 	}
 	&:hover {
 		background: #000;
@@ -121,17 +135,25 @@ body {
 	}
 }
 .hero-splide .splide__arrow--prev {
-	left: -2rem;
+	@media (min-width: 40rem) {
+		left: -2rem;
+	}
 }
 .hero-splide .splide__arrow--next {
-	right: -2rem;
+	@media (min-width: 40rem) {
+		right: -2rem;
+	}
 }
 .hero-splide .splide__pagination {
 	position: static;
 	display: flex;
-	justify-content: flex-start;
+	justify-content: center;
 	gap: 0.625rem;
-	margin: 2rem 0 0;
+	margin: 1.5rem 0 0;
+	@media (min-width: 40rem) {
+		justify-content: flex-start;
+		margin-top: 2rem;
+	}
 	padding: 0;
 	list-style: none;
 }

@@ -8,7 +8,7 @@ import TodayDate from "./TodayDate.client";
 const pesos = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });
 
 function Separator() {
-	return <span aria-hidden="true" className="hidden h-4 w-px bg-white/15 md:block" />;
+	return <span aria-hidden="true" className="hidden h-4 w-px bg-white/15 lg:block" />;
 }
 
 /** "USD/MXN: $19.82" (Figma: label Inter 500, rate semibold, both #A3A3A3). */
@@ -21,7 +21,7 @@ function Rate({ code, value }) {
 }
 
 /**
- * Black utility strip (33px). Left: weather of the reader's location (Open-Meteo; Cancún by default, see `LocalWeather`) and USD/EUR exchange rates (Banxico);
+ * Black utility strip (33px; on mobile, Figma: the weather on the left and the secondary link on the right, no date or exchange rates). Left: weather of the reader's location (Open-Meteo; Cancún by default, see `LocalWeather`) and USD/EUR exchange rates (Banxico);
  * a widget whose service is down is simply left out. Right: date, language switcher (only with 2+ languages)
  * and the `secondary_menu` links, highlighted in yellow ("Nuestros ojos").
  */
@@ -39,7 +39,7 @@ export default async function TopBar({ lang, menu, dictionary }) {
 					{rates?.eur ? <Rate code="EUR/MXN" value={rates.eur} /> : null}
 				</div>
 				<div className="ml-auto flex items-center gap-6">
-					<TodayDate lang={lang} />
+					<TodayDate lang={lang} className="hidden sm:block" />
 					<LanguageSwitcher lang={lang} label={layout.language} />
 					{menu.length > 0 ? (
 						<nav aria-label={layout.secondaryNav}>

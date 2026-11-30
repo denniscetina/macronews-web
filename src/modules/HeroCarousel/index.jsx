@@ -47,7 +47,7 @@ export default async function HeroCarousel({ data, lang }) {
 			className={`relative overflow-hidden ${dark ? "bg-primary text-white" : "bg-white text-ink"}`}
 		>
 			<BackgroundImage image={data.background.image} />
-			<div className="relative mx-auto w-full max-w-7xl px-4 md:px-12">
+			<div className="relative mx-auto w-full max-w-7xl px-8 sm:px-4 md:px-12">
 				<Slides slides={data.slides} dark={dark} navigation={data.navigation} playback={data.playback} labels={modules.carousel} />
 			</div>
 		</SectionFrame>

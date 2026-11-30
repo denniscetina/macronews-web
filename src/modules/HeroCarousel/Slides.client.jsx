@@ -30,7 +30,8 @@ function Chevron({ direction }) {
 
 /**
  * Hero slides with Splide: loop, autoplay (pauses on hover/focus; Splide also stops it with
- * prefers-reduced-motion), drag/swipe, arrows and position bars. Styles: `.hero-splide` in globals.css.
+ * prefers-reduced-motion), drag/swipe, arrows and position bars. On mobile (Figma, 390px) the arrows sit at the right of the
+ * text, level with the button, and the bars are centered under it. Styles: `.hero-splide` in globals.css.
  * Arrows and bars only exist with more than one slide.
  */
 export default function Slides({ slides, dark, navigation, playback, labels }) {
@@ -75,25 +76,25 @@ export default function Slides({ slides, dark, navigation, playback, labels }) {
 									{slide.kicker ? (
 										<div className="mb-4 flex items-center gap-3">
 											<span className={`rounded-[2px] px-3 py-1 text-xs font-black uppercase leading-4 tracking-[0.6px] ${kickerClass}`}>{slide.kicker}</span>
-											<span aria-hidden="true" className={`hidden h-0.5 w-12 sm:block ${dark ? "bg-accent" : "bg-primary"}`} />
+											<span aria-hidden="true" className={`h-0.5 w-12 ${dark ? "bg-accent" : "bg-primary"}`} />
 										</div>
 									) : null}
-									<h2 className="font-display text-4xl/9 font-black uppercase tracking-[-1.25px] text-balance md:text-[50px]/[50px]">{slide.title}</h2>
+									<h2 className="font-display text-2xl/8 font-black uppercase tracking-[-1px] text-balance sm:text-4xl/9 sm:tracking-[-1.25px] md:text-[50px]/[50px]">{slide.title}</h2>
 									{slide.description ? (
-										<p className={`mt-6 max-w-xl text-base/6 ${dark ? "text-[#e5e5e5]" : "text-muted"}`}>{slide.description}</p>
+										<p className={`mt-4 max-w-xl text-sm/5 sm:mt-6 sm:text-base/6 ${dark ? "text-[#e5e5e5]" : "text-muted"}`}>{slide.description}</p>
 									) : null}
 									{slide.cta ? (
 										<SiteLink
 											href={slide.cta.href}
 											external={slide.cta.external}
 											target={slide.cta.target ?? undefined}
-											className={`mt-8 inline-flex h-10 items-center px-5 text-sm/5 font-black uppercase tracking-[0.7px] transition ${buttonClass}`}
+											className={`mt-6 inline-flex h-10 items-center sm:mt-8 px-5 text-sm/5 font-black uppercase tracking-[0.7px] transition ${buttonClass}`}
 										>
 											{slide.cta.label || "Ver noticia"}
 										</SiteLink>
 									) : null}
 								</div>
-								<div className="relative order-1 aspect-[3/2] overflow-hidden rounded-xl shadow-2xl md:order-2">
+								<div className="relative order-1 aspect-[326/226] overflow-hidden rounded-2xl shadow-2xl sm:aspect-[3/2] sm:rounded-xl md:order-2">
 									<SlideImage image={slide.image} priority={index === 0} />
 								</div>
 							</article>
