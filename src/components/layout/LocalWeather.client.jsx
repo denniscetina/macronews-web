@@ -13,12 +13,42 @@ function PinIcon() {
 
 const POSITION_OPTIONS = { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 };
 
+/** The reader's choice and place, kept in the browser so the permission is asked once and a reload does not ask or locate again. */
+const STORAGE_KEY = "macronews:browser-location";
+/** With the permission granted the position is refreshed (silently) after a day; without it, a saved place is used up to a week. */
+const REFRESH_MS = 24 * 60 * 60 * 1000;
+const KEEP_MS = 7 * 24 * 60 * 60 * 1000;
+
+function readSaved() {
+	try {
+		const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "null");
+		return saved && typeof saved === "object" ? saved : null;
+	} catch {
+		return null;
+	}
+}
+function save(value) {
+	try {
+		if (value) {
+			window.localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+		} else {
+			window.localStorage.removeItem(STORAGE_KEY);
+		}
+	} catch {
+		// Storage blocked (private window): it just asks again next time.
+	}
+}
+/** Coordinates rounded to ~1 km: all that is kept, and all the server receives. */
+const round = (value) => Math.round(value * 100) / 100;
+const hasPlace = (saved) => Number.isFinite(saved?.lat) && Number.isFinite(saved?.lon);
+
 /**
  * Weather of the reader's location in the top bar. The page is cached (ISR) and the same for everyone, so the server
- * renders the default city (Cancún) only as a placeholder that keeps the width, invisible. The browser then asks for its
- * position (the permission prompt is the reader's choice) and `/api/weather?lat=&lon=` answers the weather and the name of
- * that place. While the permission is still undecided, or if the reader denies it or the browser has no geolocation, the place the
- * edge detects from the IP (`/api/weather`) is shown instead, or the default city when that is not available either.
+ * renders the default city (Cancún) only as a placeholder that keeps the width, invisible. The browser then uses the reader's
+ * position: it asks for it **once** (the permission prompt is the reader's choice) and keeps the answer in `localStorage` (the
+ * place rounded to ~1 km, or that the reader said no), so a reload neither asks again nor locates again; `/api/weather?lat=&lon=`
+ * answers the weather and the name of that place. While the permission is undecided, if the reader denies it, or without
+ * geolocation, the place the edge detects from the IP (`/api/weather`) is shown, or the default city.
  * @param {{ initial: { label: string, temperature: number, condition: string }, conditions: Record<string, string>, label: string, yourLocation: string, lang: string }} props
  */
 export default function LocalWeather({ initial, conditions, label, yourLocation, lang }) {
@@ -36,33 +66,61 @@ export default function LocalWeather({ initial, conditions, label, yourLocation,
 					}
 				});
 		const byIp = () => request("");
-		const byBrowser = () =>
+		const byPlace = (lat, lon) => request(`?${new URLSearchParams({ lat: String(lat), lon: String(lon), lang })}`);
+		/** Asks the browser for its position; saves it (or that the reader said no) and shows the weather there. */
+		const locate = ({ fallbackToIp }) =>
 			navigator.geolocation.getCurrentPosition(
-				({ coords }) => request(`?${new URLSearchParams({ lat: coords.latitude.toFixed(4), lon: coords.longitude.toFixed(4), lang })}`),
-				// Denied, unavailable or too slow: the place of the IP (when it was not already shown).
-				() => byIp(),
+				({ coords }) => {
+					const lat = round(coords.latitude);
+					const lon = round(coords.longitude);
+					save({ asked: true, lat, lon, at: Date.now() });
+					byPlace(lat, lon);
+				},
+				() => {
+					save({ asked: true, at: Date.now() });
+					if (fallbackToIp) {
+						byIp();
+					}
+				},
 				POSITION_OPTIONS,
 			);
 
+		const saved = readSaved();
+		const fresh = hasPlace(saved) && Date.now() - saved.at < KEEP_MS;
 		if (!("geolocation" in navigator)) {
 			byIp();
-		} else if (navigator.permissions?.query) {
+			return () => controller.abort();
+		}
+		const decide = (permission) => {
+			if (permission === "denied") {
+				// Said no (or revoked it): forget the place, keep the answer, use the IP.
+				save({ asked: true, at: Date.now() });
+				byIp();
+			} else if (permission === "granted") {
+				if (fresh && Date.now() - saved.at < REFRESH_MS) {
+					byPlace(saved.lat, saved.lon);
+				} else {
+					locate({ fallbackToIp: true });
+				}
+			} else if (fresh) {
+				// Undecided (or a browser that forgets): the saved place, without asking again.
+				byPlace(saved.lat, saved.lon);
+			} else if (saved?.asked) {
+				// Already asked once and no place came out of it: do not ask on every visit.
+				byIp();
+			} else {
+				// First time: show the IP place now and ask once; the answer replaces it if the reader accepts.
+				byIp();
+				locate({ fallbackToIp: false });
+			}
+		};
+		if (navigator.permissions?.query) {
 			navigator.permissions
 				.query({ name: "geolocation" })
-				.then((permission) => {
-					if (permission.state === "granted") {
-						byBrowser();
-					} else if (permission.state === "denied") {
-						byIp();
-					} else {
-						// Undecided: show the IP place now and ask; the answer replaces it if the reader accepts.
-						byIp();
-						navigator.geolocation.getCurrentPosition(({ coords }) => request(`?${new URLSearchParams({ lat: coords.latitude.toFixed(4), lon: coords.longitude.toFixed(4), lang })}`), () => {}, POSITION_OPTIONS);
-					}
-				})
-				.catch(byIp);
+				.then((permission) => decide(permission.state))
+				.catch(() => decide("prompt"));
 		} else {
-			byBrowser();
+			decide("prompt");
 		}
 		return () => controller.abort();
 	}, [initial, yourLocation, lang]);
