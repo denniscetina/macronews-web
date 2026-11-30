@@ -37,7 +37,7 @@ export default function Logo({ lang, name, logo, logoOnDark, size = "header", cl
 					className={`size-8 object-contain sm:size-10 ${logoOnDark ? "" : "rounded-full bg-white p-0.5"}`}
 				/>
 			) : null}
-			<span className="font-brand text-2xl font-bold sm:text-[2rem] uppercase leading-none tracking-[-0.075em]">{name}</span>
+			<span className="font-brand text-2xl font-bold sm:text-[2rem] uppercase leading-none tracking-[-0.075em] max-md:font-display max-md:font-extrabold max-md:tracking-[-1.3px]">{name}</span>
 		</Link>
 	);
 }

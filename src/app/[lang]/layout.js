@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
-import { Inter, Montserrat } from "next/font/google";
+import { Inter, Montserrat, Space_Grotesk, Work_Sans } from "next/font/google";
 import "@/styles/globals.css";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import NavGrid from "@/components/layout/NavGrid";
 import TopBar from "@/components/layout/TopBar";
 import { getEnv, isProduction } from "@/config/env";
 import { isLocale, SITE_NAME } from "@/config/site";
@@ -14,6 +15,9 @@ import { getSite } from "@/server/services/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat", display: "swap" });
+// Mobile design (Figma "Editorial móvil"): Space Grotesk for the utility bar, nav and labels, Work Sans for the copy.
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-space-grotesk", display: "swap" });
+const workSans = Work_Sans({ subsets: ["latin"], weight: ["400"], variable: "--font-work-sans", display: "swap" });
 
 const toUrl = (value) => {
 	try {
@@ -58,7 +62,7 @@ export default async function RootLayout({ children, params }) {
 	const tokens = site ? designTokensCss(site.design) : "";
 
 	return (
-		<html lang={lang} className={`${inter.variable} ${montserrat.variable}`}>
+		<html lang={lang} className={`${inter.variable} ${montserrat.variable} ${spaceGrotesk.variable} ${workSans.variable}`}>
 			<head>{tokens ? <style id="cms-design-tokens" dangerouslySetInnerHTML={{ __html: tokens }} /> : null}</head>
 			<body className="flex min-h-screen flex-col">
 				<a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-3">
@@ -74,6 +78,7 @@ export default async function RootLayout({ children, params }) {
 					regions={regionsMenu}
 					dictionary={dictionary}
 				/>
+				<NavGrid items={mainMenu} label={dictionary.layout.mainNav} />
 				<main id="main" className="flex-1">
 					{children}
 				</main>
