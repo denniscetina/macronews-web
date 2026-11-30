@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { hasPlace, readSaved, subscribe } from "@/lib/browser-location";
 import SiteLink from "@/components/ui/SiteLink";
 import EmptyState from "@/components/ui/EmptyState";
+import PlayBadge from "@/components/ui/PlayBadge";
 import { NewsImage } from "./Cards";
 import CardMeta from "./CardMeta";
 import Topics from "./Topics";
@@ -204,6 +205,7 @@ export default function List({ items: initialItems, nearby, notice, playback, ca
 					<figure>
 						<SiteLink href={current.url} className="relative block aspect-[689/474] overflow-hidden rounded-2xl bg-neutral-100 shadow-[0_2px_4px_-2px_rgba(0,0,0,0.1),0_4px_6px_-1px_rgba(0,0,0,0.1)]">
 							<NewsImage key={current.id} image={current.image} sizes="(min-width: 1280px) 689px, 100vw" />
+						{current.format === "reel" ? <PlayBadge label={labels.reel} /> : null}
 							{card.showCategory && current.kicker ? (
 								<span className="absolute left-4 top-4 rounded-full bg-primary px-3 py-1 text-[11px]/4 font-bold uppercase tracking-[0.55px] text-white">{current.kicker}</span>
 							) : null}

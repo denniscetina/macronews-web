@@ -5,6 +5,8 @@
 		"secondaryNav": "Navegación secundaria",
 		"legalNav": "Enlaces legales",
 		"openMenu": "Menú",
+		"menuSections": "Secciones",
+		"menuRegions": "Regiones",
 		"closeMenu": "Cerrar",
 		"language": "Idioma",
 		"contact": "Contacto",
@@ -54,6 +56,7 @@
 		},
 		"news": {
 			"readingTime": "{n} min de lectura",
+			"reel": "Reel",
 			"by": "Por {name}",
 			"readMore": "Leer más",
 			"adLabel": "Publicidad",

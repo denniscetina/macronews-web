@@ -128,6 +128,8 @@ export function mapNewsItem(raw) {
 		author: text(item.author),
 		readingTime: number(item.readingTime, 0),
 		publishedAt: text(item.publishedAt) || null,
+		// `reel` for a news that is a video reel: listings and carousels mark it so it is not taken for a text news.
+		format: item.format === "reel" ? "reel" : "standard",
 	};
 }
 

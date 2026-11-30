@@ -68,6 +68,7 @@ export default async function RootLayout({ children, params }) {
 					logo={site?.brand.logoLight ?? null}
 					logoOnDark={site?.brand.logoDark ?? null}
 					menu={getMenu(site, lang, "main")}
+					regions={getMenu(site, lang, "footerSecondary")}
 					dictionary={dictionary}
 				/>
 				<main id="main" className="flex-1">

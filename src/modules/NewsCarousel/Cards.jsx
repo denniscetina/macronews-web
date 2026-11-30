@@ -1,5 +1,6 @@
 import Image from "next/image";
 import SiteLink from "@/components/ui/SiteLink";
+import PlayBadge from "@/components/ui/PlayBadge";
 import CardMeta from "./CardMeta";
 
 /** Featured image of a news item, covering its box; posts without one get a brand gradient. */
@@ -26,6 +27,7 @@ export function CompactCard({ item, card, labels, lang }) {
 		>
 			<NewsImage image={item.image} sizes="(min-width: 1280px) 290px, (min-width: 768px) 33vw, 80vw" className="transition duration-300 ease-out group-hover:scale-105" />
 			<div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+			{item.format === "reel" ? <PlayBadge label={labels.reel} /> : null}
 			{card.showCategory && item.kicker ? (
 				<span className="absolute left-3 top-3 rounded-[2px] bg-burgundy px-2 py-0.5 text-[9px]/[13.5px] font-extrabold uppercase tracking-[0.45px] text-surface">
 					{item.kicker}
@@ -51,6 +53,7 @@ export function StoryCard({ item, card, labels, lang }) {
 		<article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] outline outline-1 -outline-offset-1 outline-neutral-200">
 			<SiteLink href={item.url} className="group relative block aspect-[4/3] shrink-0 overflow-hidden bg-charcoal">
 				<NewsImage image={item.image} sizes="(min-width: 1280px) 290px, (min-width: 768px) 33vw, 80vw" className="transition duration-300 ease-out group-hover:scale-105" />
+				{item.format === "reel" ? <PlayBadge label={labels.reel} /> : null}
 				{card.showCategory && item.kicker ? (
 					<span className="absolute left-3 top-3 rounded-full bg-[#7f0000] px-2.5 py-1 text-[11px]/[14px] font-bold uppercase tracking-[0.55px] text-white">{item.kicker}</span>
 				) : null}
@@ -98,6 +101,7 @@ export function CategoryCard({ item, card, lang, labels }) {
 		<article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] outline outline-1 -outline-offset-1 outline-neutral-200">
 			<SiteLink href={item.url} className="group relative block aspect-[4/3] shrink-0 overflow-hidden bg-charcoal">
 				<NewsImage image={item.image} sizes="(min-width: 1280px) 262px, (min-width: 768px) 33vw, 80vw" className="transition duration-300 ease-out group-hover:scale-105" />
+				{item.format === "reel" ? <PlayBadge label={labels.reel} /> : null}
 				{card.showCategory && item.kicker ? (
 					<span className="absolute left-3 top-3 rounded-full bg-macro-red px-2.5 py-1 text-[11px]/[14px] font-bold uppercase tracking-[0.88px] text-white">{item.kicker}</span>
 				) : null}

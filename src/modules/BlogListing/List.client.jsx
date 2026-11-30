@@ -4,6 +4,7 @@ import { Fragment, useState } from "react";
 import Image from "next/image";
 import AdSlot from "@/components/ui/AdSlot";
 import EmptyState from "@/components/ui/EmptyState";
+import PlayBadge from "@/components/ui/PlayBadge";
 import SiteLink from "@/components/ui/SiteLink";
 import CardMeta from "@/modules/NewsCarousel/CardMeta";
 
@@ -21,6 +22,7 @@ function Post({ item, card, labels, newsLabels, lang }) {
 		<SiteLink href={item.url} className="group flex flex-col gap-4 md:flex-row md:gap-6">
 			<div className="relative aspect-[220/158] w-full shrink-0 overflow-hidden bg-[#e5e5e5] md:h-[158px] md:w-[220px]">
 				{item.image ? <Image src={item.image.url} alt="" fill sizes="(min-width: 768px) 220px, 100vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" /> : null}
+				{item.format === "reel" ? <PlayBadge label={newsLabels.reel} /> : null}
 			</div>
 			<div className="flex min-w-0 flex-1 flex-col gap-2 md:py-2">
 				<h3 className="font-display text-sm/5 font-medium text-[#171717] group-hover:text-primary">{item.title}</h3>
