@@ -6,7 +6,7 @@ import SiteLink from "@/components/ui/SiteLink";
 
 function Arrow() {
 	return (
-		<svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 shrink-0 fill-none stroke-current opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 lg:size-8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+		<svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 shrink-0 fill-none stroke-current opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
 			<path d="M5 12h14M13 6l6 6-6 6" />
 		</svg>
 	);
@@ -14,7 +14,7 @@ function Arrow() {
 
 /**
  * Full menu (Figma `Full Menu - Default` and `Home - Menu Open`): a full screen layer with two tabs, SECCIONES and REGIONES, a
- * close button and one big list (Montserrat 900 capitals, 40/68 on desktop and 28/54 on mobile) where the hovered or focused item turns
+ * close button (tabs Inter 700 14/28, the inactive one at 70%; measured from the Figma properties) and one big list (Montserrat 900 capitals, -1px: 36/60 on desktop and 24/40 on mobile, 8px apart; #F8F8F7) where the hovered or focused item turns
  * yellow with an arrow. The same button (the 32px hamburger of the desktop header) opens it on every screen. SECCIONES are all the items of
  * the CMS main menu (the header only shows the first six) and REGIONES the secondary footer menu (the cities, Quintana Roo, México and
  * Internacional). The design has a photo of the section behind the list on some variants; there is no image per menu item in the CMS,
@@ -94,7 +94,7 @@ export default function FullMenu({ sections, regions, labels }) {
 				aria-modal="true"
 				aria-label={labels.nav}
 				hidden={!open}
-				className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#82001f] text-white lg:bg-gradient-to-r lg:from-[#7a0021] lg:via-[#4a0014] lg:to-[#1a0008]"
+				className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#82001f] text-macro-white lg:bg-gradient-to-r lg:from-[#7a0021] lg:via-[#4a0014] lg:to-[#1a0008]"
 			>
 				<div className="container-site flex h-[79px] shrink-0 items-center justify-between gap-6 pt-2">
 					<div role="tablist" className="flex items-center gap-6 lg:ml-auto lg:mr-4">
@@ -107,7 +107,7 @@ export default function FullMenu({ sections, regions, labels }) {
 									role="tab"
 									aria-selected={active}
 									onClick={() => setTab(entry.key)}
-									className={`cursor-pointer border-b-2 pb-1 text-base/6 font-semibold uppercase tracking-[0.5px] transition-colors ${active ? "border-white text-white" : "border-transparent text-white/60 hover:text-white"}`}
+									className={`cursor-pointer border-b-2 text-sm/7 font-bold uppercase transition-opacity ${active ? "border-macro-white" : "border-transparent opacity-70 hover:opacity-100"}`}
 								>
 									{entry.label}
 								</button>
@@ -121,14 +121,14 @@ export default function FullMenu({ sections, regions, labels }) {
 					</button>
 				</div>
 				<nav aria-label={current.label} role="tabpanel" className="container-site flex-1 pb-12 pt-4 lg:pt-8">
-					<ul className="flex flex-col">
+					<ul className="flex flex-col gap-2">
 						{current.items.map((item, index) => (
 							<li key={item.id ?? index}>
 								<SiteLink
 									href={item.href}
 									external={item.external}
 									target={item.target ?? undefined}
-									className="group inline-flex cursor-pointer items-center gap-4 font-display text-[28px]/[54px] font-black uppercase tracking-[-0.5px] transition-colors hover:text-yellow focus-visible:text-yellow focus-visible:outline-none lg:text-[40px]/[68px]"
+									className="group inline-flex cursor-pointer items-center gap-4 font-display text-2xl/10 font-black uppercase tracking-[-1px] transition-colors hover:text-yellow focus-visible:text-yellow focus-visible:outline-none lg:text-4xl/[60px]"
 								>
 									{item.label}
 									<Arrow />

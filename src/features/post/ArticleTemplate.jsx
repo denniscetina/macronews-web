@@ -95,7 +95,7 @@ export default async function ArticleTemplate({ post, site, lang }) {
 			</div>
 			<div className="mx-auto flex w-full max-w-[792px] flex-col gap-4 px-4 py-8 md:py-12">
 				{category?.name ? (
-					<SiteLink href={`/${category.slug}/`} className="cursor-pointer self-start rounded-full bg-macro-red px-2.5 py-1 text-[11px]/[14px] font-bold uppercase tracking-[0.88px] text-white transition hover:opacity-90">
+					<SiteLink href={`/${category.slug}/`} className="cursor-pointer self-start rounded bg-[#fef2f2] px-2 py-0.5 font-display text-[11px]/4 font-semibold text-burgundy transition hover:opacity-80">
 						{category.name}
 					</SiteLink>
 				) : null}
@@ -105,11 +105,11 @@ export default async function ArticleTemplate({ post, site, lang }) {
 					</div>
 				) : null}
 				<h1 className="font-display text-2xl/8 font-extrabold text-[#171717] text-balance">{article.title}</h1>
-				{article.excerpt ? <p className="text-sm/[22px] text-[#171717]">{article.excerpt}</p> : null}
+				{article.excerpt ? <p className="border-b border-[#e5e5e5] pb-6 text-sm/[22px] text-[#171717]">{article.excerpt}</p> : null}
 				{article.author.name || date || article.readingTime ? (
-					<div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border-t border-[#e5e5e5] pt-3 text-[11px]/4 text-[#737373]">
+					<div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 pb-4 pt-2 text-[11px]/4 text-[#737373]">
 						<div className="flex flex-col gap-0.5">
-							{article.author.name ? <p className="text-[13px]/[18px] font-semibold text-[#171717]">{labels.by.replace("{name}", article.author.name)}</p> : null}
+							{article.author.name ? <p className="text-sm/5 font-bold text-[#171717]">{labels.by.replace("{name}", article.author.name)}</p> : null}
 							{article.location ? <p>{article.location}</p> : null}
 						</div>
 						<p className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -119,7 +119,7 @@ export default async function ArticleTemplate({ post, site, lang }) {
 									{modules.news.readingTime.replace("{n}", String(article.readingTime))}
 								</span>
 							) : null}
-							{article.readingTime && date ? <span aria-hidden="true">·</span> : null}
+							{article.readingTime && date ? <span aria-hidden="true" className="text-[#d4d4d4]">·</span> : null}
 							{date ? <time dateTime={article.publishedAt}>{date}</time> : null}
 						</p>
 					</div>
@@ -128,9 +128,9 @@ export default async function ArticleTemplate({ post, site, lang }) {
 					<ShareBar url={url} title={article.title} labels={labels.share} />
 				</div>
 				<Summary items={article.summary} title={labels.summary} />
-				{article.blocks.map(renderBlock)}
+				<div className="flex flex-col gap-4 border-b border-[#e5e5e5] pb-6 pt-3 empty:hidden">{article.blocks.map(renderBlock)}</div>
 				{article.tags.length > 0 ? (
-					<div className="flex flex-col gap-3 border-t border-[#e5e5e5] pb-4 pt-6">
+					<div className="flex flex-col gap-3 pb-4 pt-2">
 						<p className="text-[11px]/4 font-semibold uppercase tracking-[1.1px] text-[#737373]">{labels.tags}</p>
 						<ul className="flex flex-wrap gap-2">
 							{article.tags.map((tag) => (

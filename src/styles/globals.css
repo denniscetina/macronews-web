@@ -163,7 +163,8 @@ body {
 	height: 0.25rem;
 	padding: 0;
 	border: 0;
-	background: var(--color-gray);
+	border-radius: 9999px;
+	background: rgb(255 255 255 / 0.4);
 	transition: background-color 0.2s;
 	cursor: pointer;
 	&.is-active {
@@ -279,6 +280,10 @@ body {
 .site-header-bar {
 	height: 79px;
 	transition: height 0.3s ease-out;
+	/* Figma mobile `MainHeader`: 16px padding around a 60px row. */
+	@media (max-width: 63.999rem) {
+		height: 92px;
+	}
 }
 .site-nav-item {
 	font-size: 0.75rem;
@@ -296,7 +301,10 @@ body {
 	}
 }
 body:not(:has([data-header-overlay])) main {
-	padding-top: 79px;
+	padding-top: 92px;
+	@media (min-width: 64rem) {
+		padding-top: 79px;
+	}
 }
 body:has([data-header-overlay]) .site-header:not([data-scrolled]) {
 	background: transparent;

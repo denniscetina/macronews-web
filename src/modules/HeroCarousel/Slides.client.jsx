@@ -79,7 +79,7 @@ export default function Slides({ slides, dark, navigation, playback, labels }) {
 											<span aria-hidden="true" className={`h-0.5 w-12 ${dark ? "bg-accent" : "bg-primary"}`} />
 										</div>
 									) : null}
-									<h2 className="font-display text-2xl/8 font-black uppercase tracking-[-1px] text-balance sm:text-4xl/9 sm:tracking-[-1.25px] md:text-[50px]/[50px]">{slide.title}</h2>
+									<h2 className="font-display text-2xl/8 font-black uppercase tracking-[-1.25px] text-balance sm:text-4xl/9 md:text-[50px]/[50px]">{slide.title}</h2>
 									{slide.description ? (
 										<p className={`mt-4 max-w-xl text-sm/5 sm:mt-6 sm:text-base/6 ${dark ? "text-[#e5e5e5]" : "text-muted"}`}>{slide.description}</p>
 									) : null}
@@ -88,7 +88,7 @@ export default function Slides({ slides, dark, navigation, playback, labels }) {
 											href={slide.cta.href}
 											external={slide.cta.external}
 											target={slide.cta.target ?? undefined}
-											className={`mt-6 inline-flex h-10 items-center sm:mt-8 px-5 text-sm/5 font-black uppercase tracking-[0.7px] transition ${buttonClass}`}
+											className={`mt-6 inline-flex h-10 items-center rounded-[2px] px-5 text-sm/5 font-black uppercase tracking-[0.7px] shadow-[0_4px_6px_-4px_rgba(0,0,0,0.1),0_10px_15px_-3px_rgba(0,0,0,0.1)] transition sm:mt-8 ${buttonClass}`}
 										>
 											{slide.cta.label || "Ver noticia"}
 										</SiteLink>

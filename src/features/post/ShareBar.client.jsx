@@ -11,7 +11,7 @@ const ICONS = {
 };
 
 /**
- * "Share" of a post (Figma `Single Post`): a vertical pill with WhatsApp, X, Facebook and copy link (the design adds a
+ * "Share" of a post (Figma `Share Widget`, measured from its properties: 54px pill, 1px #E5E5E5 border, no shadow, 8px padding, 10px between its parts, 36px buttons, 16/14px icons, label Space Grotesk 700 9/13.5 +0.9px #A3A3A3): a vertical pill with WhatsApp, X, Facebook and copy link (the design adds a
  * bookmark: there is no account or saved list to back it, so it is left out). Each network opens its own share window with
  * the post's title and canonical URL; the copy button uses the clipboard and says so. On wide screens it sits in the left
  * gutter and follows the reader (`sticky`); below that it is a row under the title (not designed: provisional).
@@ -34,17 +34,17 @@ export default function ShareBar({ url, title, labels }) {
 		}
 	};
 	return (
-		<div role="group" aria-label={labels.label} className="flex items-center gap-2 xl:flex-col xl:gap-3 xl:rounded-full xl:bg-white xl:px-1.5 xl:py-4 xl:shadow-[0_4px_16px_rgba(0,0,0,0.12)]">
-			<span className="text-[8px]/3 font-bold uppercase tracking-[0.8px] text-[#a3a3a3]">{labels.label}</span>
+		<div role="group" aria-label={labels.label} className="flex items-center gap-2 xl:flex-col xl:gap-[10px] xl:rounded-full xl:border xl:border-[#e5e5e5] xl:bg-white xl:p-2">
+			<span className="text-[9px]/[13.5px] font-bold uppercase tracking-[0.9px] text-[#a3a3a3]">{labels.label}</span>
 			{links.map(({ key, href, className }) => (
 				<a key={key} href={href} target="_blank" rel="noopener noreferrer" aria-label={labels[key]} className={`${BUTTON} ${className}`}>
-					<svg viewBox="0 0 24 24" aria-hidden="true" className="size-[18px] fill-current">
+					<svg viewBox="0 0 24 24" aria-hidden="true" className={`fill-current ${key === "x" ? "size-3.5" : "size-4"}`}>
 						{ICONS[key]}
 					</svg>
 				</a>
 			))}
-			<button type="button" onClick={copy} aria-label={labels.copy} className={`${BUTTON} bg-[#f0f0f0] text-[#404040] hover:bg-[#e5e5e5]`}>
-				<svg viewBox="0 0 24 24" aria-hidden="true" className="size-[18px] fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+			<button type="button" onClick={copy} aria-label={labels.copy} className={`${BUTTON} bg-[#f0f0f0] text-[#262626] hover:bg-[#e5e5e5]`}>
+				<svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
 					<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" />
 				</svg>
 			</button>

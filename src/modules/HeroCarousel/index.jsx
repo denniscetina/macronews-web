@@ -8,7 +8,7 @@ const DEFAULTS = {
 	padding: {
 		// Figma hero section: 160px above (the overlay header lives in it), 32px below. See `.site-header` in globals.css.
 		desktop: { top: "10rem", right: "0", bottom: "2rem", left: "0" },
-		mobile: { top: "7rem", right: "0", bottom: "1.5rem", left: "0" },
+		mobile: { top: "7.75rem", right: "0", bottom: "2rem", left: "0" },
 	},
 };
 
