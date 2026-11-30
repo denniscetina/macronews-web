@@ -1,4 +1,5 @@
 import AdSlot from "@/components/ui/AdSlot";
+import EmptyState from "@/components/ui/EmptyState";
 import Topics from "./Topics";
 import SectionFrame from "@/components/ui/SectionFrame";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -44,9 +45,9 @@ export default async function NewsCarousel({ data, lang, context }) {
 	const dark = data.theme === "dark";
 	const isList = data.layoutVariant === "list";
 	const category = data.layoutVariant === "cards" && context?.isHome === false;
-	if (!isList && data.items.length === 0) {
-		return null;
-	}
+	// No news: the section keeps its frame and heading and shows the "no news" placeholder (the list variant asks the CMS at run time
+	// and shows it itself).
+	const empty = !isList && data.items.length === 0;
 	return (
 		<SectionFrame
 			spacing={data.spacing}
@@ -62,8 +63,10 @@ export default async function NewsCarousel({ data, lang, context }) {
 					{data.ads ? <AdSlot ads={data.ads} lang={lang} label={modules.news.adLabel} only="mobile" /> : null}
 				</div>
 				{data.topics.length > 0 && !data.nearby ? <Topics topics={data.topics} label={modules.news.topics} dark={dark} /> : null}
-				{isList ? (
-					<List items={data.items} nearby={data.nearby} notice={data.notice} playback={data.playback} card={data.card} labels={modules.news} lang={lang} />
+				{empty ? (
+					<EmptyState title={modules.emptyState.news.title} text={modules.emptyState.news.text} dark={dark} />
+				) : isList ? (
+					<List items={data.items} nearby={data.nearby} notice={data.notice} playback={data.playback} card={data.card} labels={modules.news} emptyState={modules.emptyState.news} lang={lang} />
 				) : (
 					<Carousel
 						items={data.items}

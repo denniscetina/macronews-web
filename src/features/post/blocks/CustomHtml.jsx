@@ -15,7 +15,7 @@ const HIDE = { mobile: "max-md:hidden", tablet: "md:max-lg:hidden", desktop: "lg
 export default function CustomHtml({ data }) {
 	const Tag = data.htmlElement;
 	const devices = data.visibleOn.includes("all") || data.visibleOn.length === 0 ? [] : Object.keys(HIDE).filter((device) => !data.visibleOn.includes(device));
-	const wide = data.containerWidth === "full_width" ? "xl:-mx-[calc((100vw-628px)/2-1rem)]" : "";
+	const wide = data.containerWidth === "full_width" ? "xl:-mx-[calc((100vw-760px)/2-1rem)]" : "";
 	return (
 		<>
 			{data.css ? <style dangerouslySetInnerHTML={{ __html: data.css }} /> : null}

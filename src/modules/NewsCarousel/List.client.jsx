@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { hasPlace, readSaved, subscribe } from "@/lib/browser-location";
 import SiteLink from "@/components/ui/SiteLink";
+import EmptyState from "@/components/ui/EmptyState";
 import { NewsImage } from "./Cards";
 import CardMeta from "./CardMeta";
 import Topics from "./Topics";
@@ -71,7 +72,7 @@ function Skeleton({ label }) {
  * focus and prefers-reduced-motion). With `nearby` the items are asked at run time to `/api/news/nearby`, which
  * adds the reader's location: the page itself stays cached and identical for everybody.
  */
-export default function List({ items: initialItems, nearby, notice, playback, card, labels, lang }) {
+export default function List({ items: initialItems, nearby, notice, playback, card, labels, emptyState, lang }) {
 	const [items, setItems] = useState(initialItems);
 	const [topics, setTopics] = useState([]);
 	const [status, setStatus] = useState(nearby ? "loading" : "ready");
@@ -150,7 +151,7 @@ export default function List({ items: initialItems, nearby, notice, playback, ca
 		return <Skeleton label={labels.loading} />;
 	}
 	if (items.length === 0) {
-		return <p className="py-8 text-center text-sm text-muted">{labels.empty}</p>;
+		return <EmptyState title={emptyState.title} text={emptyState.text} />;
 	}
 
 	const current = items[Math.min(active, items.length - 1)];

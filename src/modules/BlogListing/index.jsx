@@ -63,9 +63,6 @@ function Box({ title, children }) {
  */
 export default async function BlogListing({ data, lang }) {
 	const { modules } = await getDictionary(lang);
-	if (data.items.length === 0) {
-		return null;
-	}
 	const labels = { ...modules.blogListing, adLabel: modules.news.adLabel };
 	return (
 		<SectionFrame spacing={data.spacing} defaults={DEFAULTS} className="border-y border-[#e5e5e5] bg-white">
@@ -76,9 +73,9 @@ export default async function BlogListing({ data, lang }) {
 							<SectionHeading heading={data.heading} />
 						</div>
 					) : null}
-					{data.ads ? <AdSlot ads={data.ads} lang={lang} label={labels.adLabel} only="mobile" /> : null}
+					{data.ads && data.items.length > 0 ? <AdSlot ads={data.ads} lang={lang} label={labels.adLabel} only="mobile" /> : null}
 					<div>
-						<List items={data.items} initial={data.pagination.initial} card={data.card} ads={data.ads} lang={lang} labels={labels} newsLabels={modules.news} adLabel={labels.adLabel} />
+						<List items={data.items} initial={data.pagination.initial} card={data.card} ads={data.ads} lang={lang} labels={labels} newsLabels={modules.news} emptyState={modules.emptyState.news} adLabel={labels.adLabel} />
 					</div>
 				</div>
 				{data.sidebar.length > 0 ? (

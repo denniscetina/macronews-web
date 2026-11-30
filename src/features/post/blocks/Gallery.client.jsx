@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { Splide, SplideSlide, SplideTrack } from "@splidejs/react-splide";
 
 function Photo({ image, priority = false }) {
-	return <Image src={image.url} alt={image.alt} width={image.width ?? 1600} height={image.height ?? 1067} sizes="(min-width: 676px) 628px, 100vw" priority={priority} className="h-auto w-full rounded-lg" />;
+	return <Image src={image.url} alt={image.alt} width={image.width ?? 1600} height={image.height ?? 1067} sizes="(min-width: 792px) 760px, 100vw" priority={priority} className="h-auto w-full rounded-lg" />;
 }
 
 function Arrow({ direction, label, onClick }) {

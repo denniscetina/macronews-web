@@ -1,4 +1,5 @@
 import AdSlot from "@/components/ui/AdSlot";
+import EmptyState from "@/components/ui/EmptyState";
 import SectionFrame from "@/components/ui/SectionFrame";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getDictionary } from "@/i18n";
@@ -15,15 +16,12 @@ const DEFAULTS = {
 };
 
 /**
- * Carousel of vertical reel cards (CMS ReelsCarousel, "Macro Reels"). The section hides itself with no reels (the
- * core does not fall back to older ones). A card opens the Reel Mode: a full screen gallery with the video (there is no
+ * Carousel of vertical reel cards (CMS ReelsCarousel, "Macro Reels"). With no reels (the core does not fall back to older
+ * ones) the section keeps its heading and shows the "no reels" placeholder. A card opens the Reel Mode: a full screen gallery with the video (there is no
  * page per reel). The gallery has no design in the Figma yet, so it follows the core. Only the desktop cards are designed.
  * @param {{ data: ReturnType<typeof import("@/server/cms/mappers/sections").mapSections>[number]["data"], lang: string }} props
  */
 export default async function ReelsCarousel({ data, lang }) {
-	if (data.items.length === 0) {
-		return null;
-	}
 	const [{ modules }, site] = await Promise.all([getDictionary(lang), getSite()]);
 	const settings = site?.reels ?? { autoplay: true, startMuted: true, onEnd: "next", continueWithLatest: true, adFrequency: 0 };
 	const dark = data.theme === "dark";
@@ -41,17 +39,21 @@ export default async function ReelsCarousel({ data, lang }) {
 					{data.ads ? <AdSlot ads={data.ads} lang={lang} label={modules.news.adLabel} only="desktop" className="w-full justify-self-end" /> : null}
 					{data.ads ? <AdSlot ads={data.ads} lang={lang} label={modules.news.adLabel} only="mobile" /> : null}
 				</div>
-				<Carousel
-					items={data.items}
-					slidesPerView={data.slidesPerView}
-					navigation={data.navigation}
-					feed={data.feed}
-					settings={settings}
-					labels={modules.reels}
-					newsLabels={modules.news}
-					carouselLabels={modules.carousel}
-					lang={lang}
-				/>
+				{data.items.length === 0 ? (
+					<EmptyState title={modules.emptyState.reels.title} text={modules.emptyState.reels.text} dark={dark} />
+				) : (
+					<Carousel
+						items={data.items}
+						slidesPerView={data.slidesPerView}
+						navigation={data.navigation}
+						feed={data.feed}
+						settings={settings}
+						labels={modules.reels}
+						newsLabels={modules.news}
+						carouselLabels={modules.carousel}
+						lang={lang}
+					/>
+				)}
 			</div>
 		</SectionFrame>
 	);

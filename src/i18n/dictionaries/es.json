@@ -36,6 +36,10 @@
 		"backHome": "Volver al inicio"
 	},
 	"modules": {
+		"emptyState": {
+			"news": { "title": "Aún no hay noticias", "text": "Vuelve en un rato: estamos preparando nuevas historias." },
+			"reels": { "title": "Aún no hay reels", "text": "Vuelve en un rato: estamos preparando nuevos videos." }
+		},
 		"carousel": {
 			"previous": "Anterior",
 			"next": "Siguiente",

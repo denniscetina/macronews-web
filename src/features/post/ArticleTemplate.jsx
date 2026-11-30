@@ -38,8 +38,8 @@ function ClockIcon() {
 }
 
 /**
- * News template (core `ArticleTemplate`, `post.sections[0]`), built from the Figma `Single Post`: a #FAFAFA band with one 628px
- * column (32px above and below, 16px between pieces) and the share bar in the left gutter. Header: category pill, cover 16:9 with
+ * News template (core `ArticleTemplate`, `post.sections[0]`), built from the Figma `Single Post`: a #FAFAFA band with one 760px
+ * column (628px in the design; widened to 760px for comfortable reading, meeting 2026-11-23) (32px above and below, 16px between pieces) and the share bar in the left gutter. Header: category pill, cover 16:9 with
  * radius 16, title (Montserrat 800 24/32), the excerpt as the lead, the author line with the reading time, the date and the location,
  * and the "Resumen en 30 segundos" when the CMS sends it. Then the body, one component per block in the CMS order (`RichText`, `Media`,
  * `Gallery`, `Quote`, `RelatedPost`, `Embed`, `AdSlot`, `CustomHtmlBlock`), and the tags. A `legacy` news is one `RichText` block, so
@@ -93,7 +93,7 @@ export default async function ArticleTemplate({ post, site, lang }) {
 					</div>
 				</div>
 			</div>
-			<div className="mx-auto flex w-full max-w-[660px] flex-col gap-4 px-4 py-8 md:py-12">
+			<div className="mx-auto flex w-full max-w-[792px] flex-col gap-4 px-4 py-8 md:py-12">
 				{category?.name ? (
 					<SiteLink href={`/${category.slug}/`} className="cursor-pointer self-start rounded-full bg-macro-red px-2.5 py-1 text-[11px]/[14px] font-bold uppercase tracking-[0.88px] text-white transition hover:opacity-90">
 						{category.name}
@@ -101,7 +101,7 @@ export default async function ArticleTemplate({ post, site, lang }) {
 				) : null}
 				{article.image ? (
 					<div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-charcoal">
-						<Image src={article.image.url} alt={article.image.alt || article.title} fill priority sizes="(min-width: 676px) 628px, 100vw" className="object-cover" />
+						<Image src={article.image.url} alt={article.image.alt || article.title} fill priority sizes="(min-width: 792px) 760px, 100vw" className="object-cover" />
 					</div>
 				) : null}
 				<h1 className="font-display text-2xl/8 font-extrabold text-[#171717] text-balance">{article.title}</h1>

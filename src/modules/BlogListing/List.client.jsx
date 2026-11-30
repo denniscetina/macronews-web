@@ -3,6 +3,7 @@
 import { Fragment, useState } from "react";
 import Image from "next/image";
 import AdSlot from "@/components/ui/AdSlot";
+import EmptyState from "@/components/ui/EmptyState";
 import SiteLink from "@/components/ui/SiteLink";
 import CardMeta from "@/modules/NewsCarousel/CardMeta";
 
@@ -41,11 +42,14 @@ function Post({ item, card, labels, newsLabels, lang }) {
 /**
  * The posts with their ads and the "Cargar más" button. `initial` posts show first and each click reveals `initial` more
  * of the ones the CMS already sent (there is no endpoint to ask for more yet).
- * @param {{ items: any[], initial: number, card: any, ads: any, lang: string, labels: Record<string, string>, newsLabels: any, adLabel: string }} props
+ * @param {{ items: any[], initial: number, card: any, ads: any, lang: string, labels: Record<string, string>, newsLabels: any, emptyState: { title: string, text: string }, adLabel: string }} props
  */
-export default function List({ items, initial, card, ads, lang, labels, newsLabels, adLabel }) {
+export default function List({ items, initial, card, ads, lang, labels, newsLabels, emptyState, adLabel }) {
 	const [visible, setVisible] = useState(initial);
 	const shown = items.slice(0, visible);
+	if (items.length === 0) {
+		return <EmptyState title={emptyState.title} text={emptyState.text} />;
+	}
 	return (
 		<>
 			<ul aria-label={labels.list} className="flex flex-col gap-8">

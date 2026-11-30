@@ -14,7 +14,7 @@ function playerUrl(embedUrl) {
 
 function Picture({ image, className }) {
 	const { url, alt, width, height } = image;
-	return <Image src={url} alt={alt} width={width ?? 1600} height={height ?? 900} sizes="(min-width: 676px) 628px, 100vw" className={className} />;
+	return <Image src={url} alt={alt} width={width ?? 1600} height={height ?? 900} sizes="(min-width: 792px) 760px, 100vw" className={className} />;
 }
 
 /**
