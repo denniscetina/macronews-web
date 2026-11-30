@@ -9,6 +9,7 @@ import { isLocale, SITE_NAME } from "@/config/site";
 import { getDictionary } from "@/i18n";
 import { designTokensCss } from "@/lib/design-tokens";
 import { getMenu } from "@/server/cms/mappers/site";
+import { withMenuImages } from "@/server/services/menu-images";
 import { getSite } from "@/server/services/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -51,6 +52,8 @@ export default async function RootLayout({ children, params }) {
 	}
 
 	const [dictionary, site] = await Promise.all([getDictionary(lang), getSite()]);
+	// Main menu and regions with the cover photo of each page, for the full menu.
+	const [mainMenu, regionsMenu] = await Promise.all([withMenuImages(getMenu(site, lang, "main"), lang), withMenuImages(getMenu(site, lang, "footerSecondary"), lang)]);
 	const name = site?.name || SITE_NAME;
 	const tokens = site ? designTokensCss(site.design) : "";
 
@@ -67,8 +70,8 @@ export default async function RootLayout({ children, params }) {
 					name={name}
 					logo={site?.brand.logoLight ?? null}
 					logoOnDark={site?.brand.logoDark ?? null}
-					menu={getMenu(site, lang, "main")}
-					regions={getMenu(site, lang, "footerSecondary")}
+					menu={mainMenu}
+					regions={regionsMenu}
 					dictionary={dictionary}
 				/>
 				<main id="main" className="flex-1">

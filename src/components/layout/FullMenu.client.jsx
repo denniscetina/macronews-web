@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import SiteLink from "@/components/ui/SiteLink";
 
@@ -18,7 +19,9 @@ function Arrow() {
  * yellow with an arrow. The same button (the 32px hamburger of the desktop header) opens it on every screen. SECCIONES are all the items of
  * the CMS main menu (the header only shows the first six) and REGIONES the secondary footer menu (the cities, Quintana Roo, México and
  * Internacional). The design has a photo of the section behind the list on some variants; there is no image per menu item in the CMS,
- * so this is the "Sin Image" one (burgundy gradient on desktop, solid burgundy on mobile). Closes with Escape, with the X and when the page
+ * so each item uses the cover (first `Banner` background) of the page it links to (`services/menu-images.js`): on desktop it fades in
+ * behind the list, fading out to the left, while the item is hovered or focused; an item whose page has no photo, and all of mobile, keep the
+ * plain background ("Sin Image": burgundy gradient on desktop, solid burgundy on mobile). Closes with Escape, with the X and when the page
  * changes; it keeps the focus inside while it is open and gives it back to the button. It stays in the HTML (hidden) so its links can be crawled.
  * @param {{ sections: any[], regions: any[], labels: { open: string, close: string, nav: string, sections: string, regions: string } }} props
  */
@@ -27,6 +30,8 @@ export default function FullMenu({ sections, regions, labels }) {
 	const pathname = usePathname();
 	const [openAt, setOpenAt] = useState(null);
 	const [tab, setTab] = useState("sections");
+	// The item the reader points at or focuses: its page photo shows behind the list (desktop).
+	const [active, setActive] = useState(null);
 	const open = openAt === pathname;
 	const dialog = useRef(null);
 	const trigger = useRef(null);
@@ -36,6 +41,7 @@ export default function FullMenu({ sections, regions, labels }) {
 		{ key: "regions", label: labels.regions, items: regions },
 	].filter((entry) => entry.items.length > 0);
 	const current = tabs.find((entry) => entry.key === tab) ?? tabs[0];
+	const activeIndex = active?.tab === current?.key ? active.index : null;
 
 	useEffect(() => {
 		if (!open) {
@@ -96,7 +102,21 @@ export default function FullMenu({ sections, regions, labels }) {
 				hidden={!open}
 				className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#82001f] text-macro-white lg:bg-gradient-to-r lg:from-[#7a0021] lg:via-[#4a0014] lg:to-[#1a0008]"
 			>
-				<div className="container-site flex h-[79px] shrink-0 items-center justify-between gap-6 pt-2">
+				<div aria-hidden="true" className="pointer-events-none fixed inset-0 hidden lg:block">
+					{current.items.map((item, index) =>
+						item.image ? (
+							<Image
+								key={`${current.key}-${item.id ?? index}`}
+								src={item.image}
+								alt=""
+								fill
+								sizes="100vw"
+								className={`object-cover transition-opacity duration-300 [mask-image:linear-gradient(to_right,transparent_20%,black_65%)] ${activeIndex === index ? "opacity-40" : "opacity-0"}`}
+							/>
+						) : null,
+					)}
+				</div>
+				<div className="container-site relative z-10 flex h-[79px] shrink-0 items-center justify-between gap-6 pt-2">
 					<div role="tablist" className="flex items-center gap-6 lg:ml-auto lg:mr-4">
 						{tabs.map((entry) => {
 							const active = entry.key === current.key;
@@ -106,7 +126,10 @@ export default function FullMenu({ sections, regions, labels }) {
 									type="button"
 									role="tab"
 									aria-selected={active}
-									onClick={() => setTab(entry.key)}
+									onClick={() => {
+										setTab(entry.key);
+										setActive(null);
+									}}
 									className={`cursor-pointer border-b-2 text-sm/7 font-bold uppercase transition-opacity ${active ? "border-macro-white" : "border-transparent opacity-70 hover:opacity-100"}`}
 								>
 									{entry.label}
@@ -120,7 +143,7 @@ export default function FullMenu({ sections, regions, labels }) {
 						</svg>
 					</button>
 				</div>
-				<nav aria-label={current.label} role="tabpanel" className="container-site flex-1 pb-12 pt-4 lg:pt-8">
+				<nav aria-label={current.label} role="tabpanel" className="container-site relative z-10 flex-1 pb-12 pt-4 lg:pt-8">
 					<ul className="flex flex-col gap-2">
 						{current.items.map((item, index) => (
 							<li key={item.id ?? index}>
@@ -128,6 +151,8 @@ export default function FullMenu({ sections, regions, labels }) {
 									href={item.href}
 									external={item.external}
 									target={item.target ?? undefined}
+									onMouseEnter={() => setActive({ tab: current.key, index })}
+									onFocus={() => setActive({ tab: current.key, index })}
 									className="group inline-flex cursor-pointer items-center gap-4 font-display text-2xl/10 font-black uppercase tracking-[-1px] transition-colors hover:text-yellow focus-visible:text-yellow focus-visible:outline-none lg:text-4xl/[60px]"
 								>
 									{item.label}
