@@ -75,7 +75,7 @@ export default async function NewsCarousel({ data, lang, context }) {
 					{!category ? (
 						<div className="flex flex-col gap-6 md:hidden">
 							{data.items.map((item) => (
-								<MobileArticle key={item.id} item={item} card={data.card} labels={modules.news} />
+								<MobileArticle key={item.id} item={item} card={data.card} labels={modules.news} lang={lang} />
 							))}
 						</div>
 					) : null}

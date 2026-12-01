@@ -128,11 +128,12 @@ export function CategoryCard({ item, card, lang, labels }) {
 /**
  * Mobile article (Figma "Editorial móvil" > Article, 350 wide): 350x224 photo, 14px below the tag (#F4F4F2, 0.5px #A3A3A3,
  * padding 8/14, Space Grotesk 700 10/10, #C5111A) and the headline (Work Sans 700 23/122 %, -0.4px, #171717, up to 4 lines),
- * 8px apart, and a 1px #DDDDDA line 24px under it. The tag follows the CMS `card.showCategory`; the design has no excerpt or
- * metadata line, so they are left out.
- * @param {{ item: any, card: { showCategory: boolean }, labels: any }} props
+ * 8px apart, and a 1px #DDDDDA line 24px under it. "Lo más leído" adds the excerpt (Work Sans 400 14/150 %, #626262, up to 3 lines)
+ * and the author and reading time, one per line (Work Sans 400 11/150 %, #626262); all of them follow the CMS `card`
+ * (`showCategory`, `showExcerpt`, `meta`).
+ * @param {{ item: any, card: { showCategory: boolean, showExcerpt: boolean, meta: string[] }, labels: any, lang: string }} props
  */
-export function MobileArticle({ item, card, labels }) {
+export function MobileArticle({ item, card, labels, lang }) {
 	return (
 		<article className="flex flex-col gap-[14px] border-b border-[#ddddda] pb-6">
 			<SiteLink href={item.url} className="relative block aspect-[350/224] overflow-hidden bg-charcoal">
@@ -146,6 +147,8 @@ export function MobileArticle({ item, card, labels }) {
 				<h3 className="line-clamp-4 font-[family-name:var(--font-work-sans)] text-[23px]/[1.22] font-bold tracking-[-0.4px] text-[#171717]">
 					<SiteLink href={item.url}>{item.title}</SiteLink>
 				</h3>
+				{card.showExcerpt && item.excerpt ? <p className="line-clamp-3 font-[family-name:var(--font-work-sans)] text-sm/[1.5] text-[#626262]">{item.excerpt}</p> : null}
+				<CardMeta item={item} meta={card.meta} labels={labels} lang={lang} className="flex-col items-start gap-0 font-[family-name:var(--font-work-sans)] text-[11px]/[1.5] text-[#626262]" dot="hidden" />
 			</div>
 		</article>
 	);
