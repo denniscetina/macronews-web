@@ -21,20 +21,20 @@ export default async function StoriesCarousel({ data, lang }) {
 	return (
 		<SectionFrame
 			spacing={data.spacing}
-			defaults={{}}
+			defaults={{ padding: { mobile: { top: "2rem", right: "0", bottom: "2rem", left: "0" } } }}
 			backgroundColor={data.backgroundColor}
 			theme={data.theme}
-			className={`border-t px-4 md:px-8 ${dark ? "border-white/15 bg-ink text-white" : "border-[#e5e5e5] bg-white text-[#171717]"}`}
+			className={`md:border-t ${dark ? "border-white/15 bg-ink text-white" : "border-[#e5e5e5] bg-white text-[#171717]"}`}
 		>
-			<div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8">
+			<div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-5 max-md:gap-6 md:px-8">
 				{heading ? (
-					<div className={`flex flex-col gap-1 border-b pb-4 ${dark ? "border-white/15" : "border-[#e5e5e5]"}`}>
+					<div className={`flex flex-col gap-1 md:border-b md:pb-4 ${dark ? "border-white/15" : "border-[#e5e5e5]"}`}>
 						{heading.text ? (
 							<Tag className="font-display text-xl/8 font-black uppercase tracking-[-1px]">{heading.text}</Tag>
 						) : (
-							<span aria-hidden="true" className="block h-8" />
+							<span aria-hidden="true" className="block h-8 max-md:hidden" />
 						)}
-						{heading.subtitle ? <p className="font-display text-xs/5 font-medium uppercase">{heading.subtitle}</p> : null}
+						{heading.subtitle ? <p className="font-display text-xs/5 font-medium uppercase max-md:text-[11px]/[17.6px] max-md:font-semibold">{heading.subtitle}</p> : null}
 					</div>
 				) : null}
 				<Row topics={data.topics} navigation={data.navigation} labels={modules.stories} carouselLabels={modules.carousel} dark={dark} />
