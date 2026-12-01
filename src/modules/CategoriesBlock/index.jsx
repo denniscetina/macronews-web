@@ -29,7 +29,7 @@ export default async function CategoriesBlock({ data, lang }) {
 			defaults={DEFAULTS}
 			backgroundColor={data.backgroundColor}
 			theme={data.theme}
-			className={dark ? "bg-ink text-white" : "bg-white text-ink"}
+			className={`${dark ? "bg-ink text-white" : "bg-white text-ink"} max-md:dark:bg-[#090909]!`}
 		>
 			<div className="mx-auto w-full max-w-[1280px] px-5 md:px-8">
 				<div className="mb-8 border-b border-neutral-200 pb-4 max-md:mb-6 max-md:border-b-0 max-md:pb-0">

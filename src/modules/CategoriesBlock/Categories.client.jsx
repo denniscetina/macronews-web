@@ -117,9 +117,9 @@ function MobileFeature({ category }) {
 			<span className="relative -mb-0.5 block h-80 overflow-hidden bg-charcoal">
 				<NewsImage image={post.image} sizes="100vw" />
 			</span>
-			{post.kicker ? <span className="font-[family-name:var(--font-space-grotesk)] text-[10px]/[10px] font-bold uppercase text-[#c5111a]">{post.kicker}</span> : null}
-			<span className="font-display text-2xl/[1.2] font-bold text-[#171717]">{post.title}</span>
-			{post.excerpt ? <span className="font-[family-name:var(--font-work-sans)] text-sm/[1.5] text-[#626262]">{post.excerpt}</span> : null}
+			{post.kicker ? <span className="font-[family-name:var(--font-space-grotesk)] text-[10px]/[10px] font-bold uppercase text-[#c5111a] dark:text-[#ffee04]">{post.kicker}</span> : null}
+			<span className="font-display text-2xl/[1.2] font-bold text-[#171717] dark:text-[#f8f8f7]">{post.title}</span>
+			{post.excerpt ? <span className="font-[family-name:var(--font-work-sans)] text-sm/[1.5] text-[#626262] dark:text-[#bdbdb8]">{post.excerpt}</span> : null}
 		</SiteLink>
 	);
 }
@@ -139,7 +139,7 @@ export default function Categories({ categories, showNumbering, showPosts, viewA
 				{categories.map((category, index) => {
 					const isActive = index === active;
 					return (
-						<li key={category.id} className="border-t border-neutral-200 last:border-t-0 max-md:border-b max-md:border-t-0 max-md:border-[#ddddda]">
+						<li key={category.id} className="border-t border-neutral-200 last:border-t-0 max-md:border-b max-md:border-t-0 max-md:border-[#ddddda] max-md:dark:border-[#383835]">
 							<SiteLink
 								href={category.url}
 								aria-current={isActive}
@@ -156,7 +156,7 @@ export default function Categories({ categories, showNumbering, showPosts, viewA
 								className="group flex items-start gap-[22px] py-5 max-md:items-center max-md:gap-2.5 max-md:py-4"
 							>
 								{showNumbering ? (
-									<span aria-hidden="true" className="mt-8 w-5 shrink-0 font-display text-sm/5 font-medium text-gray max-md:mt-0 max-md:w-3.5 max-md:font-[family-name:var(--font-space-grotesk)] max-md:text-[11px]/[11px] max-md:font-normal max-md:text-[#626262]">
+									<span aria-hidden="true" className="mt-8 w-5 shrink-0 font-display text-sm/5 font-medium text-gray max-md:mt-0 max-md:w-3.5 max-md:font-[family-name:var(--font-space-grotesk)] max-md:text-[11px]/[11px] max-md:font-normal max-md:text-[#626262] max-md:dark:text-[#bdbdb8]">
 										{String(index + 1).padStart(2, "0")}
 									</span>
 								) : null}
@@ -165,11 +165,11 @@ export default function Categories({ categories, showNumbering, showPosts, viewA
 										isActive ? "text-primary" : "text-gray group-hover:text-primary"
 									}`}
 								>
-									<span className="max-md:flex max-md:flex-1 max-md:flex-col max-md:gap-1 max-md:text-[23px]/[23px] max-md:font-bold max-md:tracking-[-0.9px] max-md:text-[#171717] max-md:data-[active=true]:text-[#c5111a]" data-active={isActive}>
+									<span className="max-md:flex max-md:flex-1 max-md:flex-col max-md:gap-1 max-md:text-[23px]/[23px] max-md:font-bold max-md:tracking-[-0.9px] max-md:text-[#171717] max-md:data-[active=true]:text-[#c5111a] max-md:dark:font-[family-name:var(--font-space-grotesk)] max-md:dark:text-[27px]/[27px] max-md:dark:text-[#f8f8f7] max-md:dark:data-[active=true]:text-[#ffee04]" data-active={isActive}>
 										{category.name}
-										<span className="hidden font-[family-name:var(--font-space-grotesk)] text-[9px]/[9px] font-normal tracking-[0.7px] text-[#626262] max-md:block">{labels.explore}</span>
+										<span className="hidden font-[family-name:var(--font-space-grotesk)] text-[9px]/[9px] font-normal tracking-[0.7px] text-[#626262] max-md:block max-md:dark:text-[#bdbdb8]">{labels.explore}</span>
 									</span>
-									<span aria-hidden="true" className="hidden font-sans text-xl/5 font-normal tracking-normal text-[#c5111a] max-md:block">
+									<span aria-hidden="true" className="hidden font-sans text-xl/5 font-normal tracking-normal text-[#c5111a] max-md:block max-md:dark:text-[#bdbdb8]">
 										↗
 									</span>
 									{isActive && category.url ? (
