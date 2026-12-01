@@ -34,13 +34,13 @@ function NoticeIcon({ icon }) {
 /** Banner under the featured news ("Tu voz cuenta..."): Figma "Secondary micro-banner", #F5F5F5, 1px #E5E5E5, radius 12. */
 function Notice({ notice }) {
 	return (
-		<div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-neutral-200 bg-neutral-100 p-4 max-md:flex-col max-md:items-start max-md:gap-3 max-md:rounded-none max-md:border-[#ddddda] max-md:bg-transparent max-md:p-5">
+		<div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-neutral-200 bg-neutral-100 p-4 max-md:flex-col max-md:items-start max-md:gap-3 max-md:rounded-none max-md:border-[#ddddda] max-md:bg-transparent max-md:p-5 max-md:dark:rounded-xl max-md:dark:border-[#383835]">
 			<div className="flex min-w-0 items-center gap-4 max-md:w-full">
 				<span className="max-md:hidden">
 					<NoticeIcon icon={notice.icon} />
 				</span>
-				<p className="text-sm/6 text-muted max-md:flex max-md:flex-col max-md:gap-3 max-md:font-[family-name:var(--font-work-sans)] max-md:text-sm/[1.5] max-md:text-[#626262]">
-					{notice.title ? <strong className="block font-bold text-ink max-md:text-[18px]/[1.17] max-md:text-[#171717]">{notice.title}</strong> : null}
+				<p className="text-sm/6 text-muted max-md:flex max-md:flex-col max-md:gap-3 max-md:font-[family-name:var(--font-work-sans)] max-md:text-sm/[1.5] max-md:text-[#626262] max-md:dark:text-[#bdbdb8]">
+					{notice.title ? <strong className="block font-bold text-ink max-md:text-[18px]/[1.17] max-md:text-[#171717] max-md:dark:text-[#f8f8f7]">{notice.title}</strong> : null}
 					<span className="font-medium max-md:font-normal">{notice.message}</span>
 				</p>
 			</div>
@@ -234,27 +234,27 @@ export default function List({ items: initialItems, nearby, notice, playback, ca
 				{items.length > 1 ? (
 					<ul>
 						{items.slice(1).map((item) => (
-							<li key={item.id} className="border-b border-[#ddddda] py-5">
+							<li key={item.id} className="border-b border-[#ddddda] py-5 dark:border-[#383835]">
 								<SiteLink href={item.url} className="flex flex-col gap-2.5">
-									<h3 className="text-xl/[1.3] font-bold text-[#171717]">{item.title}</h3>
-									{card.showExcerpt && item.excerpt ? <p className="line-clamp-3 text-sm/[1.5] text-[#626262]">{item.excerpt}</p> : null}
-									<CardMeta item={item} meta={card.meta} labels={labels} lang={lang} className="text-[11px]/[1.5] text-[#626262]" dot="bg-[#626262]" />
+									<h3 className="text-xl/[1.3] font-bold text-[#171717] dark:font-[family-name:var(--font-space-grotesk)] dark:text-[#f8f8f7]">{item.title}</h3>
+									{card.showExcerpt && item.excerpt ? <p className="line-clamp-3 text-sm/[1.5] text-[#626262] dark:text-[#bdbdb8]">{item.excerpt}</p> : null}
+									<CardMeta item={item} meta={card.meta} labels={labels} lang={lang} className="text-[11px]/[1.5] text-[#626262] dark:text-[#bdbdb8]" dot="bg-[#626262]" />
 								</SiteLink>
 							</li>
 						))}
 					</ul>
 				) : null}
-				<article className="flex flex-col gap-3">
-					<SiteLink href={items[0].url} className="relative block aspect-[350/270] overflow-hidden bg-neutral-100">
+				<article className="flex flex-col gap-3 dark:order-first">
+					<SiteLink href={items[0].url} className="relative block aspect-[350/270] overflow-hidden bg-neutral-100 dark:aspect-square dark:rounded-xl">
 						<NewsImage image={items[0].image} sizes="100vw" />
 						{items[0].format === "reel" ? <PlayBadge label={labels.reel} /> : null}
 					</SiteLink>
-					{card.showCategory && items[0].kicker ? <p className="font-[family-name:var(--font-space-grotesk)] text-[10px]/[10px] font-bold uppercase text-[#c5111a]">{items[0].kicker}</p> : null}
-					<h3 className="text-xl/[1.3] font-bold text-[#171717]">
+					{card.showCategory && items[0].kicker ? <p className="font-[family-name:var(--font-space-grotesk)] text-[10px]/[10px] font-bold uppercase text-[#c5111a] dark:text-[#ffee04]">{items[0].kicker}</p> : null}
+					<h3 className="text-xl/[1.3] font-bold text-[#171717] dark:font-[family-name:var(--font-space-grotesk)] dark:text-[#f8f8f7]">
 						<SiteLink href={items[0].url}>{items[0].title}</SiteLink>
 					</h3>
-					{card.showExcerpt && items[0].excerpt ? <p className="text-[13px]/[1.5] text-[#626262]">{items[0].excerpt}</p> : null}
-					<SiteLink href={items[0].url} className="text-[13px]/[13px] font-semibold text-[#c5111a]">
+					{card.showExcerpt && items[0].excerpt ? <p className="text-[13px]/[1.5] text-[#626262] dark:text-[#bdbdb8]">{items[0].excerpt}</p> : null}
+					<SiteLink href={items[0].url} className="text-[13px]/[13px] font-semibold text-[#c5111a] dark:text-[#ffee04]">
 						{labels.readMore}
 					</SiteLink>
 				</article>

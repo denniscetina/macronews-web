@@ -57,7 +57,7 @@ export default async function NewsCarousel({ data, lang, context }) {
 			defaults={isList ? LIST_DEFAULTS : category ? CATEGORY_DEFAULTS : DEFAULTS}
 			backgroundColor={data.backgroundColor}
 			theme={data.theme}
-			className={`${dark ? "bg-ink text-white" : "bg-white text-ink"} max-md:dark:bg-[#090909]! ${isList ? `md:border-y ${dark ? "border-white/15" : "border-[#e5e5e5] max-md:bg-[#f7f7f5]"}` : ""}`}
+			className={`${dark ? "bg-ink text-white" : "bg-white text-ink"} ${isList ? "max-md:dark:bg-[#171717]!" : "max-md:dark:bg-[#090909]!"} ${isList ? `md:border-y ${dark ? "border-white/15" : "border-[#e5e5e5] max-md:bg-[#f7f7f5]"}` : ""}`}
 		>
 			<div className={isList ? "mx-auto w-full max-w-[1280px] px-5 md:px-0" : category ? "mx-auto w-full max-w-[1280px] px-4 md:px-20" : "mx-auto w-full max-w-[1360px] px-5 md:px-6"}>
 				<div className={`${isList ? "mb-8 max-md:mb-6 md:mb-12" : "mb-8 max-md:mb-6"} grid items-end gap-4 md:border-b md:border-neutral-200 md:pb-4 md:grid-cols-2 md:gap-1 max-md:gap-6`}>
