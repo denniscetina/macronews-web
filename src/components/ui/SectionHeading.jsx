@@ -31,7 +31,7 @@ export default function SectionHeading({ heading, dark = false, eyebrowColor = "
 	const brief = variant === "brief";
 	const subtitle = heading.subtitle ? (
 		split ? (
-			<p className={`text-xs/[18px] font-medium uppercase tracking-[2px] text-burgundy md:max-w-[475px] md:text-right ${editorial ? "max-md:font-[family-name:var(--font-work-sans)] max-md:text-[11px]/[1.5] max-md:tracking-[0.6px] max-md:text-[#626262]" : ""}`}>{heading.subtitle}</p>
+			<p className={`text-xs/[18px] font-medium uppercase tracking-[2px] text-burgundy md:max-w-[475px] md:text-right ${editorial ? "max-md:font-[family-name:var(--font-work-sans)] max-md:text-[11px]/[1.5] max-md:tracking-[0.6px] max-md:text-[#626262] max-md:dark:text-[#bdbdb8]" : ""}`}>{heading.subtitle}</p>
 		) : (
 			<p
 				className={`mt-1 text-sm/5 font-semibold uppercase tracking-[0.1em] ${dark ? "text-gray" : "text-muted"} ${editorial ? `max-md:mt-[10px] max-md:font-[family-name:var(--font-work-sans)] max-md:text-[11px]/[1.5] max-md:font-medium max-md:tracking-[0.6px] ${dark ? "max-md:text-[#bdbdb8]" : "max-md:text-[#626262] max-md:dark:text-[#bdbdb8]"}` : ""}`}
@@ -48,7 +48,7 @@ export default function SectionHeading({ heading, dark = false, eyebrowColor = "
 						className={
 								brief
 									? "inline-block rounded-full px-3 py-1.5 text-[10px]/[14px] font-semibold uppercase tracking-[1.1px]"
-									: `mb-4 inline-block rounded px-3 py-1.5 text-xs/[15px] font-bold uppercase tracking-[2px] ${editorial ? "max-md:mb-6 max-md:bg-transparent! max-md:p-0 max-md:font-[family-name:var(--font-space-grotesk)] max-md:text-[10px]/[10px] max-md:tracking-[1px] max-md:text-(--eyebrow)!" : ""}`
+									: `mb-4 inline-block rounded px-3 py-1.5 text-xs/[15px] font-bold uppercase tracking-[2px] ${editorial ? "max-md:mb-6 max-md:bg-transparent! max-md:p-0 max-md:font-[family-name:var(--font-space-grotesk)] max-md:text-[10px]/[10px] max-md:tracking-[1px] max-md:text-(--eyebrow)! max-md:dark:text-[#ffee04]!" : ""}`
 							}
 						style={{ backgroundColor: eyebrowColor, color: eyebrowText, "--eyebrow": eyebrowColor }}
 					>

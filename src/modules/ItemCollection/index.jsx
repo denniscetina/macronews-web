@@ -32,7 +32,7 @@ export default async function ItemCollection({ data, lang }) {
 			defaults={DEFAULTS}
 			backgroundColor={data.backgroundColor}
 			theme={data.theme}
-			className={`border-t ${dark ? "border-white/15 bg-ink text-white" : "border-[#e5e5e5] bg-white text-ink"}`}
+			className={`max-md:dark:bg-[#090909]! border-t ${dark ? "border-white/15 bg-ink text-white" : "border-[#e5e5e5] bg-white text-ink"}`}
 		>
 			<div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-0 pb-8 max-md:gap-6 max-md:pb-0 md:px-16">
 				<div className="pb-8 pt-10 max-md:p-0 md:pb-12 md:pt-16">

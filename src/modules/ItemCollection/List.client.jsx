@@ -29,7 +29,7 @@ export default function List({ items, showNumbering, imagePosition, accent, dark
 	const line = dark ? "rgb(255 255 255 / 0.15)" : "#e5e5e5";
 	const left = imagePosition === "left";
 	return (
-		<ul aria-label={labels.list}>
+		<ul aria-label={labels.list} className="max-md:dark:flex max-md:dark:flex-col max-md:dark:gap-3.5">
 			{items.map((item, index) => {
 				const isActive = index === active;
 				const Tag = item.level;
@@ -39,10 +39,10 @@ export default function List({ items, showNumbering, imagePosition, accent, dark
 				const imageMobile = item.image.mobile ?? item.image.desktop;
 				return (
 					<li key={`${index}-${item.title}`} style={{ boxShadow: `inset 0 -1px 0 0 ${line}` }}
-						className={`relative flex max-md:grid max-md:grid-cols-[14px_1fr] max-md:items-start max-md:gap-x-2.5 max-md:gap-y-3.5 max-md:py-6 max-md:shadow-[inset_0_-1px_0_0_#ddddda]! motion-safe:transition-[min-height] motion-safe:duration-300 ${isActive ? "md:min-h-[220px]" : "md:min-h-0"} ${left && image && isActive ? "md:pl-[371px]" : ""}`}>
+						className={`relative flex max-md:grid max-md:grid-cols-[14px_1fr] max-md:items-start max-md:gap-x-2.5 max-md:gap-y-3.5 max-md:py-6 max-md:shadow-[inset_0_-1px_0_0_#ddddda]! max-md:dark:rounded-xl max-md:dark:border max-md:dark:border-[#383835] max-md:dark:bg-[#171717] max-md:dark:p-5 max-md:dark:shadow-none! motion-safe:transition-[min-height] motion-safe:duration-300 ${isActive ? "md:min-h-[220px]" : "md:min-h-0"} ${left && image && isActive ? "md:pl-[371px]" : ""}`}>
 						{showNumbering ? (
 							<span
-								className="w-11 shrink-0 pb-6 pt-6 font-display text-sm/7 max-md:w-auto max-md:py-0 max-md:font-[family-name:var(--font-space-grotesk)] max-md:text-[11px]/[1.1] max-md:font-normal! max-md:text-[#626262]! max-md:opacity-100! md:pb-8 md:pt-8"
+								className="w-11 shrink-0 pb-6 pt-6 font-display text-sm/7 max-md:w-auto max-md:py-0 max-md:font-[family-name:var(--font-space-grotesk)] max-md:text-[11px]/[1.1] max-md:font-normal! max-md:text-[#626262]! max-md:dark:text-[#bdbdb8]! max-md:opacity-100! md:pb-8 md:pt-8"
 								style={{ color: isActive ? accent : dark ? "var(--color-white)" : "var(--color-macro-black)", opacity: isActive ? 1 : 0.33, fontWeight: isActive ? 600 : 500 }}
 								aria-hidden="true"
 							>
@@ -53,7 +53,8 @@ export default function List({ items, showNumbering, imagePosition, accent, dark
 							<Tag className="m-0 min-w-0">
 								<button type="button" aria-expanded={isActive} onClick={() => setActive(index)} className="text-left">
 									<span
-										className="block font-display text-2xl/[normal] font-extrabold uppercase tracking-[-2px] max-md:text-[22px]/[1.1] max-md:font-bold max-md:tracking-[-0.6px] motion-safe:transition-colors"
+										data-active={isActive}
+										className="block font-display text-2xl/[normal] font-extrabold uppercase tracking-[-2px] max-md:text-[22px]/[1.1] max-md:font-bold max-md:tracking-[-0.6px] max-md:dark:font-[family-name:var(--font-space-grotesk)] max-md:dark:text-[#f8f8f7]! max-md:dark:data-[active=true]:text-[#ffee04]! motion-safe:transition-colors"
 										style={{ color: isActive ? accent : dark ? "var(--color-white)" : "var(--color-ink)" }}
 									>
 										{item.title}
@@ -61,7 +62,7 @@ export default function List({ items, showNumbering, imagePosition, accent, dark
 								</button>
 							</Tag>
 							{item.description ? (
-								<p className={`text-sm ${isActive ? "max-w-[703px] leading-[22px]" : "leading-5"} ${dark ? "text-white/70" : "text-[#555552]"} max-md:col-span-2 max-md:font-[family-name:var(--font-work-sans)] max-md:text-sm/[1.5] max-md:text-[#626262]`}>{item.description}</p>
+								<p className={`text-sm ${isActive ? "max-w-[703px] leading-[22px]" : "leading-5"} ${dark ? "text-white/70" : "text-[#555552]"} max-md:col-span-2 max-md:font-[family-name:var(--font-work-sans)] max-md:text-sm/[1.5] max-md:text-[#626262] max-md:dark:text-[#bdbdb8]`}>{item.description}</p>
 							) : null}
 							<div className={`max-md:col-span-2 max-md:flex max-md:items-center max-md:justify-between md:contents ${isActive ? "" : "max-md:hidden"}`}>
 							{item.cta ? (
