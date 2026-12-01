@@ -84,12 +84,13 @@ function ReelCard({ item, onOpen, labels, newsLabels, lang }) {
  * gradient, 12px inside) with the 36px yellow play button (#FFEE04, #171717 triangle) on the left and the duration on the
  * right (Space Grotesk 400 11, #F8F8F7), then the category (Space Grotesk 700 10, #FFEE04), the title (Work Sans 700 20/130 %,
  * #F8F8F7) and the date (Work Sans 400 11/150 %, #BDBDB8). Clicking it opens the Reel Mode like the desktop card.
+ * Dark ("Revista nocturna móvil" > Reels grid): two columns 16px apart (28px between rows), 167x262 cover with radius 12 and a 16px title.
  */
 function MobileReel({ item, onOpen, labels, newsLabels, lang }) {
 	const duration = formatDuration(item.video.duration);
 	const ago = isToday(item.publishedAt) ? labels.today : timeAgo(item.publishedAt, newsLabels.ago, lang);
 	return (
-		<li>
+		<li className="min-w-0">
 			<SiteLink
 				href={item.url}
 				aria-label={labels.card.replace("{title}", item.title)}
@@ -102,7 +103,7 @@ function MobileReel({ item, onOpen, labels, newsLabels, lang }) {
 				}}
 				className="flex flex-col gap-3"
 			>
-				<span className="relative isolate flex h-[360px] items-end justify-between overflow-hidden bg-[#171717] p-3">
+				<span className="relative isolate flex h-[360px] items-end justify-between overflow-hidden bg-[#171717] p-3 dark:h-[262px] dark:rounded-xl">
 					<Image src={item.poster.url} alt="" fill sizes="100vw" className="object-cover" />
 					<span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/0 to-black/80" />
 					<span aria-hidden="true" className="relative flex size-9 items-center justify-center rounded-full bg-[#ffee04] text-[#171717]">
@@ -113,7 +114,7 @@ function MobileReel({ item, onOpen, labels, newsLabels, lang }) {
 					{duration ? <span className="relative font-[family-name:var(--font-space-grotesk)] text-[11px]/[11px] text-[#f8f8f7]">{duration}</span> : null}
 				</span>
 				{item.kicker ? <span className="font-[family-name:var(--font-space-grotesk)] text-[10px]/[10px] font-bold uppercase text-[#ffee04]">{item.kicker}</span> : null}
-				<span className="font-[family-name:var(--font-work-sans)] text-xl/[1.3] font-bold text-[#f8f8f7]">{item.title}</span>
+				<span className="font-[family-name:var(--font-work-sans)] text-xl/[1.3] font-bold text-[#f8f8f7] dark:text-base/[1.3]">{item.title}</span>
 				{ago ? <span className="font-[family-name:var(--font-work-sans)] text-[11px]/[1.5] text-[#bdbdb8]">{ago}</span> : null}
 			</SiteLink>
 		</li>
@@ -130,7 +131,7 @@ export default function Carousel({ items, slidesPerView, navigation, feed, setti
 	const mobileWidth = `${(100 / slidesPerView.mobile).toFixed(2)}%`;
 	return (
 		<>
-		<ul className="flex flex-col gap-8 md:hidden" aria-label={labels.list}>
+		<ul className="flex flex-col gap-8 md:hidden max-md:dark:grid max-md:dark:grid-cols-2 max-md:dark:gap-x-4 max-md:dark:gap-y-7" aria-label={labels.list}>
 			{items.map((item, index) => (
 				<MobileReel key={item.id} item={item} onOpen={() => setOpened(index)} labels={labels} newsLabels={newsLabels} lang={lang} />
 			))}

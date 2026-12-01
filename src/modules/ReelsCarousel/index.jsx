@@ -32,7 +32,7 @@ export default async function ReelsCarousel({ data, lang }) {
 			defaults={DEFAULTS}
 			backgroundColor={data.backgroundColor}
 			theme={data.theme}
-			className={`border-t ${dark ? "border-[#171717] bg-[#0e0e0e] text-white" : "border-[#e5e5e5] bg-white text-ink"}`}
+			className={`max-md:dark:bg-black! border-t ${dark ? "border-[#171717] bg-[#0e0e0e] text-white" : "border-[#e5e5e5] bg-white text-ink"}`}
 		>
 			<div className="mx-auto flex w-full max-w-[1280px] flex-col gap-6 md:gap-12">
 				<div className={`grid items-end gap-4 md:border-b md:pb-4 md:grid-cols-2 md:gap-0 max-md:gap-6 ${dark ? "border-[#262626]" : "border-neutral-200"}`}>
