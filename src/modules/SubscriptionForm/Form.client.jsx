@@ -57,7 +57,7 @@ export default function Form({ form, dark, labels }) {
 				<button
 					type="submit"
 					disabled={state.status === "sending"}
-					className="inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-primary px-8 font-display text-lg/6 font-semibold tracking-[-0.18px] text-white transition hover:opacity-90 max-md:h-10 max-md:w-full max-md:rounded-lg max-md:bg-[#c5111a] max-md:px-3 max-md:py-2 max-md:text-sm/6 max-md:font-medium max-md:text-[#f8f8f7]"
+					className="inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-primary px-8 font-display text-lg/6 font-semibold tracking-[-0.18px] text-white transition hover:opacity-90 max-md:h-10 max-md:w-full max-md:rounded-lg max-md:bg-[#c5111a] max-md:px-3 max-md:py-2 max-md:text-sm/6 max-md:font-medium max-md:text-[#f8f8f7] max-md:dark:bg-[#ffee04] max-md:dark:text-[#171717]"
 				>
 					{form.submitLabel || "Suscribirme"}
 					<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.5" className="max-md:hidden" strokeLinecap="round" strokeLinejoin="round">

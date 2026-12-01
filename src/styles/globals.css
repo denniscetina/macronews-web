@@ -314,7 +314,8 @@ body {
 }
 /*
  * Dark mode under 768px (Figma "Macronews · Revista nocturna móvil", 1268-22693): follows the system (`prefers-color-scheme`),
- * there is no toggle. Page #090909, header #090909 (the light one is red).
+ * there is no toggle. Page #090909, header #090909 (the light one is red). Only the Home is designed: the other pages keep their light
+ * sections (the body color is left alone on purpose so their text does not turn light on a light background).
  */
 @media (max-width: 47.999rem) and (prefers-color-scheme: dark) {
 	:root {
@@ -322,7 +323,6 @@ body {
 	}
 	body {
 		background: #090909;
-		color: #f8f8f7;
 	}
 	.site-header {
 		background: #090909;

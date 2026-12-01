@@ -54,7 +54,7 @@ const ICONS = {
  * Mobile (Figma "Editorial móvil" > El macro brief, 350 wide): #171717 card with radius 4, 24px padding and 18px between pieces
  * (yellow eyebrow in Space Grotesk 700 10, title Montserrat 800 28/110 % with -0.7 px in #F8F8F7, text Work Sans 14/150 % #BDBDB8,
  * the 47px field #303030 and the 40px full width red button, the two micro texts Work Sans 11/150 % #BDBDB8 and the 302x226
- * picture at 85 %). The card is dark under 768px whatever the CMS theme says (the design draws it that way).
+ * picture at 85 %; in dark mode radius 16 and a yellow #FFEE04 button with #171717 text). The card is dark under 768px whatever the CMS theme says (the design draws it that way).
  * @param {{ data: ReturnType<typeof import("@/server/cms/mappers/sections").mapSections>[number]["data"], lang: string }} props
  */
 export default async function SubscriptionForm({ data, lang }) {
@@ -65,9 +65,9 @@ export default async function SubscriptionForm({ data, lang }) {
 	const imageMobile = data.background.image.mobile ?? data.background.image.desktop;
 	const text = dark ? "text-[#e2e2e4]" : "text-[#555552]";
 	return (
-		<SectionFrame spacing={data.spacing} defaults={DEFAULTS} theme={data.theme} className="bg-white">
+		<SectionFrame spacing={data.spacing} defaults={DEFAULTS} theme={data.theme} className="bg-white max-md:dark:bg-[#090909]!">
 			<div
-				className={`relative mx-auto flex max-w-[1232px] flex-col overflow-hidden rounded-3xl p-6 md:p-[72px] ${dark ? "bg-charcoal text-white" : "bg-surface text-ink"} max-md:gap-[18px] max-md:rounded max-md:bg-[#171717]! max-md:text-[#f8f8f7]`}
+				className={`relative mx-auto flex max-w-[1232px] flex-col overflow-hidden rounded-3xl p-6 md:p-[72px] ${dark ? "bg-charcoal text-white" : "bg-surface text-ink"} max-md:gap-[18px] max-md:rounded max-md:bg-[#171717]! max-md:text-[#f8f8f7] max-md:dark:rounded-2xl`}
 				style={{ backgroundColor: colorVar(data.background.color) ?? undefined }}
 			>
 				<div className="relative z-[1] flex w-full max-w-[700px] flex-col gap-3 pt-[3px] max-md:gap-[18px] max-md:pt-0 md:w-[672px]">
