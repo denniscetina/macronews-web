@@ -21,7 +21,8 @@ const DEFAULTS = {
 const LIST_DEFAULTS = {
 	padding: {
 		desktop: { top: "4rem", right: "2rem", bottom: "8rem", left: "2rem" },
-		mobile: { top: "1.5rem", right: "0", bottom: "2rem", left: "0" },
+		// Figma "Editorial móvil" > Noticias cerca de ti: 40px above and below, 20px at the sides.
+		mobile: { top: "2.5rem", right: "0", bottom: "2.5rem", left: "0" },
 	},
 };
 
@@ -56,11 +57,11 @@ export default async function NewsCarousel({ data, lang, context }) {
 			defaults={isList ? LIST_DEFAULTS : category ? CATEGORY_DEFAULTS : DEFAULTS}
 			backgroundColor={data.backgroundColor}
 			theme={data.theme}
-			className={`${dark ? "bg-ink text-white" : "bg-white text-ink"} ${isList ? `border-y ${dark ? "border-white/15" : "border-[#e5e5e5]"}` : ""}`}
+			className={`${dark ? "bg-ink text-white" : "bg-white text-ink"} ${isList ? `md:border-y ${dark ? "border-white/15" : "border-[#e5e5e5] max-md:bg-[#f7f7f5]"}` : ""}`}
 		>
-			<div className={isList ? "mx-auto w-full max-w-[1280px] px-4 md:px-0" : category ? "mx-auto w-full max-w-[1280px] px-4 md:px-20" : "mx-auto w-full max-w-[1360px] px-5 md:px-6"}>
-				<div className={`${isList ? "mb-8 md:mb-12" : "mb-8 max-md:mb-6"} grid items-end gap-4 md:border-b md:border-neutral-200 md:pb-4 md:grid-cols-2 md:gap-1 ${isList ? "max-md:border-b max-md:border-neutral-200 max-md:pb-4" : "max-md:gap-6"}`}>
-					<SectionHeading heading={data.heading} dark={dark} editorial={!isList && !category} />
+			<div className={isList ? "mx-auto w-full max-w-[1280px] px-5 md:px-0" : category ? "mx-auto w-full max-w-[1280px] px-4 md:px-20" : "mx-auto w-full max-w-[1360px] px-5 md:px-6"}>
+				<div className={`${isList ? "mb-8 max-md:mb-6 md:mb-12" : "mb-8 max-md:mb-6"} grid items-end gap-4 md:border-b md:border-neutral-200 md:pb-4 md:grid-cols-2 md:gap-1 max-md:gap-6`}>
+					<SectionHeading heading={data.heading} dark={dark} editorial={!category} />
 					{data.ads ? <AdSlot ads={data.ads} lang={lang} label={modules.news.adLabel} only="desktop" className="w-full justify-self-end" /> : null}
 					{data.ads ? <AdSlot ads={data.ads} lang={lang} label={modules.news.adLabel} only="mobile" /> : null}
 				</div>
