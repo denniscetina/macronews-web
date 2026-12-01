@@ -34,7 +34,7 @@ export default function SectionHeading({ heading, dark = false, eyebrowColor = "
 			<p className={`text-xs/[18px] font-medium uppercase tracking-[2px] text-burgundy md:max-w-[475px] md:text-right ${editorial ? "max-md:font-[family-name:var(--font-work-sans)] max-md:text-[11px]/[1.5] max-md:tracking-[0.6px] max-md:text-[#626262]" : ""}`}>{heading.subtitle}</p>
 		) : (
 			<p
-				className={`mt-1 text-sm/5 font-semibold uppercase tracking-[0.1em] ${dark ? "text-gray" : "text-muted"} ${editorial ? `max-md:mt-[10px] max-md:font-[family-name:var(--font-work-sans)] max-md:text-[11px]/[1.5] max-md:font-medium max-md:tracking-[0.6px] ${dark ? "max-md:text-[#bdbdb8]" : "max-md:text-[#626262]"}` : ""}`}
+				className={`mt-1 text-sm/5 font-semibold uppercase tracking-[0.1em] ${dark ? "text-gray" : "text-muted"} ${editorial ? `max-md:mt-[10px] max-md:font-[family-name:var(--font-work-sans)] max-md:text-[11px]/[1.5] max-md:font-medium max-md:tracking-[0.6px] ${dark ? "max-md:text-[#bdbdb8]" : "max-md:text-[#626262] max-md:dark:text-[#bdbdb8]"}` : ""}`}
 			>
 				{heading.subtitle}
 			</p>
@@ -55,13 +55,13 @@ export default function SectionHeading({ heading, dark = false, eyebrowColor = "
 						{heading.eyebrow}
 					</p>
 				) : null}
-				{editorial ? <span aria-hidden="true" className="mb-[10px] block h-[3px] bg-[#c5111a] md:hidden" /> : null}
+				{editorial ? <span aria-hidden="true" className="mb-[10px] block h-[3px] bg-[#c5111a] md:hidden max-md:dark:h-[5px] max-md:dark:w-10" /> : null}
 				{heading.text || heading.secondaryText ? (
 					<Tag
 						className={
 							brief
 								? "font-display text-[2rem]/9 font-bold uppercase tracking-[-1.2px] text-balance md:text-[40px]/12"
-								: `font-display text-[2rem]/8 font-black uppercase tracking-[-0.05em] text-balance md:text-5xl/[48px] ${editorial ? "max-md:text-[27px]/[1.05] max-md:tracking-[-1px]" : ""}`
+								: `font-display text-[2rem]/8 font-black uppercase tracking-[-0.05em] text-balance md:text-5xl/[48px] ${editorial ? "max-md:text-[27px]/[1.05] max-md:tracking-[-1px] max-md:dark:font-[family-name:var(--font-space-grotesk)] max-md:dark:text-[32px]/[1.05] max-md:dark:font-bold max-md:dark:[&>span]:text-[#f8f8f7]!" : ""}`
 						}
 					>
 						{heading.text ? <span style={{ color: colorVar(heading.color) ?? base }}>{heading.text}</span> : null}

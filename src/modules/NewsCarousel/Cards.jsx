@@ -135,20 +135,69 @@ export function CategoryCard({ item, card, lang, labels }) {
  */
 export function MobileArticle({ item, card, labels, lang }) {
 	return (
-		<article className="flex flex-col gap-[14px] border-b border-[#ddddda] pb-6">
-			<SiteLink href={item.url} className="relative block aspect-[350/224] overflow-hidden bg-charcoal">
+		<article className="flex flex-col gap-[14px] border-b border-[#ddddda] pb-6 dark:border-[#383835]">
+			<SiteLink href={item.url} className="relative block aspect-[350/224] overflow-hidden bg-charcoal dark:rounded-[10px]">
 				<NewsImage image={item.image} sizes="100vw" />
 				{item.format === "reel" ? <PlayBadge label={labels.reel} /> : null}
 			</SiteLink>
 			<div className="flex flex-col items-start gap-2">
 				{card.showCategory && item.kicker ? (
-					<span className="border-[0.5px] border-[#a3a3a3] bg-[#f4f4f2] px-3.5 py-2 font-[family-name:var(--font-space-grotesk)] text-[10px]/[10px] font-bold uppercase text-[#c5111a]">{item.kicker}</span>
+					<span className="border-[0.5px] border-[#a3a3a3] bg-[#f4f4f2] px-3.5 py-2 font-[family-name:var(--font-space-grotesk)] text-[10px]/[10px] font-bold uppercase text-[#c5111a] dark:rounded-md dark:bg-[#171717] dark:text-[#ffee04]">{item.kicker}</span>
 				) : null}
-				<h3 className="line-clamp-4 font-[family-name:var(--font-work-sans)] text-[23px]/[1.22] font-bold tracking-[-0.4px] text-[#171717]">
+				<h3 className="line-clamp-4 font-[family-name:var(--font-work-sans)] text-[23px]/[1.22] font-bold tracking-[-0.4px] text-[#171717] dark:font-[family-name:var(--font-space-grotesk)] dark:text-[#f8f8f7]">
 					<SiteLink href={item.url}>{item.title}</SiteLink>
 				</h3>
-				{card.showExcerpt && item.excerpt ? <p className="line-clamp-3 font-[family-name:var(--font-work-sans)] text-sm/[1.5] text-[#626262]">{item.excerpt}</p> : null}
-				<CardMeta item={item} meta={card.meta} labels={labels} lang={lang} className="flex-col items-start gap-0 font-[family-name:var(--font-work-sans)] text-[11px]/[1.5] text-[#626262]" dot="hidden" />
+				{card.showExcerpt && item.excerpt ? <p className="line-clamp-3 font-[family-name:var(--font-work-sans)] text-sm/[1.5] text-[#626262] dark:text-[#bdbdb8]">{item.excerpt}</p> : null}
+				<CardMeta item={item} meta={card.meta} labels={labels} lang={lang} className="flex-col items-start gap-0 font-[family-name:var(--font-work-sans)] text-[11px]/[1.5] text-[#626262] dark:text-[#bdbdb8]" dot="hidden" />
+			</div>
+		</article>
+	);
+}
+
+/** Dark tag of the compact and split stories (Figma "Revista nocturna móvil" > Category > Tag): #171717, 0.5px #A3A3A3, radius 6, 8/14, Space Grotesk 700 10 #FFEE04. */
+function DarkTag({ children }) {
+	return (
+		<span className="inline-block rounded-md border-[0.5px] border-[#a3a3a3] bg-[#171717] px-3.5 py-2 font-[family-name:var(--font-space-grotesk)] text-[10px]/[10px] font-bold uppercase text-[#ffee04]">{children}</span>
+	);
+}
+
+/**
+ * Dark compact story (Figma "Revista nocturna móvil" > Compact story grid > Article, 167 wide, two side by side 16px apart): 167x144 photo
+ * (radius 10), 14px, tag and headline 8px apart (Space Grotesk 700 17/122 %, -0.4 px, #F8F8F7, up to 6 lines), 24px and a 1px #383835 line.
+ */
+export function DarkCompact({ item, card, labels }) {
+	return (
+		<article className="flex min-w-0 flex-col gap-[14px] border-b border-[#383835] pb-6">
+			<SiteLink href={item.url} className="relative block h-36 overflow-hidden rounded-[10px] bg-charcoal">
+				<NewsImage image={item.image} sizes="50vw" />
+				{item.format === "reel" ? <PlayBadge label={labels.reel} /> : null}
+			</SiteLink>
+			<div className="flex flex-col items-start gap-2">
+				{card.showCategory && item.kicker ? <DarkTag>{item.kicker}</DarkTag> : null}
+				<h3 className="line-clamp-6 font-[family-name:var(--font-space-grotesk)] text-[17px]/[1.22] font-bold tracking-[-0.4px] text-[#f8f8f7]">
+					<SiteLink href={item.url}>{item.title}</SiteLink>
+				</h3>
+			</div>
+		</article>
+	);
+}
+
+/**
+ * Dark split story (Figma "Revista nocturna móvil" > Split story): 20px above and below, 16px between the 112x136 photo (radius 8) and the
+ * text (tag and headline 8px apart, Space Grotesk 700 17/122 %, -0.4 px, #F8F8F7, up to 4 lines), 1px #383835 line below.
+ */
+export function DarkSplit({ item, card, labels }) {
+	return (
+		<article className="flex gap-4 border-b border-[#383835] py-5">
+			<SiteLink href={item.url} className="relative block h-[136px] w-28 shrink-0 overflow-hidden rounded-lg bg-charcoal">
+				<NewsImage image={item.image} sizes="112px" />
+				{item.format === "reel" ? <PlayBadge label={labels.reel} /> : null}
+			</SiteLink>
+			<div className="flex min-w-0 flex-1 flex-col items-start gap-2">
+				{card.showCategory && item.kicker ? <DarkTag>{item.kicker}</DarkTag> : null}
+				<h3 className="line-clamp-4 font-[family-name:var(--font-space-grotesk)] text-[17px]/[1.22] font-bold tracking-[-0.4px] text-[#f8f8f7]">
+					<SiteLink href={item.url}>{item.title}</SiteLink>
+				</h3>
 			</div>
 		</article>
 	);

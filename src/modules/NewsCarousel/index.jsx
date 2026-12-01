@@ -4,7 +4,7 @@ import Topics from "./Topics";
 import SectionFrame from "@/components/ui/SectionFrame";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getDictionary } from "@/i18n";
-import { MobileArticle } from "./Cards";
+import { DarkCompact, DarkSplit, MobileArticle } from "./Cards";
 import Carousel from "./Carousel.client";
 import List from "./List.client";
 
@@ -57,7 +57,7 @@ export default async function NewsCarousel({ data, lang, context }) {
 			defaults={isList ? LIST_DEFAULTS : category ? CATEGORY_DEFAULTS : DEFAULTS}
 			backgroundColor={data.backgroundColor}
 			theme={data.theme}
-			className={`${dark ? "bg-ink text-white" : "bg-white text-ink"} ${isList ? `md:border-y ${dark ? "border-white/15" : "border-[#e5e5e5] max-md:bg-[#f7f7f5]"}` : ""}`}
+			className={`${dark ? "bg-ink text-white" : "bg-white text-ink"} max-md:dark:bg-[#090909]! ${isList ? `md:border-y ${dark ? "border-white/15" : "border-[#e5e5e5] max-md:bg-[#f7f7f5]"}` : ""}`}
 		>
 			<div className={isList ? "mx-auto w-full max-w-[1280px] px-5 md:px-0" : category ? "mx-auto w-full max-w-[1280px] px-4 md:px-20" : "mx-auto w-full max-w-[1360px] px-5 md:px-6"}>
 				<div className={`${isList ? "mb-8 max-md:mb-6 md:mb-12" : "mb-8 max-md:mb-6"} grid items-end gap-4 md:border-b md:border-neutral-200 md:pb-4 md:grid-cols-2 md:gap-1 max-md:gap-6`}>
@@ -73,11 +73,32 @@ export default async function NewsCarousel({ data, lang, context }) {
 				) : (
 					<>
 					{!category ? (
-						<div className="flex flex-col gap-6 md:hidden">
-							{data.items.map((item) => (
-								<MobileArticle key={item.id} item={item} card={data.card} labels={modules.news} lang={lang} />
-							))}
-						</div>
+						<>
+							<div className="flex flex-col gap-6 md:hidden max-md:dark:hidden">
+								{data.items.map((item) => (
+									<MobileArticle key={item.id} item={item} card={data.card} labels={modules.news} lang={lang} />
+								))}
+							</div>
+							{/* Dark (Figma "Revista nocturna móvil" > Feature and compact grid, 24px apart): the first news as a feature, the next two side by
+							    side (compact) and the rest as rows with the photo on the left (split). */}
+							<div className="hidden flex-col gap-6 max-md:dark:flex">
+								<MobileArticle item={data.items[0]} card={data.card} labels={modules.news} lang={lang} />
+								{data.items.length > 1 ? (
+									<div className="grid grid-cols-2 gap-4">
+										{data.items.slice(1, 3).map((item) => (
+											<DarkCompact key={item.id} item={item} card={data.card} labels={modules.news} />
+										))}
+									</div>
+								) : null}
+								{data.items.length > 3 ? (
+									<div>
+										{data.items.slice(3).map((item) => (
+											<DarkSplit key={item.id} item={item} card={data.card} labels={modules.news} />
+										))}
+									</div>
+								) : null}
+							</div>
+						</>
 					) : null}
 					<Carousel
 						items={data.items}
