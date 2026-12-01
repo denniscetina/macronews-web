@@ -4,6 +4,7 @@ import Topics from "./Topics";
 import SectionFrame from "@/components/ui/SectionFrame";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getDictionary } from "@/i18n";
+import { MobileArticle } from "./Cards";
 import Carousel from "./Carousel.client";
 import List from "./List.client";
 
@@ -11,7 +12,8 @@ import List from "./List.client";
 const DEFAULTS = {
 	padding: {
 		desktop: { top: "2rem", right: "0", bottom: "3rem", left: "0" },
-		mobile: { top: "1.5rem", right: "0", bottom: "2rem", left: "0" },
+		// Figma "Editorial móvil" > News section: 36px above, 24px below, 20px at the sides, 24px between pieces.
+		mobile: { top: "2.25rem", right: "0", bottom: "1.5rem", left: "0" },
 	},
 };
 // Figma "Section\AHORA CERCA DE TI" (the `list` variant): 1px #E5E5E5 line above and below, 64px above, 128px below and
@@ -56,9 +58,9 @@ export default async function NewsCarousel({ data, lang, context }) {
 			theme={data.theme}
 			className={`${dark ? "bg-ink text-white" : "bg-white text-ink"} ${isList ? `border-y ${dark ? "border-white/15" : "border-[#e5e5e5]"}` : ""}`}
 		>
-			<div className={isList ? "mx-auto w-full max-w-[1280px] px-4 md:px-0" : category ? "mx-auto w-full max-w-[1280px] px-4 md:px-20" : "mx-auto w-full max-w-[1360px] px-4 md:px-6"}>
-				<div className={`${isList ? "mb-8 md:mb-12" : "mb-8"} grid items-end gap-4 border-b border-neutral-200 pb-4 md:grid-cols-2 md:gap-1`}>
-					<SectionHeading heading={data.heading} dark={dark} />
+			<div className={isList ? "mx-auto w-full max-w-[1280px] px-4 md:px-0" : category ? "mx-auto w-full max-w-[1280px] px-4 md:px-20" : "mx-auto w-full max-w-[1360px] px-5 md:px-6"}>
+				<div className={`${isList ? "mb-8 md:mb-12" : "mb-8 max-md:mb-6"} grid items-end gap-4 md:border-b md:border-neutral-200 md:pb-4 md:grid-cols-2 md:gap-1 ${isList ? "max-md:border-b max-md:border-neutral-200 max-md:pb-4" : "max-md:gap-6"}`}>
+					<SectionHeading heading={data.heading} dark={dark} editorial={!isList && !category} />
 					{data.ads ? <AdSlot ads={data.ads} lang={lang} label={modules.news.adLabel} only="desktop" className="w-full justify-self-end" /> : null}
 					{data.ads ? <AdSlot ads={data.ads} lang={lang} label={modules.news.adLabel} only="mobile" /> : null}
 				</div>
@@ -68,6 +70,14 @@ export default async function NewsCarousel({ data, lang, context }) {
 				) : isList ? (
 					<List items={data.items} nearby={data.nearby} notice={data.notice} playback={data.playback} card={data.card} labels={modules.news} emptyState={modules.emptyState.news} lang={lang} />
 				) : (
+					<>
+					{!category ? (
+						<div className="flex flex-col gap-6 md:hidden">
+							{data.items.map((item) => (
+								<MobileArticle key={item.id} item={item} card={data.card} labels={modules.news} />
+							))}
+						</div>
+					) : null}
 					<Carousel
 						items={data.items}
 						variant={data.layoutVariant}
@@ -79,7 +89,9 @@ export default async function NewsCarousel({ data, lang, context }) {
 						card={data.card}
 						lang={lang}
 						category={category}
+						className={category ? "" : "max-md:hidden"}
 					/>
+					</>
 				)}
 			</div>
 		</SectionFrame>

@@ -17,7 +17,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat", display: "swap" });
 // Mobile design (Figma "Editorial móvil"): Space Grotesk for the utility bar, nav and labels, Work Sans for the copy.
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-space-grotesk", display: "swap" });
-const workSans = Work_Sans({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-work-sans", display: "swap" });
+const workSans = Work_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-work-sans", display: "swap" });
 
 const toUrl = (value) => {
 	try {

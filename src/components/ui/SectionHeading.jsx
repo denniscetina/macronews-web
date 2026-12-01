@@ -10,15 +10,18 @@ import { colorVar } from "@/lib/design-tokens";
  * 12/18 +2px, dark red, right aligned (it stacks under the title on mobile).
  * `variant="brief"` (Figma El Macro Brief): the eyebrow is a full-radius pill in Inter 600 10/14 +1.1px and the title is
  * Montserrat 700 40/48, -1.2px; the parts are spaced 12px apart (the caller sets the pill colors).
+ * `editorial` (mobile only, Figma "Editorial móvil" > Section heading): 3px #C5111A rule on top, 10px apart from the title
+ * (Montserrat 900 27/105 %, -1px) and the subtitle (Work Sans 500 11/150 %, +0.6px, #626262).
  * @param {{
  *   heading: { eyebrow?: string, text: string, secondaryText: string, level: string, subtitle: string, color: string, secondaryColor: string } | null,
  *   dark?: boolean,
  *   eyebrowColor?: string,
  *   eyebrowText?: string,
  *   variant?: "stacked" | "split" | "brief",
+ *   editorial?: boolean,
  * }} props
  */
-export default function SectionHeading({ heading, dark = false, eyebrowColor = "var(--color-primary)", eyebrowText = "var(--color-white)", variant = "stacked" }) {
+export default function SectionHeading({ heading, dark = false, eyebrowColor = "var(--color-primary)", eyebrowText = "var(--color-white)", variant = "stacked", editorial = false }) {
 	if (!heading) {
 		return null;
 	}
@@ -30,12 +33,17 @@ export default function SectionHeading({ heading, dark = false, eyebrowColor = "
 		split ? (
 			<p className="text-xs/[18px] font-medium uppercase tracking-[2px] text-burgundy md:max-w-[475px] md:text-right">{heading.subtitle}</p>
 		) : (
-			<p className={`mt-1 text-sm/5 font-semibold uppercase tracking-[0.1em] ${dark ? "text-gray" : "text-muted"}`}>{heading.subtitle}</p>
+			<p
+				className={`mt-1 text-sm/5 font-semibold uppercase tracking-[0.1em] ${dark ? "text-gray" : "text-muted"} ${editorial ? "max-md:mt-[10px] max-md:font-[family-name:var(--font-work-sans)] max-md:text-[11px]/[1.5] max-md:font-medium max-md:tracking-[0.6px] max-md:text-[#626262]" : ""}`}
+			>
+				{heading.subtitle}
+			</p>
 		)
 	) : null;
 	return (
 		<div className={split ? "flex min-w-0 flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-8" : brief ? "flex min-w-0 flex-col items-start gap-3" : "min-w-0"}>
 			<div className={brief ? "flex min-w-0 flex-col items-start gap-3" : "min-w-0"}>
+				{editorial ? <span aria-hidden="true" className="mb-[10px] block h-[3px] bg-[#c5111a] md:hidden" /> : null}
 				{heading.eyebrow ? (
 					<p
 						className={
@@ -53,7 +61,7 @@ export default function SectionHeading({ heading, dark = false, eyebrowColor = "
 						className={
 							brief
 								? "font-display text-[2rem]/9 font-bold uppercase tracking-[-1.2px] text-balance md:text-[40px]/12"
-								: "font-display text-[2rem]/8 font-black uppercase tracking-[-0.05em] text-balance md:text-5xl/[48px]"
+								: `font-display text-[2rem]/8 font-black uppercase tracking-[-0.05em] text-balance md:text-5xl/[48px] ${editorial ? "max-md:text-[27px]/[1.05] max-md:tracking-[-1px]" : ""}`
 						}
 					>
 						{heading.text ? <span style={{ color: colorVar(heading.color) ?? base }}>{heading.text}</span> : null}

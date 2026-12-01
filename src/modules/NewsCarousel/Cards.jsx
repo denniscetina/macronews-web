@@ -124,3 +124,29 @@ export function CategoryCard({ item, card, lang, labels }) {
 		</article>
 	);
 }
+
+/**
+ * Mobile article (Figma "Editorial móvil" > Article, 350 wide): 350x224 photo, 14px below the tag (#F4F4F2, 0.5px #A3A3A3,
+ * padding 8/14, Space Grotesk 700 10/10, #C5111A) and the headline (Work Sans 700 23/122 %, -0.4px, #171717, up to 4 lines),
+ * 8px apart, and a 1px #DDDDDA line 24px under it. The tag follows the CMS `card.showCategory`; the design has no excerpt or
+ * metadata line, so they are left out.
+ * @param {{ item: any, card: { showCategory: boolean }, labels: any }} props
+ */
+export function MobileArticle({ item, card, labels }) {
+	return (
+		<article className="flex flex-col gap-[14px] border-b border-[#ddddda] pb-6">
+			<SiteLink href={item.url} className="relative block aspect-[350/224] overflow-hidden bg-charcoal">
+				<NewsImage image={item.image} sizes="100vw" />
+				{item.format === "reel" ? <PlayBadge label={labels.reel} /> : null}
+			</SiteLink>
+			<div className="flex flex-col items-start gap-2">
+				{card.showCategory && item.kicker ? (
+					<span className="border-[0.5px] border-[#a3a3a3] bg-[#f4f4f2] px-3.5 py-2 font-[family-name:var(--font-space-grotesk)] text-[10px]/[10px] font-bold uppercase text-[#c5111a]">{item.kicker}</span>
+				) : null}
+				<h3 className="line-clamp-4 font-[family-name:var(--font-work-sans)] text-[23px]/[1.22] font-bold tracking-[-0.4px] text-[#171717]">
+					<SiteLink href={item.url}>{item.title}</SiteLink>
+				</h3>
+			</div>
+		</article>
+	);
+}
