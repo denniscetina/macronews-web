@@ -75,7 +75,8 @@
 		"categories": {
 			"noPosts": "Aún no hay noticias en esta categoría",
 			"goTo": "Ir a la categoría {name}",
-			"list": "Categorías"
+			"list": "Categorías",
+			"explore": "Explorar"
 		},
 		"items": {
 			"more": "Conocer más",

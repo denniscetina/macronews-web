@@ -103,6 +103,28 @@ function Panel({ category, viewAllLabel, navigation, playback, labels, carouselL
 }
 
 /**
+ * Mobile feature under the list (Figma "Editorial móvil" > Territory report): 350x320 photo, the category tag (Space Grotesk
+ * 700 10, #C5111A), the title (Montserrat 700 24/120 %, #171717) and the excerpt (Work Sans 400 14/150 %, #626262), 10px apart.
+ * It shows the first news of the active category; without news, nothing.
+ */
+function MobileFeature({ category }) {
+	const post = category.posts[0];
+	if (!post) {
+		return null;
+	}
+	return (
+		<SiteLink href={post.url} className="flex flex-col gap-2.5 md:hidden">
+			<span className="relative -mb-0.5 block h-80 overflow-hidden bg-charcoal">
+				<NewsImage image={post.image} sizes="100vw" />
+			</span>
+			{post.kicker ? <span className="font-[family-name:var(--font-space-grotesk)] text-[10px]/[10px] font-bold uppercase text-[#c5111a]">{post.kicker}</span> : null}
+			<span className="font-display text-2xl/[1.2] font-bold text-[#171717]">{post.title}</span>
+			{post.excerpt ? <span className="font-[family-name:var(--font-work-sans)] text-sm/[1.5] text-[#626262]">{post.excerpt}</span> : null}
+		</SiteLink>
+	);
+}
+
+/**
  * `list` variant: big category names on the left (7 of 12 columns), the news of the chosen one on the right (5 of 12).
  * The category follows hover / focus / the first tap; the next click on the active one (or on its arrow) opens its archive.
  * Figma rows: 1px #E5E5E5 line on top, 60/60 Montserrat 900 name (#C5111A active, #A3A3A3 the rest), 14px number.
@@ -112,12 +134,12 @@ export default function Categories({ categories, showNumbering, showPosts, viewA
 	const current = categories[active];
 
 	return (
-		<div className="grid gap-8 lg:grid-cols-[minmax(0,689.33fr)_minmax(0,478.67fr)] lg:gap-12">
+		<div className="grid gap-8 max-md:gap-6 lg:grid-cols-[minmax(0,689.33fr)_minmax(0,478.67fr)] lg:gap-12">
 			<ul aria-label={labels.list}>
 				{categories.map((category, index) => {
 					const isActive = index === active;
 					return (
-						<li key={category.id} className="border-t border-neutral-200 last:border-t-0">
+						<li key={category.id} className="border-t border-neutral-200 last:border-t-0 max-md:border-b max-md:border-t-0 max-md:border-[#ddddda]">
 							<SiteLink
 								href={category.url}
 								aria-current={isActive}
@@ -131,21 +153,27 @@ export default function Categories({ categories, showNumbering, showPosts, viewA
 										setActive(index);
 									}
 								}}
-								className="group flex items-start gap-[22px] py-5"
+								className="group flex items-start gap-[22px] py-5 max-md:items-center max-md:gap-2.5 max-md:py-4"
 							>
 								{showNumbering ? (
-									<span aria-hidden="true" className="mt-8 w-5 shrink-0 font-display text-sm/5 font-medium text-gray">
+									<span aria-hidden="true" className="mt-8 w-5 shrink-0 font-display text-sm/5 font-medium text-gray max-md:mt-0 max-md:w-3.5 max-md:font-[family-name:var(--font-space-grotesk)] max-md:text-[11px]/[11px] max-md:font-normal max-md:text-[#626262]">
 										{String(index + 1).padStart(2, "0")}
 									</span>
 								) : null}
 								<span
-									className={`flex items-center gap-4 font-display text-[2.25rem]/[2.25rem] font-black uppercase tracking-[-0.05em] transition-colors duration-300 ease-out sm:text-5xl/[3rem] lg:text-[60px]/[60px] ${
+									className={`flex items-center gap-4 max-md:flex-1 max-md:gap-2.5 font-display text-[2.25rem]/[2.25rem] font-black uppercase tracking-[-0.05em] transition-colors duration-300 ease-out sm:text-5xl/[3rem] lg:text-[60px]/[60px] ${
 										isActive ? "text-primary" : "text-gray group-hover:text-primary"
 									}`}
 								>
-									{category.name}
+									<span className="max-md:flex max-md:flex-1 max-md:flex-col max-md:gap-1 max-md:text-[23px]/[23px] max-md:font-bold max-md:tracking-[-0.9px] max-md:text-[#171717] max-md:data-[active=true]:text-[#c5111a]" data-active={isActive}>
+										{category.name}
+										<span className="hidden font-[family-name:var(--font-space-grotesk)] text-[9px]/[9px] font-normal tracking-[0.7px] text-[#626262] max-md:block">{labels.explore}</span>
+									</span>
+									<span aria-hidden="true" className="hidden font-sans text-xl/5 font-normal tracking-normal text-[#c5111a] max-md:block">
+										↗
+									</span>
 									{isActive && category.url ? (
-										<svg viewBox="0 0 24 24" aria-hidden="true" className="size-8 shrink-0 fill-none stroke-current stroke-[2.5] lg:size-10">
+										<svg viewBox="0 0 24 24" aria-hidden="true" className="size-8 shrink-0 fill-none stroke-current stroke-[2.5] max-md:hidden lg:size-10">
 											<path d="M5 12h14m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
 										</svg>
 									) : null}
@@ -155,8 +183,9 @@ export default function Categories({ categories, showNumbering, showPosts, viewA
 					);
 				})}
 			</ul>
+			{showPosts ? <MobileFeature category={current} /> : null}
 			{showPosts ? (
-				<div className="self-center" aria-live="polite">
+				<div className="self-center max-md:hidden" aria-live="polite">
 					<Panel category={current} viewAllLabel={viewAllLabel} navigation={navigation} playback={playback} labels={labels} carouselLabels={carouselLabels} />
 				</div>
 			) : null}
