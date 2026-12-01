@@ -12,7 +12,7 @@ export default function NavGrid({ items, label }) {
 		return null;
 	}
 	return (
-		<nav aria-label={label} className="border-b border-[#ddddda] bg-white px-5 py-4 md:hidden">
+		<nav aria-label={label} className="border-b border-[#ddddda] bg-white px-5 py-4 md:hidden dark:border-[#383835] dark:bg-[#090909]">
 			<ul className="grid grid-cols-3 gap-3">
 				{visible.map((item, index) => (
 					<li key={item.id ?? index}>
@@ -20,7 +20,7 @@ export default function NavGrid({ items, label }) {
 							href={item.href}
 							external={item.external}
 							target={item.target ?? undefined}
-							className="block font-[family-name:var(--font-space-grotesk)] text-[11px]/[14px] font-bold uppercase text-macro-black"
+							className="block font-[family-name:var(--font-space-grotesk)] text-[11px]/[14px] font-bold uppercase text-macro-black dark:text-[#f8f8f7]"
 						>
 							{item.label}
 						</SiteLink>

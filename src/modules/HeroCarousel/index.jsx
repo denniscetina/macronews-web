@@ -46,7 +46,7 @@ export default async function HeroCarousel({ data, lang }) {
 			backgroundColor={data.background.color}
 			theme={data.theme}
 			data-header-overlay=""
-			className={`relative overflow-hidden max-md:bg-white! max-md:text-macro-black ${dark ? "bg-primary text-white" : "bg-white text-ink"}`}
+			className={`relative overflow-hidden max-md:bg-white! max-md:text-macro-black max-md:dark:bg-[#090909]! max-md:dark:text-macro-white ${dark ? "bg-primary text-white" : "bg-white text-ink"}`}
 		>
 			<BackgroundImage image={data.background.image} />
 			<div className="relative mx-auto w-full max-w-7xl px-5 sm:px-4 md:px-12">

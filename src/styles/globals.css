@@ -312,6 +312,22 @@ body {
 		padding: 18px 20px;
 	}
 }
+/*
+ * Dark mode under 768px (Figma "Macronews · Revista nocturna móvil", 1268-22693): follows the system (`prefers-color-scheme`),
+ * there is no toggle. Page #090909, header #090909 (the light one is red).
+ */
+@media (max-width: 47.999rem) and (prefers-color-scheme: dark) {
+	:root {
+		color-scheme: dark;
+	}
+	body {
+		background: #090909;
+		color: #f8f8f7;
+	}
+	.site-header {
+		background: #090909;
+	}
+}
 .site-nav-item {
 	font-size: 0.75rem;
 	line-height: 1rem;
