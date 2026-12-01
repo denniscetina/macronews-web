@@ -80,6 +80,47 @@ function ReelCard({ item, onOpen, labels, newsLabels, lang }) {
 }
 
 /**
+ * Mobile reel (Figma "Editorial móvil" > Reel, 350 wide, 12px between parts): 350x360 cover (poster under a black 0 -> 80 %
+ * gradient, 12px inside) with the 36px yellow play button (#FFEE04, #171717 triangle) on the left and the duration on the
+ * right (Space Grotesk 400 11, #F8F8F7), then the category (Space Grotesk 700 10, #FFEE04), the title (Work Sans 700 20/130 %,
+ * #F8F8F7) and the date (Work Sans 400 11/150 %, #BDBDB8). Clicking it opens the Reel Mode like the desktop card.
+ */
+function MobileReel({ item, onOpen, labels, newsLabels, lang }) {
+	const duration = formatDuration(item.video.duration);
+	const ago = isToday(item.publishedAt) ? labels.today : timeAgo(item.publishedAt, newsLabels.ago, lang);
+	return (
+		<li>
+			<SiteLink
+				href={item.url}
+				aria-label={labels.card.replace("{title}", item.title)}
+				onClick={(event) => {
+					if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+						return;
+					}
+					event.preventDefault();
+					onOpen();
+				}}
+				className="flex flex-col gap-3"
+			>
+				<span className="relative isolate flex h-[360px] items-end justify-between overflow-hidden bg-[#171717] p-3">
+					<Image src={item.poster.url} alt="" fill sizes="100vw" className="object-cover" />
+					<span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/0 to-black/80" />
+					<span aria-hidden="true" className="relative flex size-9 items-center justify-center rounded-full bg-[#ffee04] text-[#171717]">
+						<svg viewBox="0 0 24 24" className="size-5 fill-none stroke-current" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+							<path d="M7 4.5 19 12 7 19.5z" />
+						</svg>
+					</span>
+					{duration ? <span className="relative font-[family-name:var(--font-space-grotesk)] text-[11px]/[11px] text-[#f8f8f7]">{duration}</span> : null}
+				</span>
+				{item.kicker ? <span className="font-[family-name:var(--font-space-grotesk)] text-[10px]/[10px] font-bold uppercase text-[#ffee04]">{item.kicker}</span> : null}
+				<span className="font-[family-name:var(--font-work-sans)] text-xl/[1.3] font-bold text-[#f8f8f7]">{item.title}</span>
+				{ago ? <span className="font-[family-name:var(--font-work-sans)] text-[11px]/[1.5] text-[#bdbdb8]">{ago}</span> : null}
+			</SiteLink>
+		</li>
+	);
+}
+
+/**
  * Splide carousel of reel cards: `slidesPerView.desktop` columns from 1280px (4 in the design, 24px apart), 3 and 2 on
  * the way down, `slidesPerView.mobile` (decimals show a piece of the next card) under 768px.
  */
@@ -88,9 +129,15 @@ export default function Carousel({ items, slidesPerView, navigation, feed, setti
 	const many = items.length > 1;
 	const mobileWidth = `${(100 / slidesPerView.mobile).toFixed(2)}%`;
 	return (
+		<>
+		<ul className="flex flex-col gap-8 md:hidden" aria-label={labels.list}>
+			{items.map((item, index) => (
+				<MobileReel key={item.id} item={item} onOpen={() => setOpened(index)} labels={labels} newsLabels={newsLabels} lang={lang} />
+			))}
+		</ul>
 		<Splide
 			hasTrack={false}
-			className="news-splide"
+			className="news-splide max-md:hidden"
 			options={{
 				type: "slide",
 				perPage: slidesPerView.desktop,
@@ -135,7 +182,8 @@ export default function Carousel({ items, slidesPerView, navigation, feed, setti
 					</div>
 				) : null}
 			</div>
-			{opened !== null ? (
+		</Splide>
+		{opened !== null ? (
 				<Gallery
 					items={items}
 					startIndex={opened}
@@ -148,6 +196,6 @@ export default function Carousel({ items, slidesPerView, navigation, feed, setti
 					onClose={() => setOpened(null)}
 				/>
 			) : null}
-		</Splide>
+		</>
 	);
 }

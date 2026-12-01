@@ -34,7 +34,7 @@ export default function SectionHeading({ heading, dark = false, eyebrowColor = "
 			<p className="text-xs/[18px] font-medium uppercase tracking-[2px] text-burgundy md:max-w-[475px] md:text-right">{heading.subtitle}</p>
 		) : (
 			<p
-				className={`mt-1 text-sm/5 font-semibold uppercase tracking-[0.1em] ${dark ? "text-gray" : "text-muted"} ${editorial ? "max-md:mt-[10px] max-md:font-[family-name:var(--font-work-sans)] max-md:text-[11px]/[1.5] max-md:font-medium max-md:tracking-[0.6px] max-md:text-[#626262]" : ""}`}
+				className={`mt-1 text-sm/5 font-semibold uppercase tracking-[0.1em] ${dark ? "text-gray" : "text-muted"} ${editorial ? `max-md:mt-[10px] max-md:font-[family-name:var(--font-work-sans)] max-md:text-[11px]/[1.5] max-md:font-medium max-md:tracking-[0.6px] ${dark ? "max-md:text-[#bdbdb8]" : "max-md:text-[#626262]"}` : ""}`}
 			>
 				{heading.subtitle}
 			</p>

@@ -11,6 +11,7 @@ import Carousel from "./Carousel.client";
 const DEFAULTS = {
 	padding: {
 		desktop: { top: "6rem", right: "2rem", bottom: "6rem", left: "2rem" },
+		// Figma "Editorial móvil" > Macro reels: 40px above and below, 20px at the sides, 24px between pieces.
 		mobile: { top: "2.5rem", right: "1.25rem", bottom: "2.5rem", left: "1.25rem" },
 	},
 };
@@ -33,9 +34,9 @@ export default async function ReelsCarousel({ data, lang }) {
 			theme={data.theme}
 			className={`border-t ${dark ? "border-[#171717] bg-[#0e0e0e] text-white" : "border-[#e5e5e5] bg-white text-ink"}`}
 		>
-			<div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 md:gap-12">
-				<div className={`grid items-end gap-4 border-b pb-4 md:grid-cols-2 md:gap-0 ${dark ? "border-[#262626]" : "border-neutral-200"}`}>
-					<SectionHeading heading={data.heading} dark={dark} />
+			<div className="mx-auto flex w-full max-w-[1280px] flex-col gap-6 md:gap-12">
+				<div className={`grid items-end gap-4 md:border-b md:pb-4 md:grid-cols-2 md:gap-0 max-md:gap-6 ${dark ? "border-[#262626]" : "border-neutral-200"}`}>
+					<SectionHeading heading={data.heading} dark={dark} editorial />
 					{data.ads ? <AdSlot ads={data.ads} lang={lang} label={modules.news.adLabel} only="desktop" className="w-full justify-self-end" /> : null}
 					{data.ads ? <AdSlot ads={data.ads} lang={lang} label={modules.news.adLabel} only="mobile" /> : null}
 				</div>
