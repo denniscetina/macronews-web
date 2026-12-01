@@ -51,6 +51,8 @@ export default async function NewsCarousel({ data, lang, context }) {
 	// No news: the section keeps its frame and heading and shows the "no news" placeholder (the list variant asks the CMS at run time
 	// and shows it itself).
 	const empty = !isList && data.items.length === 0;
+	// A list with excerpts ("Lo más leído") keeps one kind of row in dark mode; the others use the feature + pair + rows layout (Figma oscuro).
+	const rich = data.card.showExcerpt;
 	return (
 		<SectionFrame
 			spacing={data.spacing}
@@ -74,14 +76,14 @@ export default async function NewsCarousel({ data, lang, context }) {
 					<>
 					{!category ? (
 						<>
-							<div className="flex flex-col gap-6 md:hidden max-md:dark:hidden">
+							<div className={`flex flex-col gap-6 md:hidden ${rich ? "max-md:dark:gap-2" : "max-md:dark:hidden"}`}>
 								{data.items.map((item) => (
 									<MobileArticle key={item.id} item={item} card={data.card} labels={modules.news} lang={lang} />
 								))}
 							</div>
 							{/* Dark (Figma "Revista nocturna móvil" > Feature and compact grid, 24px apart): the first news as a feature, the next two side by
 							    side (compact) and the rest as rows with the photo on the left (split). */}
-							<div className="hidden flex-col gap-6 max-md:dark:flex">
+							<div className={`hidden flex-col gap-6 ${rich ? "" : "max-md:dark:flex"}`}>
 								<MobileArticle item={data.items[0]} card={data.card} labels={modules.news} lang={lang} />
 								{data.items.length > 1 ? (
 									<div className="grid grid-cols-2 gap-4">
