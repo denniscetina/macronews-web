@@ -24,7 +24,7 @@ export default async function StoriesCarousel({ data, lang }) {
 			defaults={{ padding: { mobile: { top: "2rem", right: "0", bottom: "2rem", left: "0" } } }}
 			backgroundColor={data.backgroundColor}
 			theme={data.theme}
-			className={`md:border-t ${dark ? "border-white/15 bg-ink text-white" : "border-[#e5e5e5] bg-white text-[#171717]"}`}
+			className={`max-md:dark:bg-[#090909]! md:border-t ${dark ? "border-white/15 bg-ink text-white" : "border-[#e5e5e5] bg-white text-[#171717]"}`}
 		>
 			<div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-5 max-md:gap-6 md:px-8">
 				{heading ? (
@@ -34,7 +34,7 @@ export default async function StoriesCarousel({ data, lang }) {
 						) : (
 							<span aria-hidden="true" className="block h-8 max-md:hidden" />
 						)}
-						{heading.subtitle ? <p className="font-display text-xs/5 font-medium uppercase max-md:text-[11px]/[17.6px] max-md:font-semibold">{heading.subtitle}</p> : null}
+						{heading.subtitle ? <p className="font-display text-xs/5 font-medium uppercase max-md:text-[11px]/[17.6px] max-md:font-semibold max-md:dark:text-[#bdbdb8]">{heading.subtitle}</p> : null}
 					</div>
 				) : null}
 				<Row topics={data.topics} navigation={data.navigation} labels={modules.stories} carouselLabels={modules.carousel} dark={dark} />
