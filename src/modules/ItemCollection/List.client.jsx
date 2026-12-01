@@ -39,21 +39,21 @@ export default function List({ items, showNumbering, imagePosition, accent, dark
 				const imageMobile = item.image.mobile ?? item.image.desktop;
 				return (
 					<li key={`${index}-${item.title}`} style={{ boxShadow: `inset 0 -1px 0 0 ${line}` }}
-						className={`relative flex motion-safe:transition-[min-height] motion-safe:duration-300 ${isActive ? "md:min-h-[220px]" : "md:min-h-0"} ${left && image && isActive ? "md:pl-[371px]" : ""}`}>
+						className={`relative flex max-md:grid max-md:grid-cols-[14px_1fr] max-md:items-start max-md:gap-x-2.5 max-md:gap-y-3.5 max-md:py-6 max-md:shadow-[inset_0_-1px_0_0_#ddddda]! motion-safe:transition-[min-height] motion-safe:duration-300 ${isActive ? "md:min-h-[220px]" : "md:min-h-0"} ${left && image && isActive ? "md:pl-[371px]" : ""}`}>
 						{showNumbering ? (
 							<span
-								className="w-11 shrink-0 pb-6 pt-6 font-display text-sm/7 md:pb-8 md:pt-8"
+								className="w-11 shrink-0 pb-6 pt-6 font-display text-sm/7 max-md:w-auto max-md:py-0 max-md:font-[family-name:var(--font-space-grotesk)] max-md:text-[11px]/[1.1] max-md:font-normal! max-md:text-[#626262]! max-md:opacity-100! md:pb-8 md:pt-8"
 								style={{ color: isActive ? accent : dark ? "var(--color-white)" : "var(--color-macro-black)", opacity: isActive ? 1 : 0.33, fontWeight: isActive ? 600 : 500 }}
 								aria-hidden="true"
 							>
 								{String(index + 1).padStart(2, "0")}
 							</span>
 						) : null}
-						<div className="flex min-w-0 flex-1 flex-col gap-3 py-6 pl-0 pr-0 md:py-8 md:pl-4 md:pr-12">
-							<Tag className="m-0">
+						<div className="flex min-w-0 flex-1 flex-col gap-3 py-6 pl-0 pr-0 max-md:contents md:py-8 md:pl-4 md:pr-12">
+							<Tag className="m-0 min-w-0">
 								<button type="button" aria-expanded={isActive} onClick={() => setActive(index)} className="text-left">
 									<span
-										className="block font-display text-2xl/[normal] font-extrabold uppercase tracking-[-2px] motion-safe:transition-colors"
+										className="block font-display text-2xl/[normal] font-extrabold uppercase tracking-[-2px] max-md:text-[22px]/[1.1] max-md:font-bold max-md:tracking-[-0.6px] motion-safe:transition-colors"
 										style={{ color: isActive ? accent : dark ? "var(--color-white)" : "var(--color-ink)" }}
 									>
 										{item.title}
@@ -61,8 +61,9 @@ export default function List({ items, showNumbering, imagePosition, accent, dark
 								</button>
 							</Tag>
 							{item.description ? (
-								<p className={`text-sm ${isActive ? "max-w-[703px] leading-[22px]" : "leading-5"} ${dark ? "text-white/70" : "text-[#555552]"}`}>{item.description}</p>
+								<p className={`text-sm ${isActive ? "max-w-[703px] leading-[22px]" : "leading-5"} ${dark ? "text-white/70" : "text-[#555552]"} max-md:col-span-2 max-md:font-[family-name:var(--font-work-sans)] max-md:text-sm/[1.5] max-md:text-[#626262]`}>{item.description}</p>
 							) : null}
+							<div className={`max-md:col-span-2 max-md:flex max-md:items-center max-md:justify-between md:contents ${isActive ? "" : "max-md:hidden"}`}>
 							{item.cta ? (
 								<div className={`grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-300 ${isActive ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`} inert={!isActive}>
 									<div className="overflow-hidden">
@@ -82,8 +83,9 @@ export default function List({ items, showNumbering, imagePosition, accent, dark
 								</div>
 							) : null}
 							{imageMobile && isActive ? (
-								<CmsImage image={imageMobile} alt={imageMobile.alt} width={IMAGE.width} height={IMAGE.height} className="mt-3 h-[180px] w-full max-w-[371px] object-contain object-left opacity-75 md:hidden" />
+								<CmsImage image={imageMobile} alt={imageMobile.alt} width={IMAGE.width} height={IMAGE.height} className="size-[82px] shrink-0 object-cover opacity-75 md:hidden" />
 							) : null}
+							</div>
 						</div>
 						{image ? (
 							<div aria-hidden={!isActive} className={`pointer-events-none absolute top-1/2 hidden -translate-y-1/2 motion-safe:transition-opacity motion-safe:duration-300 md:block ${isActive ? "opacity-100" : "opacity-0"} ${left ? "left-0" : "right-0"}`}>

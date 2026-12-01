@@ -9,7 +9,8 @@ import List from "./List.client";
 const DEFAULTS = {
 	padding: {
 		desktop: { top: "2rem", right: "2rem", bottom: "2rem", left: "2rem" },
-		mobile: { top: "1.5rem", right: "1rem", bottom: "1.5rem", left: "1rem" },
+		// Figma "Editorial móvil" > Macro secciones: 40px above and below, 20px at the sides, 24px between pieces.
+		mobile: { top: "2.5rem", right: "1.25rem", bottom: "2.5rem", left: "1.25rem" },
 	},
 };
 
@@ -33,9 +34,9 @@ export default async function ItemCollection({ data, lang }) {
 			theme={data.theme}
 			className={`border-t ${dark ? "border-white/15 bg-ink text-white" : "border-[#e5e5e5] bg-white text-ink"}`}
 		>
-			<div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-0 pb-8 md:px-16">
-				<div className="pb-8 pt-10 md:pb-12 md:pt-16">
-					<SectionHeading heading={data.heading} dark={dark} eyebrowColor={accent} variant="split" />
+			<div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-0 pb-8 max-md:gap-6 max-md:pb-0 md:px-16">
+				<div className="pb-8 pt-10 max-md:p-0 md:pb-12 md:pt-16">
+					<SectionHeading heading={data.heading} dark={dark} eyebrowColor={accent} variant="split" editorial />
 				</div>
 				<List
 					items={data.items}

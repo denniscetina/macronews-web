@@ -31,7 +31,7 @@ export default function SectionHeading({ heading, dark = false, eyebrowColor = "
 	const brief = variant === "brief";
 	const subtitle = heading.subtitle ? (
 		split ? (
-			<p className="text-xs/[18px] font-medium uppercase tracking-[2px] text-burgundy md:max-w-[475px] md:text-right">{heading.subtitle}</p>
+			<p className={`text-xs/[18px] font-medium uppercase tracking-[2px] text-burgundy md:max-w-[475px] md:text-right ${editorial ? "max-md:font-[family-name:var(--font-work-sans)] max-md:text-[11px]/[1.5] max-md:tracking-[0.6px] max-md:text-[#626262]" : ""}`}>{heading.subtitle}</p>
 		) : (
 			<p
 				className={`mt-1 text-sm/5 font-semibold uppercase tracking-[0.1em] ${dark ? "text-gray" : "text-muted"} ${editorial ? `max-md:mt-[10px] max-md:font-[family-name:var(--font-work-sans)] max-md:text-[11px]/[1.5] max-md:font-medium max-md:tracking-[0.6px] ${dark ? "max-md:text-[#bdbdb8]" : "max-md:text-[#626262]"}` : ""}`}
@@ -41,21 +41,21 @@ export default function SectionHeading({ heading, dark = false, eyebrowColor = "
 		)
 	) : null;
 	return (
-		<div className={split ? "flex min-w-0 flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-8" : brief ? "flex min-w-0 flex-col items-start gap-3" : "min-w-0"}>
+		<div className={split ? `flex min-w-0 flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-8 ${editorial ? "max-md:gap-[10px]" : ""}` : brief ? "flex min-w-0 flex-col items-start gap-3" : "min-w-0"}>
 			<div className={brief ? "flex min-w-0 flex-col items-start gap-3" : "min-w-0"}>
-				{editorial ? <span aria-hidden="true" className="mb-[10px] block h-[3px] bg-[#c5111a] md:hidden" /> : null}
 				{heading.eyebrow ? (
 					<p
 						className={
 								brief
 									? "inline-block rounded-full px-3 py-1.5 text-[10px]/[14px] font-semibold uppercase tracking-[1.1px]"
-									: "mb-4 inline-block rounded px-3 py-1.5 text-xs/[15px] font-bold uppercase tracking-[2px]"
+									: `mb-4 inline-block rounded px-3 py-1.5 text-xs/[15px] font-bold uppercase tracking-[2px] ${editorial ? "max-md:mb-6 max-md:bg-transparent! max-md:p-0 max-md:font-[family-name:var(--font-space-grotesk)] max-md:text-[10px]/[10px] max-md:tracking-[1px] max-md:text-(--eyebrow)!" : ""}`
 							}
-						style={{ backgroundColor: eyebrowColor, color: eyebrowText }}
+						style={{ backgroundColor: eyebrowColor, color: eyebrowText, "--eyebrow": eyebrowColor }}
 					>
 						{heading.eyebrow}
 					</p>
 				) : null}
+				{editorial ? <span aria-hidden="true" className="mb-[10px] block h-[3px] bg-[#c5111a] md:hidden" /> : null}
 				{heading.text || heading.secondaryText ? (
 					<Tag
 						className={
