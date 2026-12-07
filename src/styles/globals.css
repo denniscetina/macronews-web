@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+/* Dark mode is hidden: `dark:` only applies under an ancestor with the `dark` class, which nothing sets. Remove this line to follow the system again (prefers-color-scheme). */
+@custom-variant dark (&:where(.dark, .dark *));
 @import "@splidejs/splide/dist/css/splide-core.min.css";
 
 /*
@@ -313,18 +315,18 @@ body {
 	}
 }
 /*
- * Dark mode under 768px (Figma "Macronews · Revista nocturna móvil", 1268-22693): follows the system (`prefers-color-scheme`),
- * there is no toggle. Page #090909, header #090909 (the light one is red). Only the Home is designed: the other pages keep their light
- * sections (the body color is left alone on purpose so their text does not turn light on a light background).
+ * Dark mode under 768px (Figma "Macronews · Revista nocturna móvil", 1268-22693): HIDDEN for now (see the `dark` variant at the top, it only
+ * applies under `.dark`). To bring it back, remove that variant and swap `html.dark` below for the media query
+ * `@media (max-width: 47.999rem) and (prefers-color-scheme: dark)`. Page #090909, header #090909 (the light one is red). Only the Home is designed.
  */
-@media (max-width: 47.999rem) and (prefers-color-scheme: dark) {
-	:root {
+@media (max-width: 47.999rem) {
+	html.dark {
 		color-scheme: dark;
 	}
-	body {
+	html.dark body {
 		background: #090909;
 	}
-	.site-header {
+	html.dark .site-header {
 		background: #090909;
 	}
 }
