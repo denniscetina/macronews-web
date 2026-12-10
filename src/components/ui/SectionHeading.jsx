@@ -10,18 +10,15 @@ import { colorVar } from "@/lib/design-tokens";
  * 12/18 +2px, dark red, right aligned (it stacks under the title on mobile).
  * `variant="brief"` (Figma El Macro Brief): the eyebrow is a full-radius pill in Inter 600 10/14 +1.1px and the title is
  * Montserrat 700 40/48, -1.2px; the parts are spaced 12px apart (the caller sets the pill colors).
- * `editorial` (mobile only, Figma "Editorial móvil" > Section heading): 3px #C5111A rule on top, 10px apart from the title
- * (Montserrat 900 27/105 %, -1px) and the subtitle (Work Sans 500 11/150 %, +0.6px, #626262).
  * @param {{
  *   heading: { eyebrow?: string, text: string, secondaryText: string, level: string, subtitle: string, color: string, secondaryColor: string } | null,
  *   dark?: boolean,
  *   eyebrowColor?: string,
  *   eyebrowText?: string,
  *   variant?: "stacked" | "split" | "brief",
- *   editorial?: boolean,
  * }} props
  */
-export default function SectionHeading({ heading, dark = false, eyebrowColor = "var(--color-primary)", eyebrowText = "var(--color-white)", variant = "stacked", editorial = false }) {
+export default function SectionHeading({ heading, dark = false, eyebrowColor = "var(--color-primary)", eyebrowText = "var(--color-white)", variant = "stacked" }) {
 	if (!heading) {
 		return null;
 	}
@@ -31,37 +28,32 @@ export default function SectionHeading({ heading, dark = false, eyebrowColor = "
 	const brief = variant === "brief";
 	const subtitle = heading.subtitle ? (
 		split ? (
-			<p className={`text-xs/[18px] font-medium uppercase tracking-[2px] text-burgundy md:max-w-[475px] md:text-right ${editorial ? "max-md:font-[family-name:var(--font-work-sans)] max-md:text-[11px]/[1.5] max-md:tracking-[0.6px] max-md:text-[#626262] max-md:dark:text-[#bdbdb8]" : ""}`}>{heading.subtitle}</p>
+			<p className="text-xs/[18px] font-medium uppercase tracking-[2px] text-burgundy md:max-w-[475px] md:text-right">{heading.subtitle}</p>
 		) : (
-			<p
-				className={`mt-1 text-sm/5 font-semibold uppercase tracking-[0.1em] ${dark ? "text-gray" : "text-muted"} ${editorial ? `max-md:mt-[10px] max-md:font-[family-name:var(--font-work-sans)] max-md:text-[11px]/[1.5] max-md:font-medium max-md:tracking-[0.6px] ${dark ? "max-md:text-[#bdbdb8]" : "max-md:text-[#626262] max-md:dark:text-[#bdbdb8]"}` : ""}`}
-			>
-				{heading.subtitle}
-			</p>
+			<p className={`mt-1 text-sm/5 font-semibold uppercase tracking-[0.1em] ${dark ? "text-gray" : "text-muted"}`}>{heading.subtitle}</p>
 		)
 	) : null;
 	return (
-		<div className={split ? `flex min-w-0 flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-8 ${editorial ? "max-md:gap-[10px]" : ""}` : brief ? "flex min-w-0 flex-col items-start gap-3" : "min-w-0"}>
+		<div className={split ? "flex min-w-0 flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-8" : brief ? "flex min-w-0 flex-col items-start gap-3" : "min-w-0"}>
 			<div className={brief ? "flex min-w-0 flex-col items-start gap-3" : "min-w-0"}>
 				{heading.eyebrow ? (
 					<p
 						className={
 								brief
 									? "inline-block rounded-full px-3 py-1.5 text-[10px]/[14px] font-semibold uppercase tracking-[1.1px]"
-									: `mb-4 inline-block rounded px-3 py-1.5 text-xs/[15px] font-bold uppercase tracking-[2px] ${editorial ? "max-md:mb-6 max-md:bg-transparent! max-md:p-0 max-md:font-[family-name:var(--font-space-grotesk)] max-md:text-[10px]/[10px] max-md:tracking-[1px] max-md:text-(--eyebrow)! max-md:dark:text-[#ffee04]!" : ""}`
+									: "mb-4 inline-block rounded px-3 py-1.5 text-xs/[15px] font-bold uppercase tracking-[2px]"
 							}
-						style={{ backgroundColor: eyebrowColor, color: eyebrowText, "--eyebrow": eyebrowColor }}
+						style={{ backgroundColor: eyebrowColor, color: eyebrowText }}
 					>
 						{heading.eyebrow}
 					</p>
 				) : null}
-				{editorial ? <span aria-hidden="true" className="mb-[10px] block h-[3px] bg-[#c5111a] md:hidden max-md:dark:h-[5px] max-md:dark:w-10" /> : null}
 				{heading.text || heading.secondaryText ? (
 					<Tag
 						className={
 							brief
 								? "font-display text-[2rem]/9 font-bold uppercase tracking-[-1.2px] text-balance md:text-[40px]/12"
-								: `font-display text-[2rem]/8 font-black uppercase tracking-[-0.05em] text-balance md:text-5xl/[48px] ${editorial ? "max-md:text-[27px]/[1.05] max-md:tracking-[-1px] max-md:dark:font-[family-name:var(--font-space-grotesk)] max-md:dark:text-[32px]/[1.05] max-md:dark:font-bold max-md:dark:[&>span]:text-[#f8f8f7]!" : ""}`
+								: "font-display text-[2rem]/8 font-black uppercase tracking-[-0.05em] text-balance md:text-5xl/[48px]"
 						}
 					>
 						{heading.text ? <span style={{ color: colorVar(heading.color) ?? base }}>{heading.text}</span> : null}

@@ -34,18 +34,16 @@ function NoticeIcon({ icon }) {
 /** Banner under the featured news ("Tu voz cuenta..."): Figma "Secondary micro-banner", #F5F5F5, 1px #E5E5E5, radius 12. */
 function Notice({ notice }) {
 	return (
-		<div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-neutral-200 bg-neutral-100 p-4 max-md:flex-col max-md:items-start max-md:gap-3 max-md:rounded-none max-md:border-[#ddddda] max-md:bg-transparent max-md:p-5 max-md:dark:rounded-xl max-md:dark:border-[#383835]">
-			<div className="flex min-w-0 items-center gap-4 max-md:w-full">
-				<span className="max-md:hidden">
-					<NoticeIcon icon={notice.icon} />
-				</span>
-				<p className="text-sm/6 text-muted max-md:flex max-md:flex-col max-md:gap-3 max-md:font-[family-name:var(--font-work-sans)] max-md:text-sm/[1.5] max-md:text-[#626262] max-md:dark:text-[#bdbdb8]">
-					{notice.title ? <strong className="block font-bold text-ink max-md:text-[18px]/[1.17] max-md:text-[#171717] max-md:dark:text-[#f8f8f7]">{notice.title}</strong> : null}
-					<span className="font-medium max-md:font-normal">{notice.message}</span>
+		<div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-neutral-200 bg-neutral-100 p-4">
+			<div className="flex min-w-0 items-center gap-4">
+				<NoticeIcon icon={notice.icon} />
+				<p className="text-sm/6 text-muted">
+					{notice.title ? <strong className="block font-bold text-ink">{notice.title}</strong> : null}
+					<span className="font-medium">{notice.message}</span>
 				</p>
 			</div>
 			{notice.cta ? (
-				<SiteLink href={notice.cta.href} external={notice.cta.external} target={notice.cta.target ?? undefined} className={`${NOTICE_BUTTON} max-md:rounded-lg max-md:bg-[#c5111a] max-md:px-3 max-md:py-2 max-md:font-display max-md:text-sm/6 max-md:tracking-[-0.18px]`}>
+				<SiteLink href={notice.cta.href} external={notice.cta.external} target={notice.cta.target ?? undefined} className={NOTICE_BUTTON}>
 					{notice.cta.label}
 				</SiteLink>
 			) : null}
@@ -163,7 +161,7 @@ export default function List({ items: initialItems, nearby, notice, playback, ca
 		<>
 			{topics.length > 0 ? <Topics topics={topics} label={labels.topics} /> : null}
 			<div
-				className="grid gap-6 max-md:hidden lg:grid-cols-12 lg:gap-x-12"
+				className="grid gap-6 lg:grid-cols-12 lg:gap-x-12"
 				onMouseEnter={() => setPaused(true)}
 				onMouseLeave={() => setPaused(false)}
 				onFocus={() => setPaused(true)}
@@ -223,42 +221,6 @@ export default function List({ items: initialItems, nearby, notice, playback, ca
 					</figure>
 					{notice ? <Notice notice={notice} /> : null}
 				</div>
-			</div>
-			{/*
-			 * Mobile (Figma "Editorial móvil" > Noticias cerca de ti, 24px between pieces): the titles as a text list (Local update: 20px above
-			 * and below, 10px apart, 1px #DDDDDA line; headline Work Sans 700 20/130 %, excerpt 14/150 % and meta 11/150 %, #626262), then
-			 * the first news as a feature (350x270 photo, category Space Grotesk 700 10 red, excerpt 13/150 %, "Leer más" Work Sans 600 13
-			 * red) and the notice. The feature is not repeated in the list.
-			 */}
-			<div className="flex flex-col gap-6 font-[family-name:var(--font-work-sans)] md:hidden">
-				{items.length > 1 ? (
-					<ul>
-						{items.slice(1).map((item) => (
-							<li key={item.id} className="border-b border-[#ddddda] py-5 dark:border-[#383835]">
-								<SiteLink href={item.url} className="flex flex-col gap-2.5">
-									<h3 className="text-xl/[1.3] font-bold text-[#171717] dark:font-[family-name:var(--font-space-grotesk)] dark:text-[#f8f8f7]">{item.title}</h3>
-									{card.showExcerpt && item.excerpt ? <p className="line-clamp-3 text-sm/[1.5] text-[#626262] dark:text-[#bdbdb8]">{item.excerpt}</p> : null}
-									<CardMeta item={item} meta={card.meta} labels={labels} lang={lang} className="text-[11px]/[1.5] text-[#626262] dark:text-[#bdbdb8]" dot="bg-[#626262]" />
-								</SiteLink>
-							</li>
-						))}
-					</ul>
-				) : null}
-				<article className="flex flex-col gap-3 dark:order-first">
-					<SiteLink href={items[0].url} className="relative block aspect-[350/270] overflow-hidden bg-neutral-100 dark:aspect-square dark:rounded-xl">
-						<NewsImage image={items[0].image} sizes="100vw" />
-						{items[0].format === "reel" ? <PlayBadge label={labels.reel} /> : null}
-					</SiteLink>
-					{card.showCategory && items[0].kicker ? <p className="font-[family-name:var(--font-space-grotesk)] text-[10px]/[10px] font-bold uppercase text-[#c5111a] dark:text-[#ffee04]">{items[0].kicker}</p> : null}
-					<h3 className="text-xl/[1.3] font-bold text-[#171717] dark:font-[family-name:var(--font-space-grotesk)] dark:text-[#f8f8f7]">
-						<SiteLink href={items[0].url}>{items[0].title}</SiteLink>
-					</h3>
-					{card.showExcerpt && items[0].excerpt ? <p className="text-[13px]/[1.5] text-[#626262] dark:text-[#bdbdb8]">{items[0].excerpt}</p> : null}
-					<SiteLink href={items[0].url} className="text-[13px]/[13px] font-semibold text-[#c5111a] dark:text-[#ffee04]">
-						{labels.readMore}
-					</SiteLink>
-				</article>
-				{notice ? <Notice notice={notice} /> : null}
 			</div>
 		</>
 	);

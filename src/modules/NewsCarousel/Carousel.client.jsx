@@ -16,13 +16,13 @@ function Chevron({ direction }) {
  * Carousel of the `compact` and `cards` variants (Splide). `slidesPerView.desktop` columns from 1280px, 3 and 2 on the
  * way down, and `slidesPerView.mobile` (decimals show a piece of the next slide) under 768px. Gap 24px as in Figma.
  */
-export default function Carousel({ items, variant, slidesPerView, navigation, playback, labels, carouselLabels, card, lang, category = false, className = "" }) {
+export default function Carousel({ items, variant, slidesPerView, navigation, playback, labels, carouselLabels, card, lang, category = false }) {
 	const many = items.length > 1;
 	const mobileWidth = `${(100 / slidesPerView.mobile).toFixed(2)}%`;
 	return (
 		<Splide
 			hasTrack={false}
-			className={`news-splide ${className}`}
+			className="news-splide"
 			options={{
 				type: "slide",
 				perPage: slidesPerView.desktop,
