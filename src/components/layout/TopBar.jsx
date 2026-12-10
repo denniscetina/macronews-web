@@ -14,8 +14,8 @@ function Separator() {
 /** "USD/MXN: $19.82" (Figma: label Inter 500, rate semibold, both #A3A3A3). */
 function Rate({ code, value }) {
 	return (
-		<p className="text-gray max-md:text-[#bdbdb8] md:max-lg:hidden">
-			{code}: <span className="font-semibold max-md:font-normal">{pesos.format(value)}</span>
+		<p className="hidden text-gray lg:block">
+			{code}: <span className="font-semibold">{pesos.format(value)}</span>
 		</p>
 	);
 }
@@ -29,33 +29,24 @@ export default async function TopBar({ lang, menu, dictionary }) {
 	const [weather, rates] = await Promise.all([getWeather(), getExchangeRates()]);
 	const { layout } = dictionary;
 	return (
-		<div className="border-b border-[#1c1c1c] bg-black text-[11px]/4 font-medium uppercase tracking-[0.05em] text-white max-md:font-[family-name:var(--font-space-grotesk)] max-md:text-[10px]/[13px] max-md:font-normal max-md:tracking-normal">
-			{/* Mobile (Figma "Editorial móvil" > Utility bar): 12/20 padding, two rows with an 8px gap: weather | date, rates | secondary link.
-			    The groups use `display: contents` so the four pieces sit in one 2-column grid. */}
-			<div className="container-site flex h-8 items-center justify-between gap-6 max-md:grid max-md:h-auto max-md:grid-cols-2 max-md:gap-x-0 max-md:gap-y-2 max-md:px-5 max-md:py-3">
-				<div className="flex min-w-0 items-center gap-6 max-md:contents">
+		<div className="border-b border-[#1c1c1c] bg-black text-[11px]/4 font-medium uppercase tracking-[0.05em] text-white">
+			<div className="container-site flex h-8 items-center justify-between gap-6">
+				<div className="flex min-w-0 items-center gap-6">
 					{weather ? <LocalWeather initial={weather} conditions={layout.weather} label={layout.weatherLabel} yourLocation={layout.yourLocation} lang={lang} /> : null}
 					{weather && rates ? <Separator /> : null}
-					<div className="flex items-center gap-6 max-md:order-3 max-md:gap-1">
-						{rates?.usd ? <Rate code="USD/MXN" value={rates.usd} /> : null}
-						{rates?.usd && rates?.eur ? <Separator /> : null}
-						{rates?.usd && rates?.eur ? (
-							<span aria-hidden="true" className="text-[#bdbdb8] md:hidden">
-								·
-							</span>
-						) : null}
-						{rates?.eur ? <Rate code="EUR/MXN" value={rates.eur} /> : null}
-					</div>
+					{rates?.usd ? <Rate code="USD/MXN" value={rates.usd} /> : null}
+					{rates?.usd && rates?.eur ? <Separator /> : null}
+					{rates?.eur ? <Rate code="EUR/MXN" value={rates.eur} /> : null}
 				</div>
-				<div className="ml-auto flex items-center gap-6 max-md:contents">
-					<TodayDate lang={lang} className="max-md:order-2 max-md:justify-self-end max-md:text-[#bdbdb8]" />
+				<div className="ml-auto flex items-center gap-6">
+					<TodayDate lang={lang} className="hidden sm:block" />
 					<LanguageSwitcher lang={lang} label={layout.language} />
 					{menu.length > 0 ? (
-						<nav aria-label={layout.secondaryNav} className="max-md:order-4 max-md:justify-self-end">
+						<nav aria-label={layout.secondaryNav}>
 							<ul className="flex items-center gap-4">
 								{menu.map((item, index) => (
 									<li key={item.id ?? index}>
-										<SiteLink href={item.href} external={item.external} target={item.target ?? undefined} className="font-semibold text-accent hover:underline max-md:font-bold">
+										<SiteLink href={item.href} external={item.external} target={item.target ?? undefined} className="font-semibold text-accent hover:underline">
 											{item.label}
 										</SiteLink>
 									</li>

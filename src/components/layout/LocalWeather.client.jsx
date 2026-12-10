@@ -106,7 +106,7 @@ export default function LocalWeather({ initial, conditions, label, yourLocation,
 	}, [initial, yourLocation, lang]);
 	const { weather, ready } = state;
 	return (
-		<p className={`flex items-center gap-2 truncate text-[10px] sm:text-[11px] max-md:order-1 max-md:text-macro-white max-md:[&>svg]:hidden ${ready ? "" : "invisible"}`} aria-label={label} aria-hidden={!ready}>
+		<p className={`flex items-center gap-2 truncate text-[10px] sm:text-[11px] ${ready ? "" : "invisible"}`} aria-label={label} aria-hidden={!ready}>
 			<PinIcon />
 			{weather.label} · {weather.temperature}°C {conditions[weather.condition]}
 		</p>

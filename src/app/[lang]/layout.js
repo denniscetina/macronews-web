@@ -3,7 +3,6 @@ import { Inter, Montserrat, Space_Grotesk, Work_Sans } from "next/font/google";
 import "@/styles/globals.css";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
-import NavGrid from "@/components/layout/NavGrid";
 import TopBar from "@/components/layout/TopBar";
 import { getEnv, isProduction } from "@/config/env";
 import { isLocale, SITE_NAME } from "@/config/site";
@@ -78,7 +77,6 @@ export default async function RootLayout({ children, params }) {
 					regions={regionsMenu}
 					dictionary={dictionary}
 				/>
-				<NavGrid items={mainMenu} label={dictionary.layout.mainNav} />
 				<main id="main" className="flex-1">
 					{children}
 				</main>

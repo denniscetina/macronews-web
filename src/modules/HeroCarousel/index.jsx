@@ -8,8 +8,7 @@ const DEFAULTS = {
 	padding: {
 		// Figma hero section: 160px above (the overlay header lives in it), 32px below. See `.site-header` in globals.css.
 		desktop: { top: "10rem", right: "0", bottom: "2rem", left: "0" },
-		// Figma "Editorial móvil" > Lead story: 20px all around; the header is in the flow, not over the hero.
-		mobile: { top: "1.25rem", right: "0", bottom: "1.25rem", left: "0" },
+		mobile: { top: "7.75rem", right: "0", bottom: "2rem", left: "0" },
 	},
 };
 
@@ -20,12 +19,11 @@ function BackgroundImage({ image }) {
 	if (!desktop) {
 		return null;
 	}
-	// Under 768px the hero is white (Figma "Editorial móvil"): no background image.
 	return (
-		<div aria-hidden="true" className="absolute inset-0 max-md:hidden">
+		<>
 			{mobile ? <Image src={mobile.url} alt="" fill sizes="100vw" className="object-cover md:hidden" /> : null}
 			<Image src={desktop.url} alt="" fill sizes="100vw" className="hidden object-cover md:block" />
-		</div>
+		</>
 	);
 }
 
@@ -46,10 +44,10 @@ export default async function HeroCarousel({ data, lang }) {
 			backgroundColor={data.background.color}
 			theme={data.theme}
 			data-header-overlay=""
-			className={`relative overflow-hidden max-md:bg-white! max-md:text-macro-black max-md:dark:bg-[#090909]! max-md:dark:text-macro-white ${dark ? "bg-primary text-white" : "bg-white text-ink"}`}
+			className={`relative overflow-hidden ${dark ? "bg-primary text-white" : "bg-white text-ink"}`}
 		>
 			<BackgroundImage image={data.background.image} />
-			<div className="relative mx-auto w-full max-w-7xl px-5 sm:px-4 md:px-12">
+			<div className="relative mx-auto w-full max-w-7xl px-8 sm:px-4 md:px-12">
 				<Slides slides={data.slides} dark={dark} navigation={data.navigation} playback={data.playback} labels={modules.carousel} />
 			</div>
 		</SectionFrame>

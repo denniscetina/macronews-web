@@ -180,28 +180,6 @@ body {
 	}
 }
 
-/* Hero on mobile (Figma "Editorial móvil" > Paginación): no arrows, 10px round dots 6px apart under the button, left-aligned;
-   active #882002, the others #A3A3A3 at 20%. */
-@media (max-width: 47.999rem) {
-	.hero-splide .splide__arrows {
-		display: none;
-	}
-	:is(.hero-splide--dark, .hero-splide--light) .splide__pagination {
-		justify-content: flex-start;
-		gap: 6px;
-		margin: 20px 0 0;
-	}
-	:is(.hero-splide--dark, .hero-splide--light) .splide__pagination__page {
-		width: 10px;
-		height: 10px;
-		border-radius: 8px;
-		background: rgb(163 163 163 / 0.2);
-		&.is-active {
-			background: #882002;
-		}
-	}
-}
-
 /* NewsCarousel (Splide): the track keeps room for the card shadow; arrows sit on the edges, dots under the cards. */
 .news-splide .splide__track {
 	padding-block: 4px;
@@ -308,11 +286,6 @@ body {
 	@media (max-width: 63.999rem) {
 		height: 92px;
 	}
-	/* Figma "Editorial móvil" > Main header: 72px, 18/20 padding, always red and in the flow (the hero does not go under it). */
-	@media (max-width: 47.999rem) {
-		height: 72px;
-		padding: 18px 20px;
-	}
 }
 /*
  * Dark mode under 768px (Figma "Macronews · Revista nocturna móvil", 1268-22693): HIDDEN for now (see the `dark` variant at the top, it only
@@ -345,36 +318,31 @@ body {
 		opacity: 1;
 	}
 }
-/* From 768px the header floats (absolute) over the page: the page gets room under it. Under 768px it is in the flow. */
 body:not(:has([data-header-overlay])) main {
-	@media (min-width: 48rem) {
-		padding-top: 92px;
-	}
+	padding-top: 92px;
 	@media (min-width: 64rem) {
 		padding-top: 79px;
 	}
 }
-@media (min-width: 48rem) {
-	body:has([data-header-overlay]) .site-header:not([data-scrolled]) {
-		background: transparent;
-		& .site-nav-item {
-			font-weight: 500;
-			opacity: 1;
+body:has([data-header-overlay]) .site-header:not([data-scrolled]) {
+	background: transparent;
+	& .site-nav-item {
+		font-weight: 500;
+		opacity: 1;
+	}
+	@media (min-width: 64rem) {
+		& .site-header-bar {
+			height: 104px;
+			padding-top: 24px;
+			padding-bottom: 16px;
 		}
-		@media (min-width: 64rem) {
-			& .site-header-bar {
-				height: 104px;
-				padding-top: 24px;
-				padding-bottom: 16px;
-			}
-			& .site-logo img {
-				width: auto;
-				height: 64px;
-			}
-			& .site-logo span {
-				font-size: 3rem;
-				letter-spacing: -2.4px;
-			}
+		& .site-logo img {
+			width: auto;
+			height: 64px;
+		}
+		& .site-logo span {
+			font-size: 3rem;
+			letter-spacing: -2.4px;
 		}
 	}
 }
