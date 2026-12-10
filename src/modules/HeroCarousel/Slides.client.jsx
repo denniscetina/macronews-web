@@ -94,7 +94,7 @@ export default function Slides({ slides, dark, navigation, playback, labels }) {
 										</SiteLink>
 									) : null}
 								</div>
-								<div className="relative order-1 aspect-[326/226] overflow-hidden rounded-2xl shadow-2xl sm:aspect-[3/2] sm:rounded-xl md:order-2">
+								<div className="relative order-1 aspect-[358/226] overflow-hidden rounded-xl border border-white/10 shadow-2xl sm:aspect-[3/2] md:order-2">
 									<SlideImage image={slide.image} priority={index === 0} />
 								</div>
 							</article>
