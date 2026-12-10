@@ -7,8 +7,7 @@ import Categories from "./Categories.client";
 const DEFAULTS = {
 	padding: {
 		desktop: { top: "2rem", right: "0", bottom: "6rem", left: "0" },
-		// Figma "Editorial móvil" > Nuestra cobertura: 40px above and below, 20px at the sides, 24px between pieces.
-		mobile: { top: "2.5rem", right: "0", bottom: "2.5rem", left: "0" },
+		mobile: { top: "1.5rem", right: "0", bottom: "3rem", left: "0" },
 	},
 };
 
@@ -29,11 +28,11 @@ export default async function CategoriesBlock({ data, lang }) {
 			defaults={DEFAULTS}
 			backgroundColor={data.backgroundColor}
 			theme={data.theme}
-			className={`${dark ? "bg-ink text-white" : "bg-white text-ink"} max-md:dark:bg-[#090909]!`}
+			className={dark ? "bg-ink text-white" : "bg-white text-ink"}
 		>
-			<div className="mx-auto w-full max-w-[1280px] px-5 md:px-8">
-				<div className="mb-8 border-b border-neutral-200 pb-4 max-md:mb-6 max-md:border-b-0 max-md:pb-0">
-					<SectionHeading heading={data.heading} dark={dark} editorial />
+			<div className="mx-auto w-full max-w-[1280px] px-4 md:px-8">
+				<div className="mb-8 border-b border-neutral-200 pb-4">
+					<SectionHeading heading={data.heading} dark={dark} />
 				</div>
 				<Categories
 					categories={data.categories}

@@ -9,8 +9,8 @@ import Form from "./Form.client";
 const DEFAULTS = {
 	padding: {
 		desktop: { top: "3rem", right: "1.5rem", bottom: "5rem", left: "1.5rem" },
-		// Figma "Editorial móvil" > Newsletter: 16px above, 40px below, 20px at the sides.
-		mobile: { top: "1rem", right: "1.25rem", bottom: "2.5rem", left: "1.25rem" },
+		// Figma Home - Mobile > Newsletter: 16 above, 24 at the sides, 64 below.
+		mobile: { top: "1rem", right: "1.5rem", bottom: "4rem", left: "1.5rem" },
 	},
 };
 
@@ -51,10 +51,6 @@ const ICONS = {
  * the art is a 522x392 box bleeding 87px right and 23px below; the CMS file is exactly the part that stays visible, so it
  * goes at natural size); a blurred dark red circle (#7F0000 at 20%, 345px, 91px out right and 100px below) sits behind it. Sending needs the CMS `form.endpoint` and `form.list` (core phases II/III): until then
  * the form validates but does not send.
- * Mobile (Figma "Editorial móvil" > El macro brief, 350 wide): #171717 card with radius 4, 24px padding and 18px between pieces
- * (yellow eyebrow in Space Grotesk 700 10, title Montserrat 800 28/110 % with -0.7 px in #F8F8F7, text Work Sans 14/150 % #BDBDB8,
- * the 47px field #303030 and the 40px full width red button, the two micro texts Work Sans 11/150 % #BDBDB8 and the 302x226
- * picture at 85 %; in dark mode radius 16 and a yellow #FFEE04 button with #171717 text). The card is dark under 768px whatever the CMS theme says (the design draws it that way).
  * @param {{ data: ReturnType<typeof import("@/server/cms/mappers/sections").mapSections>[number]["data"], lang: string }} props
  */
 export default async function SubscriptionForm({ data, lang }) {
@@ -65,25 +61,23 @@ export default async function SubscriptionForm({ data, lang }) {
 	const imageMobile = data.background.image.mobile ?? data.background.image.desktop;
 	const text = dark ? "text-[#e2e2e4]" : "text-[#555552]";
 	return (
-		<SectionFrame spacing={data.spacing} defaults={DEFAULTS} theme={data.theme} className="bg-white max-md:dark:bg-[#090909]!">
+		<SectionFrame spacing={data.spacing} defaults={DEFAULTS} theme={data.theme} className="bg-white">
 			<div
-				className={`relative mx-auto flex max-w-[1232px] flex-col overflow-hidden rounded-3xl p-6 md:p-[72px] ${dark ? "bg-charcoal text-white" : "bg-surface text-ink"} max-md:gap-[18px] max-md:rounded max-md:bg-[#171717]! max-md:text-[#f8f8f7] max-md:dark:rounded-2xl`}
+				className={`relative mx-auto flex max-w-[1232px] flex-col overflow-hidden rounded-3xl p-6 max-md:pb-32 md:p-[72px] ${dark ? "bg-charcoal text-white" : "bg-surface text-ink"}`}
 				style={{ backgroundColor: colorVar(data.background.color) ?? undefined }}
 			>
-				<div className="relative z-[1] flex w-full max-w-[700px] flex-col gap-3 pt-[3px] max-md:gap-[18px] max-md:pt-0 md:w-[672px]">
-					<div className="max-md:[&_p]:m-0 max-md:[&_p]:bg-transparent! max-md:[&_p]:p-0 max-md:[&_p]:font-[family-name:var(--font-space-grotesk)] max-md:[&_p]:text-[10px]/[10px] max-md:[&_p]:font-bold max-md:[&_p]:tracking-normal max-md:[&_p]:text-[#ffee04]! max-md:[&_:is(h1,h2,h3,h4,h5,h6)]:text-[28px]/[1.1] max-md:[&_:is(h1,h2,h3,h4,h5,h6)]:font-extrabold max-md:[&_:is(h1,h2,h3,h4,h5,h6)]:tracking-[-0.7px] max-md:[&_:is(h1,h2,h3,h4,h5,h6)_span]:text-[#f8f8f7]!">
+				<div className="relative z-[1] flex w-full max-w-[700px] flex-col gap-3 pt-[3px] md:w-[672px]">
 					<SectionHeading heading={data.heading} dark={dark} variant="brief" eyebrowColor="var(--color-accent)" eyebrowText="var(--color-macro-black)" />
-					</div>
-					{data.description ? <p className={`text-base/6 ${text} max-md:font-[family-name:var(--font-work-sans)] max-md:text-sm/[1.5] max-md:text-[#bdbdb8]`}>{data.description}</p> : null}
+					{data.description ? <p className={`text-sm/[22px] md:text-base/6 ${text}`}>{data.description}</p> : null}
 					{data.form ? (
-						<div className="pt-5 max-md:pt-0">
+						<div className="pt-5">
 							<Form form={data.form} dark={dark} labels={modules.subscription} />
 						</div>
 					) : null}
 					{data.highlights.length > 0 ? (
-						<ul className="flex flex-col gap-3 pt-3 max-md:gap-[18px] max-md:pt-0 sm:flex-row sm:flex-wrap sm:gap-x-6">
+						<ul className="flex flex-col gap-3 pt-3 sm:flex-row sm:flex-wrap sm:gap-x-6">
 							{data.highlights.map((item, index) => (
-								<li key={`${index}-${item.text}`} className={`flex items-center gap-1 text-xs/4 tracking-[0.12px] ${text} max-md:font-[family-name:var(--font-work-sans)] max-md:text-[11px]/[1.5] max-md:tracking-normal max-md:text-[#bdbdb8]`}>
+								<li key={`${index}-${item.text}`} className={`flex items-center gap-1 text-xs/4 tracking-[0.12px] ${text}`}>
 									<svg
 										aria-hidden="true"
 										viewBox="0 0 24 24"
@@ -94,7 +88,7 @@ export default async function SubscriptionForm({ data, lang }) {
 										strokeWidth="2"
 										strokeLinecap="round"
 										strokeLinejoin="round"
-										className="shrink-0 text-primary max-md:hidden"
+										className="shrink-0 text-primary"
 									>
 										{ICONS[item.icon]}
 									</svg>
@@ -112,7 +106,7 @@ export default async function SubscriptionForm({ data, lang }) {
 						aria-hidden="true"
 						width={432}
 						height={369}
-						className="pointer-events-none h-[226px] w-full max-w-none object-cover opacity-85 md:hidden"
+						className="pointer-events-none absolute bottom-0 right-0 h-auto w-[196px] max-w-none opacity-85 md:hidden"
 					/>
 				) : null}
 				{image ? (

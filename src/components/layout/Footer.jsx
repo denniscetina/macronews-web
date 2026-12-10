@@ -4,8 +4,8 @@ import { colorVar } from "@/lib/design-tokens";
 import Logo from "./Logo";
 import SocialLinks from "./SocialLinks";
 
-const linkClass = "text-gray transition-colors hover:text-white max-md:font-[family-name:var(--font-work-sans)] max-md:text-[13px]/[1.4] max-md:text-[#bdbdb8] max-md:hover:text-[#f8f8f7]";
-const titleClass = "font-display text-xs/4 font-semibold uppercase tracking-[0.6px] text-white max-md:text-[11px]/[11px] max-md:text-[#f8f8f7]";
+const linkClass = "text-gray transition-colors hover:text-white";
+const titleClass = "font-display text-xs/4 font-semibold uppercase tracking-[0.6px] text-white";
 
 /** A footer column: title (from the CMS, hidden when empty) and a flat list of links, 10px apart (Figma). */
 function Column({ title, label, links }) {
@@ -13,9 +13,9 @@ function Column({ title, label, links }) {
 		return null;
 	}
 	return (
-		<nav aria-label={title || label} className="space-y-4 max-md:space-y-[18px]">
+		<nav aria-label={title || label} className="space-y-4">
 			{title ? <h2 className={titleClass}>{title}</h2> : null}
-			<ul className="space-y-2.5 text-xs/4 max-md:space-y-3.5">
+			<ul className="space-y-2.5 text-xs/4">
 				{links.map((link, index) => (
 					<li key={link.id ?? index}>
 						<SiteLink href={link.href} external={link.external} target={link.target ?? undefined} className={linkClass}>
@@ -50,11 +50,6 @@ function Background({ background }) {
  * copyright and legal links at the bottom. Everything comes from the CMS (MacroPress > Header y Footer, menus,
  * Contact List and Social Channels); what is empty is not rendered. The background image gets the Figma black
  * layer at 90% on top (the core spec says to show it untouched, the design darkens it: the design wins here).
- * Mobile (Figma "Editorial móvil" > Mobile footer, 390 wide): 40px above, 32px below, 20px at the sides and 32px between blocks,
- * in a single column: brand (logo and Work Sans 14/150 % #BDBDB8 text, 16px apart), the two menus side by side in 2 columns (24px
- * apart; Montserrat 600 11 title, Work Sans 13/140 % links, 18px under the title and 14px between links), contact (14px
- * between pieces; Work Sans 13/150 % text and the email in Montserrat 600 13, #F8F8F7) and the legal block (1px #383835
- * line, 24px, 18px between the copyright and the links, Work Sans 11 #BDBDB8).
  * @param {{ lang: string, site: any, name: string, menu: any[], secondaryMenu: any[], legalMenu: any[], dictionary: any }} props
  */
 export default function Footer({ lang, site, name, menu, secondaryMenu, legalMenu, dictionary }) {
@@ -72,32 +67,30 @@ export default function Footer({ lang, site, name, menu, secondaryMenu, legalMen
 		<footer className="relative isolate overflow-hidden border-t border-[#171717] bg-black text-gray" style={{ backgroundColor: colorVar(background.color) }}>
 			<Background background={background} />
 
-			<div className="container-site pb-12 pt-16 max-md:px-5! max-md:pb-8 max-md:pt-10">
-				<div className="grid gap-12 border-b border-[#171717] pb-12 max-md:flex max-md:flex-col max-md:gap-8 max-md:border-b-0 max-md:pb-0 sm:grid-cols-2 lg:grid-cols-4">
+			<div className="container-site pb-12 pt-16">
+				<div className="grid gap-12 border-b border-[#171717] pb-12 sm:grid-cols-2 lg:grid-cols-4">
 					<div className="space-y-4">
 						<Logo lang={lang} name={name} logo={brand?.logoLight} logoOnDark={brand?.logoDark} size="footer" />
-						{description ? <p className="max-w-[268px] text-xs/[19.5px] text-[#737373] max-md:max-w-none max-md:font-[family-name:var(--font-work-sans)] max-md:text-sm/[1.5] max-md:text-[#bdbdb8]">{description}</p> : null}
+						{description ? <p className="max-w-[268px] text-xs/[19.5px] text-[#737373]">{description}</p> : null}
 					</div>
 
-					<div className="max-md:grid max-md:grid-cols-2 max-md:gap-6 md:contents">
-						<Column title={footer?.columns.menu} label={layout.mainNav} links={menu} />
-						<Column title={footer?.columns.secondaryMenu} label={layout.secondaryNav} links={secondaryMenu} />
-					</div>
+					<Column title={footer?.columns.menu} label={layout.mainNav} links={menu} />
+					<Column title={footer?.columns.secondaryMenu} label={layout.secondaryNav} links={secondaryMenu} />
 
 					{hasContact ? (
-						<div className="space-y-4 max-md:space-y-3.5">
+						<div className="space-y-4">
 							<h2 className={titleClass}>{footer?.columns.contact || layout.contact}</h2>
-							<div className="space-y-2 text-xs/4 max-md:space-y-3.5 max-md:font-[family-name:var(--font-work-sans)] max-md:text-[13px]/[1.5] max-md:text-[#bdbdb8]">
+							<div className="space-y-2 text-xs/4">
 								{contacts.map((contact, index) =>
 									contact.href ? (
 										<p key={`${contact.value}-${index}`}>
 											{contact.name && contact.name !== contact.value ? <span className="mr-1 text-[#737373]">{contact.name}:</span> : null}
-											<SiteLink href={contact.href} external className="font-display font-semibold text-white hover:underline max-md:text-[13px]/[13px] max-md:text-[#f8f8f7]">
+											<SiteLink href={contact.href} external className="font-display font-semibold text-white hover:underline">
 												{contact.value}
 											</SiteLink>
 										</p>
 									) : (
-										<p key={`${contact.value}-${index}`} className="text-[#737373] max-md:text-[#bdbdb8]">
+										<p key={`${contact.value}-${index}`} className="text-[#737373]">
 											{contact.value}
 										</p>
 									),
@@ -108,7 +101,7 @@ export default function Footer({ lang, site, name, menu, secondaryMenu, legalMen
 					) : null}
 				</div>
 
-				<div className="flex flex-col items-start justify-between gap-4 pt-8 font-display text-[11px]/4 font-light text-[#bcbcbc] max-md:mt-8 max-md:gap-[18px] max-md:border-t max-md:border-[#383835] max-md:pt-6 max-md:font-[family-name:var(--font-work-sans)] max-md:font-normal max-md:leading-[1.5] max-md:text-[#bdbdb8] sm:flex-row sm:items-center">
+				<div className="flex flex-col items-start justify-between gap-4 pt-8 font-display text-[11px]/4 font-light text-[#bcbcbc] sm:flex-row sm:items-center">
 					<p>{copyright}</p>
 					{legalMenu.length > 0 ? (
 						<nav aria-label={layout.legalNav}>

@@ -52,7 +52,7 @@ export default function SectionHeading({ heading, dark = false, eyebrowColor = "
 					<Tag
 						className={
 							brief
-								? "font-display text-[2rem]/9 font-bold uppercase tracking-[-1.2px] text-balance md:text-[40px]/12"
+								? "font-display text-2xl/8 font-bold uppercase tracking-[-1.2px] text-balance md:text-[40px]/12"
 								: "font-display text-[2rem]/8 font-black uppercase tracking-[-0.05em] text-balance md:text-5xl/[48px]"
 						}
 					>

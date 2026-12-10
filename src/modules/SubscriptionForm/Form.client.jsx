@@ -35,7 +35,7 @@ export default function Form({ form, dark, labels }) {
 
 	return (
 		<form onSubmit={onSubmit} noValidate>
-			<div className="flex flex-col gap-3 max-md:gap-[18px] sm:flex-row">
+			<div className="flex flex-col gap-3 sm:flex-row">
 				<label htmlFor={`${id}-email`} className="sr-only">
 					{labels.emailLabel}
 				</label>
@@ -47,7 +47,7 @@ export default function Form({ form, dark, labels }) {
 					placeholder={form.emailPlaceholder}
 					aria-invalid={state.status === "error"}
 					aria-describedby={`${id}-status`}
-					className={`h-14 w-full min-w-0 rounded-xl sm:flex-1 px-4 text-sm tracking-[1px] outline-none focus-visible:ring-2 focus-visible:ring-accent max-md:h-auto max-md:rounded max-md:bg-[#303030]! max-md:px-3.5 max-md:py-4 max-md:font-[family-name:var(--font-work-sans)] max-md:text-[13px]/[15px] max-md:tracking-normal max-md:text-[#f8f8f7]! max-md:placeholder:text-[#bdbdb8] ${
+					className={`h-14 w-full min-w-0 rounded-xl sm:flex-1 px-4 text-sm tracking-[1px] outline-none focus-visible:ring-2 focus-visible:ring-accent ${
 						dark ? "bg-white/10 text-[#e2e2e4] placeholder:text-[#e2e2e4]/[0.33]" : "bg-black/5 text-ink placeholder:text-muted"
 					}`}
 				/>
@@ -57,10 +57,10 @@ export default function Form({ form, dark, labels }) {
 				<button
 					type="submit"
 					disabled={state.status === "sending"}
-					className="inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-primary px-8 font-display text-lg/6 font-semibold tracking-[-0.18px] text-white transition hover:opacity-90 max-md:h-10 max-md:w-full max-md:rounded-lg max-md:bg-[#c5111a] max-md:px-3 max-md:py-2 max-md:text-sm/6 max-md:font-medium max-md:text-[#f8f8f7] max-md:dark:bg-[#ffee04] max-md:dark:text-[#171717]"
+					className="inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-primary px-8 font-display text-lg/6 font-semibold tracking-[-0.18px] text-white transition hover:opacity-90"
 				>
 					{form.submitLabel || "Suscribirme"}
-					<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.5" className="max-md:hidden" strokeLinecap="round" strokeLinejoin="round">
+					<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
 						<path d="M5 12h14M12 5l7 7-7 7" />
 					</svg>
 				</button>
