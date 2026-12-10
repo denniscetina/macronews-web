@@ -103,43 +103,6 @@ function Topic({ topic, seen, onOpen, labels, dark }) {
 	);
 }
 
-/**
- * Mobile topic (Figma "Editorial móvil" > Topic, 107px wide, 7px between parts): 66px circle with a 2px ring (same
- * colors as the desktop one, no white gap), the name below (Space Grotesk 700 10/10, uppercase, #171717, centered) and
- * the badge under the name (Space Grotesk 700 9/9, uppercase, red). Dark ("Revista nocturna móvil"): 70px rounded square (radius 12,
- * ring #C5111A, #383835 once seen), name #F8F8F7 and badge #FFEE04.
- */
-function MobileTopic({ topic, seen, onOpen, labels }) {
-	// Figma ring: MacroRed #C5111A (the desktop one is #7F0000). Dark mode: #383835 once seen.
-	const ring = topic.sponsored ? RING.sponsored : seen ? RING.seen : "#c5111a";
-	const ringDark = topic.sponsored ? RING.sponsored : seen ? "#383835" : "#c5111a";
-	const fill = topic.customColor || colorVar(topic.color) || "var(--color-primary)";
-	const badge = topic.badge;
-	return (
-		<li className="flex justify-center">
-			<button
-				type="button"
-				aria-label={labels.open.replace("{name}", topic.name)}
-				aria-haspopup="dialog"
-				onClick={() => onOpen(topic)}
-				className="group flex w-[107px] cursor-pointer flex-col items-center gap-[7px] font-[family-name:var(--font-space-grotesk)] font-bold uppercase"
-			>
-				<span className="block size-[66px] shrink-0 overflow-hidden rounded-full border-2 border-(--ring) transition-transform duration-200 ease-out group-active:scale-[1.03] dark:size-[70px] dark:rounded-xl dark:border-(--ring-dark)" style={{ "--ring": ring, "--ring-dark": ringDark }}>
-					{topic.image ? (
-						<Image src={topic.image.url} alt="" width={66} height={66} className="size-full object-cover" />
-					) : (
-						<span className="flex size-full items-center justify-center text-xl/8 text-white" style={{ backgroundColor: fill }}>
-							{topic.initials}
-						</span>
-					)}
-				</span>
-				<span className="block w-full text-center text-[10px]/[10px] text-[#171717] dark:text-[#f8f8f7]">{topic.label}</span>
-				{badge ? <span className="block text-[9px]/[9px] text-[#c5111a] dark:text-[#ffee04]">{labels.badge[badge]}</span> : null}
-			</button>
-		</li>
-	);
-}
-
 /** Marks the root with `is-overflow` when the topics do not fit in one row (the arrow style hides the arrows otherwise). */
 function markOverflow(splide) {
 	const { list, track } = splide.Components.Elements;
@@ -167,14 +130,9 @@ export default function Row({ topics, navigation, labels, carouselLabels, dark }
 	};
 	return (
 		<>
-		<ul className="grid grid-cols-3 gap-[14px] md:hidden" aria-label={labels.list}>
-			{topics.map((topic) => (
-				<MobileTopic key={topic.id} topic={topic} seen={isSeen(topic)} onOpen={open} labels={labels} />
-			))}
-		</ul>
 		<Splide
 			hasTrack={false}
-			className="news-splide stories-splide max-md:hidden"
+			className="news-splide stories-splide"
 			onMounted={markOverflow}
 			onResized={markOverflow}
 			options={{

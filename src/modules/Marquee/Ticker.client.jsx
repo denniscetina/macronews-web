@@ -30,29 +30,19 @@ function isActive({ startAt, endAt }, now) {
 	return now >= start && now <= end;
 }
 
-/*
- * Mobile (Figma "Editorial móvil" > Breaking news, 390 wide, 20px padding, 12px gap): the text wraps (Work Sans 600
- * 14/21, #F8F8F7, uppercase) and the link goes below it as plain text (Space Grotesk 700 11/11, uppercase, "→").
- * The continuous marquee keeps a single line (`wrap` false).
- */
-function Item({ item, buttonClass, wrap = true }) {
+function Item({ item, buttonClass }) {
 	return (
-		<div className={`flex min-w-0 items-center justify-between gap-4 ${wrap ? "max-md:flex-col max-md:items-start max-md:justify-start max-md:gap-3" : ""}`}>
-			<p className={`text-sm/5 uppercase tracking-[0.35px] ${wrap ? "max-md:whitespace-normal max-md:font-[family-name:var(--font-work-sans)] max-md:text-sm/[21px] max-md:font-semibold max-md:tracking-normal md:truncate" : "truncate"}`}>{item.text}</p>
+		<div className="flex min-w-0 items-center justify-between gap-4">
+			<p className="truncate text-sm/5 uppercase tracking-[0.35px]">{item.text}</p>
 			{item.cta ? (
 				<SiteLink
 					href={item.cta.href}
 					external={item.cta.external}
 					target={item.cta.target ?? undefined}
-					className={`inline-flex shrink-0 items-center transition ${buttonClass} ${wrap ? "max-md:h-auto max-md:gap-1 max-md:bg-transparent! max-md:p-0 max-md:font-[family-name:var(--font-space-grotesk)] max-md:text-[11px]/[11px] max-md:tracking-normal" : ""}`}
+					className={`inline-flex shrink-0 items-center transition ${buttonClass}`}
 				>
 					{item.cta.label || "Ver noticia"}
-					{wrap ? (
-						<span aria-hidden="true" className="hidden text-sm/[11px] max-md:inline">
-							→
-						</span>
-					) : null}
-					<svg viewBox="0 0 24 24" aria-hidden="true" className={`size-3.5 fill-none stroke-current stroke-2 ${wrap ? "max-md:hidden" : ""}`}>
+					<svg viewBox="0 0 24 24" aria-hidden="true" className="size-3.5 fill-none stroke-current stroke-2">
 						<path d="m9 5 7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
 					</svg>
 				</SiteLink>
@@ -118,7 +108,7 @@ export default function Ticker({ items, schedule, animation, fontWeight, buttonV
 
 	if (continuous && !reducedMotion) {
 		return (
-			<div className={`flex min-h-[54px] items-center overflow-hidden ${WEIGHT[fontWeight]}`} {...hover}>
+			<div className={`flex min-h-12 md:min-h-[54px] items-center overflow-hidden ${WEIGHT[fontWeight]}`} {...hover}>
 				<div
 					ref={track}
 					className="flex w-max gap-12"
@@ -126,7 +116,7 @@ export default function Ticker({ items, schedule, animation, fontWeight, buttonV
 				>
 					{[...items, ...items].map((item, itemIndex) => (
 						<div key={itemIndex} aria-hidden={itemIndex >= items.length} className="shrink-0">
-							<Item item={item} buttonClass={buttonClass} wrap={false} />
+							<Item item={item} buttonClass={buttonClass} />
 						</div>
 					))}
 				</div>
@@ -136,7 +126,7 @@ export default function Ticker({ items, schedule, animation, fontWeight, buttonV
 
 	const stacked = continuous || reducedMotion ? [items[0]] : items;
 	return (
-		<div className={`container-site flex min-h-[54px] items-center overflow-hidden max-md:min-h-0 max-md:px-5 max-md:py-5 ${WEIGHT[fontWeight]}`} {...hover}>
+		<div className={`container-site flex min-h-12 md:min-h-[54px] items-center overflow-hidden ${WEIGHT[fontWeight]}`} {...hover}>
 			<div className="grid w-full">
 				{stacked.map((item, itemIndex) => {
 					const active = itemIndex === index;
