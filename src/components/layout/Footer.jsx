@@ -67,7 +67,7 @@ export default function Footer({ lang, site, name, menu, secondaryMenu, legalMen
 		<footer className="relative isolate overflow-hidden border-t border-[#171717] bg-black text-gray" style={{ backgroundColor: colorVar(background.color) }}>
 			<Background background={background} />
 
-			<div className="container-site pb-12 pt-16">
+			<div className="container-site pb-12 pt-16 max-sm:px-6 max-sm:pb-4 max-sm:pt-12">
 				<div className="grid gap-12 border-b border-[#171717] pb-12 sm:grid-cols-2 lg:grid-cols-4">
 					<div className="space-y-4">
 						<Logo lang={lang} name={name} logo={brand?.logoLight} logoOnDark={brand?.logoDark} size="footer" />
@@ -101,11 +101,12 @@ export default function Footer({ lang, site, name, menu, secondaryMenu, legalMen
 					) : null}
 				</div>
 
-				<div className="flex flex-col items-start justify-between gap-4 pt-8 font-display text-[11px]/4 font-light text-[#bcbcbc] sm:flex-row sm:items-center">
-					<p>{copyright}</p>
+				{/* Mobile (Figma Component: Footer > Legal bottom line): the links first, one at each side, then the copyright centered; Montserrat 300 14. */}
+				<div className="flex flex-col-reverse items-stretch justify-between gap-4 pt-6 font-display text-sm/6 font-light text-[#bcbcbc] sm:flex-row sm:items-center sm:pt-8 sm:text-[11px]/4">
+					<p className="max-sm:text-center">{copyright}</p>
 					{legalMenu.length > 0 ? (
 						<nav aria-label={layout.legalNav}>
-							<ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+							<ul className="flex flex-wrap items-center gap-x-6 gap-y-2 max-sm:justify-between max-sm:text-sm/4">
 								{legalMenu.map((item, index) => (
 									<li key={item.id ?? index}>
 										<SiteLink href={item.href} external={item.external} target={item.target ?? undefined} className="transition-colors hover:text-white">
