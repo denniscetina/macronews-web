@@ -106,9 +106,16 @@ export default function LocalWeather({ initial, conditions, label, yourLocation,
 	}, [initial, yourLocation, lang]);
 	const { weather, ready } = state;
 	return (
-		<p className={`flex items-center gap-2 truncate text-[10px] sm:text-[11px] ${ready ? "" : "invisible"}`} aria-label={label} aria-hidden={!ready}>
+		<p className={`flex min-w-0 items-center gap-2 text-[10px] sm:text-[11px] ${ready ? "" : "invisible"}`} aria-label={label} aria-hidden={!ready}>
 			<PinIcon />
-			{weather.label} · {weather.temperature}°C {conditions[weather.condition]}
+			{/* A long place name gets "…"; the temperature and condition always stay. */}
+			<span className="flex min-w-0 items-center">
+				<span className="min-w-0 truncate">{weather.label}</span>
+				<span className="shrink-0 whitespace-pre">
+					{" · "}
+					{weather.temperature}°C {conditions[weather.condition]}
+				</span>
+			</span>
 		</p>
 	);
 }
