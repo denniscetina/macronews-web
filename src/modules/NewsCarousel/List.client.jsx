@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { hasPlace, readSaved, subscribe } from "@/lib/browser-location";
 import SiteLink from "@/components/ui/SiteLink";
 import EmptyState from "@/components/ui/EmptyState";
@@ -79,6 +79,7 @@ export default function List({ items: initialItems, nearby, notice, playback, ca
 	const [status, setStatus] = useState(nearby ? "loading" : "ready");
 	const [active, setActive] = useState(0);
 	const [paused, setPaused] = useState(false);
+	const pointerType = useRef("mouse");
 	const [reducedMotion, setReducedMotion] = useState(false);
 
 	// The reader's place from their browser (saved by the top bar weather after they accept the prompt): the news follow it instead of
@@ -178,22 +179,45 @@ export default function List({ items: initialItems, nearby, notice, playback, ca
 							// (the active item draws its own red lines).
 							const grayTop = index > 0 && index - 1 !== active;
 							return (
-								<li key={item.id} className={index === 0 ? "-mt-[25px]" : ""}>
+								<li key={item.id} className={index === 0 ? "lg:-mt-[25px]" : ""}>
 									<SiteLink
 										href={item.url}
 										aria-current={isActive}
-										onMouseEnter={() => setActive(index)}
+										onPointerDown={(event) => {
+											pointerType.current = event.pointerType;
+										}}
+										onMouseEnter={() => {
+											// A tap also fires mouseenter: only a real mouse chooses by hover.
+											if (pointerType.current === "mouse") {
+												setActive(index);
+											}
+										}}
 										onFocus={() => setActive(index)}
-										onTouchStart={() => setActive(index)}
-										className={`block space-y-1.5 border-y border-l-4 pb-6 pt-6 transition-[color,background-color] duration-150 focus-visible:outline-none ${
+										onClick={(event) => {
+											// Mobile design: the first tap opens the item (photo, excerpt, "Leer más"); the next one reads it.
+											if (!isActive && window.matchMedia("(max-width: 1023px)").matches) {
+												event.preventDefault();
+												setActive(index);
+											}
+										}}
+										className={`block space-y-1.5 border-y border-l-4 pb-6 pt-6 transition-[color,background-color] duration-150 focus-visible:outline-none max-lg:space-y-2 max-lg:border-l-0 max-lg:pb-5 max-lg:pt-5 ${
 											isActive
-												? "rounded-r border-burgundy bg-surface/60 pl-4"
-												: `-ml-1 border-transparent ${grayTop ? "border-t-neutral-200" : ""}`
+												? "rounded-r border-burgundy bg-surface/60 pl-4 max-lg:rounded-none max-lg:bg-transparent max-lg:pl-0"
+												: `-ml-1 border-transparent max-lg:ml-0 ${grayTop ? "border-t-neutral-200" : ""}`
 										}`}
 									>
-										<h3 className={`min-h-14 text-lg/7 font-bold ${isActive ? "text-burgundy" : "text-[#171717]"}`}>{item.title}</h3>
-										{card.showExcerpt && item.excerpt ? <p className="line-clamp-2 text-sm/5 text-[#525252]">{item.excerpt}</p> : null}
+										{isActive ? (
+											<div className="relative mb-3 aspect-[340/200] overflow-hidden rounded-xl bg-neutral-100 lg:hidden">
+												<NewsImage image={item.image} sizes="100vw" />
+												{card.showCategory && item.kicker ? (
+													<span className="absolute left-3 top-3 rounded-full bg-burgundy px-[9px] py-1 text-[10px]/[14px] font-extrabold uppercase tracking-[0.45px] text-white">{item.kicker}</span>
+												) : null}
+											</div>
+										) : null}
+										<h3 className={`min-h-14 text-lg/7 font-bold max-lg:min-h-0 max-lg:text-base/6 ${isActive ? "text-burgundy max-lg:underline max-lg:underline-offset-2" : "text-[#171717]"}`}>{item.title}</h3>
+										{card.showExcerpt && item.excerpt ? <p className={`line-clamp-2 text-sm/5 text-[#525252] ${isActive ? "max-lg:line-clamp-4 max-lg:text-xs/[18px]" : "max-lg:hidden"}`}>{item.excerpt}</p> : null}
 										<CardMeta item={item} meta={card.meta} labels={labels} lang={lang} className={`text-xs/4 ${isActive ? "font-medium text-burgundy" : "text-muted"}`} dot={isActive ? "bg-burgundy" : "bg-muted"} />
+										{isActive ? <span className="mt-3 flex h-10 items-center justify-center rounded bg-primary text-sm/5 font-semibold text-white lg:hidden">{labels.readMore}</span> : null}
 									</SiteLink>
 								</li>
 							);
@@ -201,7 +225,7 @@ export default function List({ items: initialItems, nearby, notice, playback, ca
 					</ul>
 				</div>
 
-				<div className="space-y-6 lg:col-span-7" aria-live={playback.autoplay && !paused ? "off" : "polite"}>
+				<div className="hidden space-y-6 lg:col-span-7 lg:block" aria-live={playback.autoplay && !paused ? "off" : "polite"}>
 					<figure>
 						<SiteLink href={current.url} className="relative block aspect-[689/474] overflow-hidden rounded-2xl bg-neutral-100 shadow-[0_2px_4px_-2px_rgba(0,0,0,0.1),0_4px_6px_-1px_rgba(0,0,0,0.1)]">
 							<NewsImage key={current.id} image={current.image} sizes="(min-width: 1280px) 689px, 100vw" />

@@ -20,7 +20,7 @@ export default function Logo({ lang, name, logo, logoOnDark, size = "header", cl
 	if (full) {
 		return (
 			<Link href={localizePath(lang)} aria-label={name} className={`inline-flex items-center ${className}`}>
-				<CmsImage image={icon} alt={name} priority className={`w-auto ${size === "footer" ? "h-9" : "h-8 sm:h-10"}`} />
+				<CmsImage image={icon} alt={name} priority className={`w-auto ${size === "footer" ? "h-9" : "h-9 sm:h-10"}`} />
 			</Link>
 		);
 	}
@@ -34,10 +34,10 @@ export default function Logo({ lang, name, logo, logoOnDark, size = "header", cl
 					width={iconSize}
 					alt=""
 					priority
-					className={`size-8 object-contain sm:size-10 ${logoOnDark ? "" : "rounded-full bg-white p-0.5"}`}
+					className={`size-10 object-contain ${logoOnDark ? "" : "rounded-full bg-white p-0.5"}`}
 				/>
 			) : null}
-			<span className="font-brand text-2xl font-bold sm:text-[2rem] uppercase leading-none tracking-[-0.075em]">{name}</span>
+			<span className="font-brand text-[28px] font-bold uppercase leading-none tracking-[-2.4px] sm:text-[2rem] sm:tracking-[-0.075em]">{name}</span>
 		</Link>
 	);
 }

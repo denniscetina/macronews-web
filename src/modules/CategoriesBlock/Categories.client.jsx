@@ -112,7 +112,7 @@ export default function Categories({ categories, showNumbering, showPosts, viewA
 	const current = categories[active];
 
 	return (
-		<div className="grid gap-8 lg:grid-cols-[minmax(0,689.33fr)_minmax(0,478.67fr)] lg:gap-12">
+		<div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,689.33fr)_minmax(0,478.67fr)] lg:gap-12">
 			<ul aria-label={labels.list}>
 				{categories.map((category, index) => {
 					const isActive = index === active;

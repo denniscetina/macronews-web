@@ -14,7 +14,7 @@ export function NewsImage({ image, sizes, priority = false, className = "" }) {
 
 /**
  * `compact` card (Figma "Article - Story", 290x222.86): image with a black gradient, category tag top-left
- * (Darkred #820025, Inter 800 9/13.5) and the title over the bottom (Inter 700 14/20 white, 3 lines).
+ * (Darkred #820025, Inter 800 10/14 +0.45px, pill 75x22 on the mobile design) and the title over the bottom (Inter 700 14/20 white, 3 lines).
  * The tag color per category in the design is not in the CMS: every tag uses the Darkred one. It follows the CMS `card`:
  * the tag only when `showCategory`, and the metadata line (none by default; not in the design) under the title.
  * @param {{ item: any, card: { showCategory: boolean, meta: string[] }, labels: any, lang: string }} props
@@ -23,13 +23,13 @@ export function CompactCard({ item, card, labels, lang }) {
 	return (
 		<SiteLink
 			href={item.url}
-			className="group relative isolate block aspect-[290/222.86] overflow-hidden rounded-2xl border border-neutral-200 bg-charcoal shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
+			className="group relative isolate block aspect-[358/231] overflow-hidden rounded-2xl border md:aspect-[290/222.86] border-neutral-200 bg-charcoal shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
 		>
 			<NewsImage image={item.image} sizes="(min-width: 1280px) 290px, (min-width: 768px) 33vw, 80vw" className="transition duration-300 ease-out group-hover:scale-105" />
 			<div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
 			{item.format === "reel" ? <PlayBadge label={labels.reel} /> : null}
 			{card.showCategory && item.kicker ? (
-				<span className="absolute left-3 top-3 rounded-[2px] bg-burgundy px-2 py-0.5 text-[9px]/[13.5px] font-extrabold uppercase tracking-[0.45px] text-surface">
+				<span className="absolute left-3 top-3 rounded-full bg-burgundy px-[9px] py-1 text-[10px]/[14px] font-extrabold uppercase tracking-[0.45px] text-surface">
 					{item.kicker}
 				</span>
 			) : null}
