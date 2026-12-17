@@ -35,7 +35,7 @@ function Item({ item, buttonClass, speed }) {
 	const copy = useRef(null);
 	const [duration, setDuration] = useState(0);
 
-	// Mobile design: the text is longer than the bar, so it slides (loop at `speed` px/s). Desktop and reduced motion keep it still.
+	// Mobile design: the text runs edge to edge (the bar clips it, not the 16px padding) and, being longer than the bar, it slides (loop at `speed` px/s). Desktop and reduced motion keep it still.
 	useEffect(() => {
 		const query = window.matchMedia("(max-width: 767px)");
 		const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -63,7 +63,7 @@ function Item({ item, buttonClass, speed }) {
 	return (
 		<div className="flex min-w-0 items-center justify-between gap-4">
 			{/* Mobile design (Figma Marquee 390x48): the text alone, 13/20, underlined; the button is a desktop piece. */}
-			<p ref={box} className="min-w-0 overflow-hidden whitespace-nowrap text-[13px]/5 uppercase tracking-[0.35px] md:truncate md:text-sm/5">
+			<p ref={box} className="min-w-0 whitespace-nowrap text-[13px]/5 max-md:overflow-visible md:overflow-hidden uppercase tracking-[0.35px] md:truncate md:text-sm/5">
 				<span className="inline-flex w-max max-md:hover:[animation-play-state:paused]" style={duration ? { animation: `marquee-scroll ${duration}s linear infinite` } : undefined}>
 					<span ref={copy} className="pr-12 md:hidden">{text}</span>
 					{duration ? <span aria-hidden="true" className="pr-12 md:hidden">{text}</span> : null}
