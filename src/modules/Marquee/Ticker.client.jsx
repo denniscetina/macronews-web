@@ -30,21 +30,45 @@ function isActive({ startAt, endAt }, now) {
 	return now >= start && now <= end;
 }
 
-function Item({ item, buttonClass }) {
+function Item({ item, buttonClass, speed }) {
+	const box = useRef(null);
+	const copy = useRef(null);
+	const [duration, setDuration] = useState(0);
+
+	// Mobile design: the text is longer than the bar, so it slides (loop at `speed` px/s). Desktop and reduced motion keep it still.
+	useEffect(() => {
+		const query = window.matchMedia("(max-width: 767px)");
+		const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+		const measure = () => {
+			const over = box.current && copy.current ? copy.current.offsetWidth - box.current.clientWidth : 0;
+			setDuration(query.matches && !motion.matches && over > 0 ? (copy.current.offsetWidth + 48) / Math.max(speed, 20) : 0);
+		};
+		measure();
+		query.addEventListener("change", measure);
+		window.addEventListener("resize", measure);
+		return () => {
+			query.removeEventListener("change", measure);
+			window.removeEventListener("resize", measure);
+		};
+	}, [item.text, speed]);
+
+	const text = item.cta ? (
+		<SiteLink href={item.cta.href} external={item.cta.external} target={item.cta.target ?? undefined} className="underline underline-offset-2 md:hidden">
+			{item.text}
+		</SiteLink>
+	) : (
+		item.text
+	);
+
 	return (
 		<div className="flex min-w-0 items-center justify-between gap-4">
-			{/* Mobile design (Figma Marquee 390x48): the text alone, 13/20, underlined, cut at the edge; the button is a desktop piece. */}
-			<p className="min-w-0 truncate text-[13px]/5 uppercase tracking-[0.35px] max-md:text-clip md:text-sm/5">
-				{item.cta ? (
-					<>
-						<SiteLink href={item.cta.href} external={item.cta.external} target={item.cta.target ?? undefined} className="underline underline-offset-2 md:hidden">
-							{item.text}
-						</SiteLink>
-						<span className="max-md:hidden">{item.text}</span>
-					</>
-				) : (
-					item.text
-				)}
+			{/* Mobile design (Figma Marquee 390x48): the text alone, 13/20, underlined; the button is a desktop piece. */}
+			<p ref={box} className="min-w-0 overflow-hidden whitespace-nowrap text-[13px]/5 uppercase tracking-[0.35px] md:truncate md:text-sm/5">
+				<span className="inline-flex w-max max-md:hover:[animation-play-state:paused]" style={duration ? { animation: `marquee-scroll ${duration}s linear infinite` } : undefined}>
+					<span ref={copy} className="pr-12 md:hidden">{text}</span>
+					{duration ? <span aria-hidden="true" className="pr-12 md:hidden">{text}</span> : null}
+					<span className="max-md:hidden">{item.text}</span>
+				</span>
 			</p>
 			{item.cta ? (
 				<SiteLink
@@ -128,7 +152,7 @@ export default function Ticker({ items, schedule, animation, fontWeight, buttonV
 				>
 					{[...items, ...items].map((item, itemIndex) => (
 						<div key={itemIndex} aria-hidden={itemIndex >= items.length} className="shrink-0">
-							<Item item={item} buttonClass={buttonClass} />
+							<Item item={item} buttonClass={buttonClass} speed={animation.speed} />
 						</div>
 					))}
 				</div>
@@ -150,7 +174,7 @@ export default function Ticker({ items, schedule, animation, fontWeight, buttonV
 							inert={!active}
 							className={`col-start-1 row-start-1 transition duration-500 ${active ? "translate-x-0 translate-y-0 opacity-100" : `${hidden} pointer-events-none`}`}
 						>
-							<Item item={item} buttonClass={buttonClass} />
+							<Item item={item} buttonClass={buttonClass} speed={animation.speed} />
 						</div>
 					);
 				})}
