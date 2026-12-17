@@ -1,7 +1,7 @@
 "use client";
 
 import { Splide, SplideSlide, SplideTrack } from "@splidejs/react-splide";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import SiteLink from "@/components/ui/SiteLink";
 import { NewsImage } from "@/modules/NewsCarousel/Cards";
 
@@ -109,6 +109,7 @@ function Panel({ category, viewAllLabel, navigation, playback, labels, carouselL
  */
 export default function Categories({ categories, showNumbering, showPosts, viewAllLabel, navigation, playback, labels, carouselLabels }) {
 	const [active, setActive] = useState(0);
+	const pointerType = useRef("mouse");
 	const current = categories[active];
 
 	return (
@@ -122,11 +123,19 @@ export default function Categories({ categories, showNumbering, showPosts, viewA
 								href={category.url}
 								aria-current={isActive}
 								aria-label={labels.goTo.replace("{name}", category.name)}
-								onMouseEnter={() => setActive(index)}
+								onPointerDown={(event) => {
+									pointerType.current = event.pointerType;
+								}}
+								onMouseEnter={() => {
+									// A tap also fires mouseenter: only a real mouse chooses by hover.
+									if (pointerType.current === "mouse") {
+										setActive(index);
+									}
+								}}
 								onFocus={() => setActive(index)}
 								onClick={(event) => {
-									// First tap on a touch screen only chooses the category; the second one opens it.
-									if (!isActive && showPosts) {
+									// Desktop-size touch screens (tablets): the first tap only chooses the category, the second opens it. On mobile the card is not shown and a row is just a link.
+									if (!isActive && showPosts && window.matchMedia("(min-width: 1024px)").matches) {
 										event.preventDefault();
 										setActive(index);
 									}
@@ -145,7 +154,7 @@ export default function Categories({ categories, showNumbering, showPosts, viewA
 								>
 									{category.name}
 									{isActive && category.url ? (
-										<svg viewBox="0 0 24 24" aria-hidden="true" className="size-8 shrink-0 fill-none stroke-current stroke-[2.5] lg:size-10">
+										<svg viewBox="0 0 24 24" aria-hidden="true" className="size-8 shrink-0 fill-none stroke-current stroke-[2.5] max-lg:hidden lg:size-10">
 											<path d="M5 12h14m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
 										</svg>
 									) : null}
@@ -156,7 +165,7 @@ export default function Categories({ categories, showNumbering, showPosts, viewA
 				})}
 			</ul>
 			{showPosts ? (
-				<div className="self-center" aria-live="polite">
+				<div className="hidden self-center lg:block" aria-live="polite">
 					<Panel category={current} viewAllLabel={viewAllLabel} navigation={navigation} playback={playback} labels={labels} carouselLabels={carouselLabels} />
 				</div>
 			) : null}
