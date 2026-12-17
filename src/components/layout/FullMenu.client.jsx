@@ -87,7 +87,7 @@ export default function FullMenu({ sections, regions, labels }) {
 				aria-controls="full-menu"
 				aria-label={labels.open}
 				onClick={() => setOpenAt(pathname)}
-				className="size-8 cursor-pointer text-surface hover:text-white max-md:-m-2 max-md:box-content max-md:h-[18px] max-md:w-7 max-md:p-2"
+				className="size-8 cursor-pointer text-surface hover:text-white relative block max-md:h-[18px] max-md:w-7 max-md:after:absolute max-md:after:-inset-2 max-md:after:content-['']"
 			>
 				<svg viewBox="0 0 32 32" aria-hidden="true" className="size-8 fill-none stroke-current stroke-[2] max-md:hidden">
 					<path d="M3 9h26M11 16h18M3 23h26" strokeLinecap="round" />
