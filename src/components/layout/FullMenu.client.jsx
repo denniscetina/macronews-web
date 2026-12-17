@@ -66,10 +66,18 @@ export default function FullMenu({ sections, regions, labels }) {
 			}
 		};
 		document.addEventListener("keydown", onKeyDown);
+		// Mobile design (Figma "Home - Menu Open"): the black top bar stays above the panel, so show the top of the page while it is open.
+		const savedY = window.matchMedia("(max-width: 1023px)").matches ? window.scrollY : null;
+		if (savedY) {
+			window.scrollTo({ top: 0, behavior: "instant" });
+		}
 		document.body.style.overflow = "hidden";
 		return () => {
 			document.removeEventListener("keydown", onKeyDown);
 			document.body.style.overflow = "";
+			if (savedY) {
+				window.scrollTo({ top: savedY, behavior: "instant" });
+			}
 			button?.focus();
 		};
 	}, [open]);
@@ -105,8 +113,8 @@ export default function FullMenu({ sections, regions, labels }) {
 				role="dialog"
 				aria-modal="true"
 				aria-label={labels.nav}
-				hidden={!open}
-				className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#82001f] text-macro-white lg:bg-gradient-to-r lg:from-[#7a0021] lg:via-[#4a0014] lg:to-[#1a0008]"
+				inert={!open}
+				className={`fixed inset-x-0 bottom-0 top-0 z-50 flex flex-col overflow-y-auto bg-[#82001f] text-macro-white transition-[translate,visibility] duration-300 ease-out motion-reduce:transition-none max-lg:top-[33px] lg:bg-gradient-to-r lg:from-[#7a0021] lg:via-[#4a0014] lg:to-[#1a0008] ${open ? "visible translate-x-0" : "invisible translate-x-full"}`}
 			>
 				<div aria-hidden="true" className="pointer-events-none fixed inset-0 hidden lg:block">
 					{current.items.map((item, index) =>
@@ -122,7 +130,7 @@ export default function FullMenu({ sections, regions, labels }) {
 						) : null,
 					)}
 				</div>
-				<div className="container-site relative z-10 flex h-[79px] shrink-0 items-center justify-between gap-6 pt-2">
+				<div className="container-site relative z-10 flex h-[92px] shrink-0 items-center justify-between gap-6 max-lg:px-8 lg:h-[79px] lg:pt-2">
 					<div role="tablist" className="flex items-center gap-6 lg:ml-auto lg:mr-4">
 						{tabs.map((entry) => {
 							const active = entry.key === current.key;
@@ -149,7 +157,7 @@ export default function FullMenu({ sections, regions, labels }) {
 						</svg>
 					</button>
 				</div>
-				<nav aria-label={current.label} role="tabpanel" className="container-site relative z-10 flex-1 pb-12 pt-4 lg:pt-8">
+				<nav aria-label={current.label} role="tabpanel" className="container-site relative z-10 flex-1 pb-12 pt-0 max-lg:px-8 lg:pt-8">
 					<ul className="flex flex-col gap-2">
 						{current.items.map((item, index) => (
 							<li key={item.id ?? index}>
