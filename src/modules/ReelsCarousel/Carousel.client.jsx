@@ -81,12 +81,11 @@ function ReelCard({ item, onOpen, labels, newsLabels, lang }) {
 
 /**
  * Splide carousel of reel cards: `slidesPerView.desktop` columns from 1280px (4 in the design, 24px apart), 3 and 2 on
- * the way down, `slidesPerView.mobile` (decimals show a piece of the next card) under 768px.
+ * the way down, `slidesPerView.mobile` (not used: one whole card under 768px, as in Figma).
  */
 export default function Carousel({ items, slidesPerView, navigation, feed, settings, labels, newsLabels, carouselLabels, lang }) {
 	const [opened, setOpened] = useState(null);
 	const many = items.length > 1;
-	const mobileWidth = `${(100 / slidesPerView.mobile).toFixed(2)}%`;
 	return (
 		<Splide
 			hasTrack={false}
@@ -103,7 +102,7 @@ export default function Carousel({ items, slidesPerView, navigation, feed, setti
 				breakpoints: {
 					1279: { perPage: Math.min(3, slidesPerView.desktop) },
 					1023: { perPage: Math.min(2, slidesPerView.desktop) },
-					767: { perPage: 1, fixedWidth: mobileWidth, gap: "1rem" },
+					767: { perPage: 1, gap: "1rem" }, // Figma Home - Mobile: one whole card, no piece of the next one (the CMS `slidesPerView.mobile` decimals are not used)
 				},
 				i18n: {
 					prev: carouselLabels.previous,
