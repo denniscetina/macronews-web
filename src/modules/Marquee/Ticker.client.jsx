@@ -33,13 +33,25 @@ function isActive({ startAt, endAt }, now) {
 function Item({ item, buttonClass }) {
 	return (
 		<div className="flex min-w-0 items-center justify-between gap-4">
-			<p className="truncate text-sm/5 uppercase tracking-[0.35px]">{item.text}</p>
+			{/* Mobile design (Figma Marquee 390x48): the text alone, 13/20, underlined, cut at the edge; the button is a desktop piece. */}
+			<p className="min-w-0 truncate text-[13px]/5 uppercase tracking-[0.35px] max-md:text-clip md:text-sm/5">
+				{item.cta ? (
+					<>
+						<SiteLink href={item.cta.href} external={item.cta.external} target={item.cta.target ?? undefined} className="underline underline-offset-2 md:hidden">
+							{item.text}
+						</SiteLink>
+						<span className="max-md:hidden">{item.text}</span>
+					</>
+				) : (
+					item.text
+				)}
+			</p>
 			{item.cta ? (
 				<SiteLink
 					href={item.cta.href}
 					external={item.cta.external}
 					target={item.cta.target ?? undefined}
-					className={`inline-flex shrink-0 items-center transition ${buttonClass}`}
+					className={`inline-flex shrink-0 items-center transition max-md:hidden ${buttonClass}`}
 				>
 					{item.cta.label || "Ver noticia"}
 					<svg viewBox="0 0 24 24" aria-hidden="true" className="size-3.5 fill-none stroke-current stroke-2">
@@ -127,7 +139,7 @@ export default function Ticker({ items, schedule, animation, fontWeight, buttonV
 	const stacked = continuous || reducedMotion ? [items[0]] : items;
 	return (
 		<div className={`container-site flex min-h-12 md:min-h-[54px] items-center overflow-hidden ${WEIGHT[fontWeight]}`} {...hover}>
-			<div className="grid w-full">
+			<div className="grid w-full grid-cols-1">
 				{stacked.map((item, itemIndex) => {
 					const active = itemIndex === index;
 					const hidden = vertical ? "-translate-y-full opacity-0" : "-translate-x-6 opacity-0";
