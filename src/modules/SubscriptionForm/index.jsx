@@ -75,7 +75,7 @@ export default async function SubscriptionForm({ data, lang }) {
 						</div>
 					) : null}
 					{data.highlights.length > 0 ? (
-						<ul className="flex flex-col gap-3 pt-3 sm:flex-row sm:flex-wrap sm:gap-x-6">
+						<ul className="flex flex-col gap-3 pt-3 max-md:max-w-[190px] sm:flex-row sm:flex-wrap sm:gap-x-6">
 							{data.highlights.map((item, index) => (
 								<li key={`${index}-${item.text}`} className={`flex items-center gap-1 text-xs/4 tracking-[0.12px] ${text}`}>
 									<svg

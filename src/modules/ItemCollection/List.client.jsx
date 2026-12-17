@@ -60,7 +60,7 @@ export default function List({ items, showNumbering, imagePosition, accent, dark
 								</button>
 							</Tag>
 							{item.description ? (
-								<p className={`text-sm ${isActive ? "max-w-[703px] leading-[22px]" : "leading-5"} ${dark ? "text-white/70" : "text-[#555552]"}`}>{item.description}</p>
+								<p className={`line-clamp-2 text-sm md:line-clamp-none ${isActive ? "max-w-[703px] leading-[22px]" : "leading-5"} ${dark ? "text-white/70" : "text-[#555552]"}`}>{item.description}</p>
 							) : null}
 							{isActive && item.cta ? (
 								<SiteLink

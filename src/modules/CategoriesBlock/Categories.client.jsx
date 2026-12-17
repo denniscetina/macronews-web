@@ -131,10 +131,10 @@ export default function Categories({ categories, showNumbering, showPosts, viewA
 										setActive(index);
 									}
 								}}
-								className="group flex items-start gap-[22px] py-5"
+								className="group flex items-start gap-[18px] py-5 lg:gap-[22px]"
 							>
 								{showNumbering ? (
-									<span aria-hidden="true" className="mt-8 w-5 shrink-0 font-display text-sm/5 font-medium text-gray">
+									<span aria-hidden="true" className="mt-6 w-5 shrink-0 lg:mt-8 font-display text-sm/5 font-medium text-gray">
 										{String(index + 1).padStart(2, "0")}
 									</span>
 								) : null}
