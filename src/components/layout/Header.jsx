@@ -25,7 +25,7 @@ export default function Header({ lang, name, logo, logoOnDark, menu, regions, di
 						<DesktopMenu items={menu.slice(0, HEADER_ITEMS)} label={layout.mainNav} lang={lang} agoLabels={modules.news.ago} megaLabels={layout.mega} />
 						{/* Figma: 24px magnifier (also on mobile, next to the menu button), click -> "Búsqueda Inicial". The search page does not exist yet (README, Próximo). */}
 						<Link href={localizePath(lang, "/buscar")} aria-label={layout.search} className="text-surface hover:text-white">
-							<svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 fill-none stroke-current stroke-[1.5]">
+							<svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 fill-none stroke-current stroke-2 md:stroke-[1.5]">
 								<circle cx="11" cy="11" r="7" />
 								<path d="m20 20-4-4" strokeLinecap="round" />
 							</svg>

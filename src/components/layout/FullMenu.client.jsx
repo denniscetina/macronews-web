@@ -87,15 +87,15 @@ export default function FullMenu({ sections, regions, labels }) {
 				aria-controls="full-menu"
 				aria-label={labels.open}
 				onClick={() => setOpenAt(pathname)}
-				className="size-8 cursor-pointer text-surface hover:text-white max-md:-m-2 max-md:box-content max-md:h-4 max-md:w-6 max-md:p-2"
+				className="size-8 cursor-pointer text-surface hover:text-white max-md:-m-2 max-md:box-content max-md:h-[18px] max-md:w-7 max-md:p-2"
 			>
 				<svg viewBox="0 0 32 32" aria-hidden="true" className="size-8 fill-none stroke-current stroke-[2] max-md:hidden">
 					<path d="M3 9h26M11 16h18M3 23h26" strokeLinecap="round" />
 				</svg>
-				{/* Figma mobile "Menu": three 24x2 rules, 5px apart. */}
-				<span aria-hidden="true" className="hidden flex-col gap-[5px] max-md:flex">
-					<span className="h-0.5 w-6 bg-current" />
-					<span className="h-0.5 w-6 bg-current" />
+				{/* Figma Home - Mobile: three 2px lines aligned right, 28 / 20 / 24px wide, 8px apart. */}
+				<span aria-hidden="true" className="hidden flex-col items-end gap-1.5 max-md:flex">
+					<span className="h-0.5 w-7 bg-current" />
+					<span className="h-0.5 w-5 bg-current" />
 					<span className="h-0.5 w-6 bg-current" />
 				</span>
 			</button>

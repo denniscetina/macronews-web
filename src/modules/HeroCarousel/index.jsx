@@ -12,7 +12,7 @@ const DEFAULTS = {
 	},
 };
 
-/** Full-bleed background image (desktop and mobile variants; mobile falls back to desktop). */
+/** Full-bleed background image (desktop and mobile variants; mobile falls back to desktop). The CMS sends one landscape image for both: on a tall phone it is anchored to the left (Figma), where the light slash and the map are. */
 function BackgroundImage({ image }) {
 	const desktop = image.desktop;
 	const mobile = image.mobile ?? desktop;
@@ -21,7 +21,7 @@ function BackgroundImage({ image }) {
 	}
 	return (
 		<>
-			{mobile ? <Image src={mobile.url} alt="" fill sizes="100vw" className="object-cover md:hidden" /> : null}
+			{mobile ? <Image src={mobile.url} alt="" fill sizes="100vw" className="object-cover object-left md:hidden" /> : null}
 			<Image src={desktop.url} alt="" fill sizes="100vw" className="hidden object-cover md:block" />
 		</>
 	);
