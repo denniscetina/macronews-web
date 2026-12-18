@@ -79,9 +79,9 @@ export default function Slides({ slides, dark, navigation, playback, labels }) {
 											<span aria-hidden="true" className={`h-0.5 w-12 ${dark ? "bg-accent" : "bg-primary"}`} />
 										</div>
 									) : null}
-									<h2 className="font-display text-2xl/8 font-black uppercase tracking-[-1.25px] text-balance sm:text-4xl/9 md:text-[50px]/[50px]">{slide.title}</h2>
+									<h2 className="line-clamp-3 font-display text-2xl/8 font-black uppercase tracking-[-1.25px] text-balance sm:text-4xl/9 md:line-clamp-4 md:text-[50px]/[50px]">{slide.title}</h2>
 									{slide.description ? (
-										<p className={`mt-4 max-w-xl text-sm/5 sm:mt-6 sm:text-base/6 ${dark ? "text-[#e5e5e5]" : "text-muted"}`}>{slide.description}</p>
+										<p className={`mt-4 line-clamp-3 max-w-xl text-sm/5 sm:mt-6 sm:text-base/6 ${dark ? "text-[#e5e5e5]" : "text-muted"}`}>{slide.description}</p>
 									) : null}
 									{slide.cta ? (
 										<SiteLink
