@@ -155,6 +155,116 @@ Si el contenido sale en blanco entre el header y el footer, la página no tiene 
 El contrato de la API del CMS (`site`, `pages/:slug`, `blog`, `blog/:slug`) está confirmado contra `cms.macronews.mx`; ver `server/cms/endpoints.js`.
 Los contratos de cada sección están en `.docs/Components` de `macropress-core` (rama `dev`). La implementación de referencia está en la rama `reference-headless-next-js` (solo consulta).
 
+## Roadmap de lanzamiento
+
+Copia de `launch-roadmap.md` del core (`macropress-core`, rama `dev`, `.docs/Backlog/`), revisada el 2026-12-18. `[x]` = hecho (los de `[Diseño]` marcados así por el core, el resto según lo que hay en este repo). Las etiquetas indican quién lo resuelve. Los comentarios en cursiva son notas nuestras.
+
+**Flujo principal:** crear noticia, publicar, ver listados (Home, categoría, regiones y búsqueda), ver la noticia y ver publicidad. Crear y publicar ya funcionan; en publicidad el lanzamiento solo requiere QA.
+
+### v1.0 · Lanzamiento
+
+**Decisiones bloqueantes**
+
+- [ ] Macro Secciones: definir si serán páginas o categorías `[Cliente]`
+- [ ] Reels: definir si van en el listado de noticias (propuesta: solo reproducción, sin single post) `[Cliente]` `[Planeación]` _(el front ya hace solo reproducción con `PlayBadge`)_
+
+**Flujo 1-2 · Crear y publicar**
+
+- [ ] QA de punta a punta en producción: crear, publicar y ver la noticia revalidada `[Backend]` `[Frontend]`
+- [ ] Revalidación de páginas al cambiar su ruta (slug, página padre, despublicar o papelera) `[Backend]`
+
+**Flujo 3 · Listados**
+
+Navegación
+
+- [x] Truncar el menú principal del header a 6 ítems `[Frontend]`
+- [x] Diseño del menú completo (full height y full width) en desktop y mobile `[Diseño]`
+- [x] Implementar el menú completo adaptando el existente `[Frontend]`
+- [x] Botón de menú y menú mobile iguales a desktop `[Frontend]`
+- [x] Diseño del top header en mobile `[Diseño]`
+- [x] Implementar el top header en mobile `[Frontend]`
+
+Home
+
+- [x] Diseño del hero en mobile (HeroCarousel) `[Diseño]`
+- [x] Implementar el hero en mobile `[Frontend]`
+- [ ] Cards mobile de los listados de noticias `[Diseño]` `[Frontend]` _(hechas las de la Home y los carruseles; faltan las de los listados, sin diseño)_
+- [x] "Noticias cerca de ti" y "Nuestra cobertura" en mobile `[Diseño]` `[Frontend]`
+- [x] Macro Secciones: animación de apertura en cada ítem del acordeón `[Frontend]`
+- [ ] Macro Secciones: cambiar las imágenes `[Diseño]`
+
+Listados y carruseles
+
+- [x] Placeholders para listados y carruseles sin noticias `[Diseño]` `[Frontend]` _(`EmptyState` provisional, sin diseño)_
+- [x] Sidebar · Ubicaciones (`LocationsBlock`): todas las ubicaciones en un mismo nivel `[Backend]` `[Frontend]`
+
+Categorías
+
+- [ ] Setup de las páginas de Negocios y Economía, Ciencias, Salud y Tecnología `[Backend]`
+
+Regiones
+
+- [ ] Levantamiento y setup de las páginas de regiones `[Planeación]` `[Backend]`
+- [ ] Variante de Banner para la página de regiones `[Diseño]` `[Backend]` `[Frontend]`
+
+Búsqueda
+
+- [ ] Estructura ACF de la variante "Listado con búsqueda" de BlogListing `[Backend]`
+- [ ] Endpoint de búsqueda de noticias `[Backend]`
+- [ ] Diseño de la página de búsqueda `[Diseño]`
+- [ ] Componentes de la página de búsqueda reutilizando el listado de noticias `[Frontend]`
+
+**Flujo 4 · Página de noticia**
+
+- [x] Container del post con max-width de 760px en desktop `[Frontend]`
+- [x] Mostrar el autor en el template `[Frontend]`
+
+**Flujo 5 · Publicidad**
+
+- [ ] QA de anuncios en la noticia y en los listados con al menos una campaña real `[Backend]` `[Frontend]`
+
+**Requisitos para salir a público**
+
+- [ ] Aviso de privacidad: texto `[Cliente]` y página `[Backend]`
+- [ ] Términos y condiciones: texto `[Cliente]` y página `[Backend]`
+- [ ] Sitemap y robots.txt `[Backend]` `[Frontend]` _(`src/app/sitemap.js` y `robots.js` existen; falta verificarlos en producción)_
+- [ ] GA4 básico: cuenta con el correo de Grupo Macro y tag en el frontend `[Infraestructura]` `[Frontend]` _(falta el ID de medición)_
+- [ ] "Más leídos": ocultar el bloque o cambiarlo a "Últimas" hasta conectar GA4 `[Frontend]`
+- [ ] Ocultar en el lanzamiento el newsletter (`SubscriptionForm`) y el enlace "Nuestros ojos" del TopBar `[Backend]` `[Frontend]`
+
+**Infraestructura**
+
+- [ ] Cloudflare R2: almacenamiento y CDN listos antes del lanzamiento `[Infraestructura]`
+- [ ] Integrar los uploads de WordPress con R2 `[Backend]`
+- [ ] Decidir el hosting del frontend (Cloudflare Pages o Vercel y migrar después) `[Infraestructura]` `[Planeación]`
+
+**Corte de la migración** (plan de MacroPress Sync, §17)
+
+- [ ] Redirecciones de las URLs anteriores en Next.js con la exportación de "Redirecciones" (`redirect` → 301; `gone` → 410) `[Frontend]`
+- [ ] Rebuild completo del frontend al lanzar, después de desactivar MacroPress Sync `[Frontend]` `[Infraestructura]`
+- [ ] Crons después de la migración (quitar `action-scheduler`, cron genérico de WordPress, quitar el del WP antiguo) `[Infraestructura]` `[Backend]`
+
+### v1.1 · Post-lanzamiento inmediato
+
+- [ ] Página 404 `[Diseño]` `[Frontend]`
+- [ ] Banner de cookies `[Diseño]` `[Frontend]`
+- [ ] Distribución justa de publicidad (round-robin) `[Planeación]` `[Backend]` `[Frontend]` _(sube a v1.0 si hay contratos que exijan exposición equitativa; pendiente de confirmar con el cliente)_
+- [ ] Endpoint de "más noticias" más allá de las 200 del listado `[Backend]` `[Frontend]`
+- [ ] "Más leídos" conectado a GA4 `[Backend]`
+- [ ] Schemas para Google News y validación en Publisher Center `[Backend]` `[Planeación]`
+- [ ] Resumen en 30 segundos, fase manual (bullet points en `summary`) `[Backend]` `[Frontend]`
+- [ ] Single post de reels, si se decide que lo tienen `[Diseño]` `[Backend]` `[Frontend]`
+- [ ] Barra de avisos (Marquee): definir si se mueve y qué pasa con el botón `[Cliente]` `[Diseño]` `[Backend]` `[Frontend]` _(en el lanzamiento queda como está; la animación móvil ya está hecha)_
+
+### v1.2+ · Complementarios
+
+- [ ] Newsletter: herramienta (Mailchimp, Brevo o local), configuración e integración `[Cliente]` `[Backend]` `[Infraestructura]`
+- [ ] Newsletter: template del correo de bienvenida `[Diseño]`
+- [ ] Nuestros ojos: contenido, componentes y páginas `[Planeación]` `[Diseño]` `[Backend]` `[Frontend]`
+- [ ] Resumen en 30 segundos con IA `[Planeación]` `[Backend]`
+- [ ] Resumen del día: requerimientos, specs y planeación `[Planeación]` `[Cliente]`
+- [ ] Migración del frontend a Cloudflare Pages, si no se hizo antes del lanzamiento `[Infraestructura]` `[Frontend]`
+
 ## Changelog
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [SemVer](https://semver.org/lang/es/). Mientras la versión sea `0.x` el proyecto no es estable: cada `minor` agrega una capa funcional y cada `patch` corrige algo sin cambiar el comportamiento esperado.
