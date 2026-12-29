@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { hasPlace, readSaved, save } from "@/lib/browser-location";
+import { nearestMunicipality } from "@/lib/locations";
 
 function PinIcon() {
 	return (
@@ -46,7 +47,11 @@ export default function LocalWeather({ initial, conditions, label, yourLocation,
 					}
 				});
 		const byIp = () => request("");
-		const byPlace = (lat, lon) => request(`?${new URLSearchParams({ lat: String(lat), lon: String(lon), lang })}`);
+		// In a municipality of Quintana Roo the URL is the same for all its readers (the CDN answers it); elsewhere it carries the position.
+		const byPlace = (lat, lon) => {
+			const municipality = nearestMunicipality(lat, lon);
+			request(`?${new URLSearchParams(municipality ? { place: municipality.slug, lang } : { lat: String(lat), lon: String(lon), lang })}`);
+		};
 		/** Asks the browser for its position; saves it (or that the reader said no) and shows the weather there. */
 		const locate = ({ fallbackToIp }) =>
 			navigator.geolocation.getCurrentPosition(

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { nearestMunicipality } from "@/lib/locations";
+import { MUNICIPALITIES, nearestMunicipality } from "@/lib/locations";
 import { getWeather } from "@/server/services/widgets/weather";
 
 /** Headers of the reader's request that carry the location (Cloudflare first, then Vercel). */
@@ -44,6 +44,12 @@ const round = (value) => Math.round(value * 100) / 100;
  */
 export async function GET(request) {
 	const query = request.nextUrl.searchParams;
+	// `?place=<slug>`: a municipality of the table. The same URL for all its readers, so the CDN can answer it (15 min, as the data).
+	const municipality = MUNICIPALITIES.find((item) => item.slug === query.get("place"));
+	if (municipality) {
+		const weather = await getWeather({ label: municipality.name, latitude: municipality.latitude, longitude: municipality.longitude });
+		return NextResponse.json({ weather, located: Boolean(weather), source: "browser" }, { headers: { "Cache-Control": "public, s-maxage=900, stale-while-revalidate=1800" } });
+	}
 	const browserLatitude = query.has("lat") ? Number(query.get("lat")) : Number.NaN;
 	const browserLongitude = query.has("lon") ? Number(query.get("lon")) : Number.NaN;
 	if (validCoordinates(browserLatitude, browserLongitude)) {
