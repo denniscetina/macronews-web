@@ -16,6 +16,12 @@ function conditionOf(code) {
 }
 
 /**
+ * Coordinates of the request to Open-Meteo, rounded to 1 decimal (~11 km). The URL is the key of the Next fetch cache and every
+ * new key is an ISR write on Vercel, so a ~1 km grid (one key per street) multiplied the writes; the weather does not change within 11 km.
+ */
+const gridCell = (value) => Math.round(Number(value) * 10) / 10;
+
+/**
  * Current weather of a place (Open-Meteo); the configured city when none is given. Returns null when the service
  * fails, so the top bar just omits the widget.
  * @param {{ label: string, latitude: number, longitude: number, timezone?: string }} [place]
@@ -25,8 +31,8 @@ export async function getWeather(place = WEATHER) {
 	try {
 		const url = new URL("https://api.open-meteo.com/v1/forecast");
 		url.search = new URLSearchParams({
-			latitude: String(place.latitude),
-			longitude: String(place.longitude),
+			latitude: String(gridCell(place.latitude)),
+			longitude: String(gridCell(place.longitude)),
 			current: "temperature_2m,weather_code",
 			timezone: place.timezone ?? "auto",
 		}).toString();
