@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { nearestMunicipality } from "@/lib/locations";
+import { MUNICIPALITIES, nearestMunicipality } from "@/lib/locations";
 import { getNearbyNews } from "@/server/services/news-nearby";
 
 const CRITERIA = ["latest", "featured", "random"];
@@ -23,11 +23,15 @@ export async function GET(request) {
 		topicsLimit: Math.min(10, Math.max(1, Number(query.get("topicsLimit")) || 6)),
 		// The reader's browser position (`lat`, `lon`), when they gave it: the municipality of Quintana Roo it is in. Elsewhere, or
 		// without a position, the location comes from the IP as before.
-		place: query.has("lat") && query.has("lon") ? nearestMunicipality(Number(query.get("lat")), Number(query.get("lon"))) : null,
+		place: MUNICIPALITIES.find((municipality) => municipality.slug === query.get("place")) ?? (query.has("lat") && query.has("lon") ? nearestMunicipality(Number(query.get("lat")), Number(query.get("lon"))) : null),
 	};
+	// With `?place=<slug>` the URL is the same for every reader of that municipality, so the CDN can answer it; without it the answer
+	// depends on the reader's IP and stays private.
+	const shared = MUNICIPALITIES.some((municipality) => municipality.slug === query.get("place"));
+	const cacheControl = shared ? "public, s-maxage=300, stale-while-revalidate=600" : "private, no-store";
 	try {
 		const result = await getNearbyNews(params, request.headers);
-		return NextResponse.json(result ?? { location: null, items: [], topics: [] }, { headers: { "Cache-Control": "private, no-store" } });
+		return NextResponse.json(result ?? { location: null, items: [], topics: [] }, { headers: { "Cache-Control": cacheControl } });
 	} catch (error) {
 		console.error("[news-nearby] could not load the nearby news:", error.message);
 		return NextResponse.json({ location: null, items: [] }, { status: 502, headers: { "Cache-Control": "private, no-store" } });

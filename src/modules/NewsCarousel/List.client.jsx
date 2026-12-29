@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { hasPlace, readSaved, subscribe } from "@/lib/browser-location";
+import { nearestMunicipality } from "@/lib/locations";
 import SiteLink from "@/components/ui/SiteLink";
 import EmptyState from "@/components/ui/EmptyState";
 import PlayBadge from "@/components/ui/PlayBadge";
@@ -111,8 +112,14 @@ export default function List({ items: initialItems, nearby, notice, playback, ca
 			}
 			if (key) {
 				const [lat, lon] = key.split(",");
-				query.set("lat", lat);
-				query.set("lon", lon);
+				const municipality = nearestMunicipality(Number(lat), Number(lon));
+				if (municipality) {
+					// The same URL for every reader of the municipality: the CDN answers it.
+					query.set("place", municipality.slug);
+				} else {
+					query.set("lat", lat);
+					query.set("lon", lon);
+				}
 			}
 			fetch(`/api/news/nearby?${query}`, { signal: controller.signal })
 				.then((response) => (response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`))))

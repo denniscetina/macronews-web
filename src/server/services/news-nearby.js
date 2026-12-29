@@ -12,6 +12,14 @@ const VISITOR_HEADERS = {
 };
 
 /**
+ * Short memory of this server instance (not the Next data cache, whose every key is an ISR write on Vercel): readers of the same
+ * place and query share the CMS answer for a couple of minutes instead of each one calling the CMS.
+ */
+const RECENT_TTL_MS = 2 * 60 * 1000;
+const RECENT_MAX = 200;
+const recent = new Map();
+
+/**
  * News of the reader's location (`GET /news/nearby`). The CMS call leaves from the server and carries the
  * reader's location in its own headers, because a Cloudflare in front of the CMS would replace `cf-*` with ours.
  * Never cached: the answer depends on who asks. When the reader's browser gave its position, `params.place` is the municipality it is
@@ -44,6 +52,22 @@ export async function getNearbyNews(params, requestHeaders) {
 		}
 	}
 
+	const cacheKey = `${query}|${JSON.stringify(headers)}`;
+	const hit = recent.get(cacheKey);
+	if (hit && hit.expires > Date.now()) {
+		return hit.value;
+	}
+	const value = await load(query, headers);
+	if (value) {
+		if (recent.size >= RECENT_MAX) {
+			recent.delete(recent.keys().next().value);
+		}
+		recent.set(cacheKey, { value, expires: Date.now() + RECENT_TTL_MS });
+	}
+	return value;
+}
+
+async function load(query, headers) {
 	const raw = await cmsFetch(endpoints.newsNearby(query), { headers, noStore: true });
 	if (!raw) {
 		return null;
