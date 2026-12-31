@@ -222,11 +222,12 @@ Regiones
 
 Búsqueda
 
-- [ ] Estructura ACF de la variante "Listado con búsqueda" de BlogListing `[Backend]`
-- [ ] Endpoint de búsqueda de noticias `[Backend]`
+- [x] Estructura ACF de la variante "Listado con búsqueda" de BlogListing (pestaña "Búsqueda"; las noticias del listado son las destacadas) `[Backend]` _(core 0.20.0)_
+- [x] Endpoint de búsqueda de noticias (`GET /search`) con índice propio: sin acentos, cuerpo de Post Sections, ubicaciones y etiquetas `[Backend]` _(core 0.20.0)_
+- [ ] Llenar el índice en el CMS (`wp macropress search reindex`) y crear la página "Buscar" con slug `buscar` (el header ya enlaza a `/buscar`) `[Backend]`
 - [x] Diseño de la página de búsqueda (desktop) `[Diseño]`
 - [ ] Diseño mobile de la página de búsqueda `[Diseño]`
-- [ ] Componentes de la página de búsqueda reutilizando el listado de noticias `[Frontend]`
+- [ ] Página de búsqueda: en BlogListing con `layoutVariant: "search"`, pintar el buscador (`search`); con `?q=`, pedir los resultados a una ruta propia (`/api/search` → `search.feed.endpoint` con `search.feed.params` + `q` + filtros, la API key y caché compartida de ~5 min), filtros de `search.filters` (cada clave es su parámetro), "Cargar más" (revelar `pagination.initial`; con `pagination.hasMore`, pedir `params` de la respuesta + `page + 1`), mensaje obligatorio sin resultados y sin destacadas, `noindex` en `/buscar?q=` y evento `search` de GA4. El buscador del header envía `?q=`. Ver la spec de Búsqueda del core (`.docs/Features/Search/index.md`, "Guía para el frontend") `[Frontend]`
 
 **Flujo 4 · Página de noticia**
 
