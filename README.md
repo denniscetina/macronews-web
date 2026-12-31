@@ -157,7 +157,7 @@ Los contratos de cada sección están en `.docs/Components` de `macropress-core`
 
 ## Roadmap de lanzamiento
 
-Copia de `launch-roadmap.md` del core (`macropress-core`, rama `dev`, `.docs/Backlog/`), revisada el 2026-12-18. `[x]` = hecho (los de `[Diseño]` marcados así por el core, el resto según lo que hay en este repo). Las etiquetas indican quién lo resuelve. Los comentarios en cursiva son notas nuestras.
+Copia de `launch-roadmap.md` del core (`macropress-core`, rama `dev`, `.docs/Backlog/`), sincronizada el 2026-12-31. `[x]` = hecho (lo de `[Frontend]` según lo que hay en este repo; el resto según el core). Las etiquetas indican quién lo resuelve. Los comentarios en cursiva son notas nuestras.
 
 **Flujo principal:** crear noticia, publicar, ver listados (Home, categoría, regiones y búsqueda), ver la noticia y ver publicidad. Crear y publicar ya funcionan; en publicidad el lanzamiento solo requiere QA.
 
@@ -165,13 +165,19 @@ Copia de `launch-roadmap.md` del core (`macropress-core`, rama `dev`, `.docs/Bac
 
 **Decisiones bloqueantes**
 
-- [ ] Macro Secciones: definir si serán páginas o categorías `[Cliente]`
-- [ ] Reels: definir si van en el listado de noticias (propuesta: solo reproducción, sin single post) `[Cliente]` `[Planeación]` _(el front ya hace solo reproducción con `PlayBadge`)_
+- [x] Macro Secciones: definir si serán páginas o categorías. **Decisión:** son categorías y entran al flujo de listados `[Cliente]`
+- [x] Reels: definir si van en el listado de noticias. **Decisión:** no van en los listados de noticias; solo en los carruseles y en lugares explícitos que se definan después `[Cliente]` `[Planeación]` _(el front ya hace solo reproducción con `PlayBadge`)_
+- [x] Reels y postales: página propia. **Decisión:** por ahora tienen página propia y el frontend los distingue de las noticias por `format`; posiblemente después solo se vean en modales. No son contenido para SEO `[Cliente]` `[Planeación]`
+- [x] Aviso de privacidad y Términos y condiciones. **Decisión:** textos genéricos `[Cliente]`
+
+**Prioridad del bloque 2 (core):** Macro Secciones y legales → búsqueda → banners de regiones y variante Encabezado → tareas chicas → "Más leídos" con GA4 → resolución de rutas sin `/site` → revalidación por ciclo de vida → SEO. En infraestructura y frontend, también en este bloque: CDN de `media.macronews.mx`, hosting en Vercel, GA4 y rotación round-robin de anuncios.
 
 **Flujo 1-2 · Crear y publicar**
 
 - [ ] QA de punta a punta en producción: crear, publicar y ver la noticia revalidada `[Backend]` `[Frontend]`
 - [ ] Revalidación de páginas al cambiar su ruta (slug, página padre, despublicar o papelera) `[Backend]`
+- [ ] Revalidación por ciclo de vida de la noticia: revalidar solo las páginas o componentes donde aparece la noticia, con etiquetas de caché (`cacheTag` / `revalidateTag`). Requiere acordar el esquema de etiquetas con el core `[Backend]` `[Frontend]` `[Planeación]`
+- [ ] Resolución de rutas de noticias sin la tabla de `/site`: `/site` solo con páginas, categorías y ubicaciones; endpoint por ruta cacheado al generar la página; sitemap paginado. Detalle en el roadmap del core (Flujo 1-2); pendiente validar con nosotros `[Backend]` `[Frontend]` `[Planeación]`
 
 **Flujo 3 · Listados**
 
@@ -181,6 +187,7 @@ Navegación
 - [x] Diseño del menú completo (full height y full width) en desktop y mobile `[Diseño]`
 - [x] Implementar el menú completo adaptando el existente `[Frontend]`
 - [x] Botón de menú y menú mobile iguales a desktop `[Frontend]`
+- [ ] Submenús del menú principal en el header de desktop y en el menú mobile: en desktop se ven a medias, con errores de visualización, y en mobile no se muestran. La API ya los entrega anidados en el menú `[Frontend]`
 - [x] Diseño del top header en mobile `[Diseño]`
 - [x] Implementar el top header en mobile `[Frontend]`
 
@@ -191,69 +198,90 @@ Home
 - [ ] Cards mobile de los listados de noticias `[Diseño]` `[Frontend]` _(hechas las de la Home y los carruseles; faltan las de los listados, sin diseño)_
 - [x] "Noticias cerca de ti" y "Nuestra cobertura" en mobile `[Diseño]` `[Frontend]`
 - [x] Macro Secciones: animación de apertura en cada ítem del acordeón `[Frontend]`
-- [ ] Macro Secciones: cambiar las imágenes `[Diseño]`
+- [ ] Macro Secciones: cambiar las imágenes del acordeón `[Diseño]`
 
 Listados y carruseles
 
 - [x] Placeholders para listados y carruseles sin noticias `[Diseño]` `[Frontend]` _(`EmptyState` provisional, sin diseño)_
-- [x] Sidebar · Ubicaciones (`LocationsBlock`): todas las ubicaciones en un mismo nivel `[Backend]` `[Frontend]`
+- [x] Sidebar · Ubicaciones (`LocationsBlock`): todas las ubicaciones en un mismo nivel `[Frontend]` _(el mapper aplana el árbol del CMS; el core no cambia)_
+- [x] Reels y postales fuera de los componentes de noticias (BlogListing, NewsCarousel, HeroCarousel, Marquee, CategoriesBlock, Últimas, Más leídos), incluida la selección manual `[Backend]`
 
 Categorías
 
-- [ ] Setup de las páginas de Negocios y Economía, Ciencias, Salud y Tecnología `[Backend]`
+- [x] Setup de las páginas de Negocios y Economía, Ciencias, Salud y Tecnología `[Backend]`
+- [x] Macro Secciones: categorías y setup de su listado (copys y componentes) `[Backend]`
+- [ ] Macro Secciones: imágenes de fondo de los banners de cada sección (excepto Macro Red) `[Diseño]` `[Backend]`
 
 Regiones
 
-- [ ] Levantamiento y setup de las páginas de regiones `[Planeación]` `[Backend]`
-- [ ] Variante de Banner para la página de regiones `[Diseño]` `[Backend]` `[Frontend]`
+- [x] Levantamiento y setup de las páginas de regiones `[Planeación]` `[Backend]`
+- [ ] Banners de las páginas de regiones `[Diseño]` `[Backend]`
+- [x] Variante "Encabezado" del Banner en el CMS (`layoutVariant: "header"`), para las páginas de regiones y las informativas. "Portada" (`default`) sigue como default `[Backend]`
+- [ ] Diseño de la variante Encabezado del Banner `[Diseño]`
+- [ ] Variante Encabezado del Banner: leer `layoutVariant` en `mapBanner` (hoy fija `"default"`) y pintar `header` solo con eyebrow y título, siempre dentro del contenedor y sin alto mínimo (`height` llega `null`); `subtitle`, `description`, `cta` y `updatedAt` llegan `null`. Ver la spec de Banner del core (`.docs/Components/Banner/index.md`, "Variantes de diseño") `[Frontend]` _(hoy un `header` se pinta como Portada compacta con alto mínimo de 418px)_
 
 Búsqueda
 
 - [ ] Estructura ACF de la variante "Listado con búsqueda" de BlogListing `[Backend]`
 - [ ] Endpoint de búsqueda de noticias `[Backend]`
-- [ ] Diseño de la página de búsqueda `[Diseño]`
+- [x] Diseño de la página de búsqueda (desktop) `[Diseño]`
+- [ ] Diseño mobile de la página de búsqueda `[Diseño]`
 - [ ] Componentes de la página de búsqueda reutilizando el listado de noticias `[Frontend]`
 
 **Flujo 4 · Página de noticia**
 
 - [x] Container del post con max-width de 760px en desktop `[Frontend]`
 - [x] Mostrar el autor en el template `[Frontend]`
+- [ ] Resumen en 30 segundos, fase manual: bullet points en `summary` (viene de v1.1) `[Backend]` `[Frontend]`
+- [ ] Probar en QAS que el bloque `Embed` (`Embed.client.jsx`) pinte publicaciones y videos de Facebook e Instagram (casos E1–E3 de `qa-release.md` del core) `[Frontend]`
+
+**Reels y postales**
+
+- [x] Reel: campo opcional "Publicación en redes", expuesto como `social` `[Backend]`
+- [ ] Botón fijo "Ver en {red}" en el reel (página, modal y carrusel) cuando llegue `social`: `reel.social` en `GET /blog/{slug}` y `social` en los items de ReelsCarousel y `GET /reels`, con `{ provider, url }` y `provider` = `facebook`, `instagram`, `tiktok` o `youtube`; `null` si no hay enlace. Ver la spec de Reels del core `[Frontend]`
+- [x] Postales (Macro Red): formato "Postal" (`format: "postal"`, con `postal: { embed, caption }`), componente `PostcardsBlock` y `GET /postcards`. La página de la postal ya se ve con los bloques `Embed` y `RichText` `[Backend]`
+- [x] Categoría Macro Red y su página con la sección "Postales" `[Backend]`
+- [ ] Diseño de la galería de postales y de la página (o modal) de la postal `[Diseño]`
+- [ ] Sección `PostcardsBlock` (layout `gallery`): cuadrícula con `items` y "Ver más" con `feed` + `page` contra `GET /postcards`. Sin ella, la sección no se ve en Macro Red (un tipo desconocido se ignora). Ver la spec de PostcardsBlock del core `[Frontend]`
 
 **Flujo 5 · Publicidad**
 
 - [ ] QA de anuncios en la noticia y en los listados con al menos una campaña real `[Backend]` `[Frontend]`
+- [ ] Distribución justa de publicidad (round-robin), obligatoria para el lanzamiento: spec de anuncios actualizada (con 2 campañas se muestra una y después la otra; con N se muestran todas antes de reiniciar) `[Planeación]` `[Backend]`
+- [ ] Implementar la rotación round-robin en el navegador (`lib/ads/select.js`) `[Frontend]`
 
 **Requisitos para salir a público**
 
-- [ ] Aviso de privacidad: texto `[Cliente]` y página `[Backend]`
-- [ ] Términos y condiciones: texto `[Cliente]` y página `[Backend]`
-- [ ] Sitemap y robots.txt `[Backend]` `[Frontend]` _(`src/app/sitemap.js` y `robots.js` existen; falta verificarlos en producción)_
-- [ ] GA4 básico: cuenta con el correo de Grupo Macro y tag en el frontend `[Infraestructura]` `[Frontend]` _(falta el ID de medición)_
-- [ ] "Más leídos": ocultar el bloque o cambiarlo a "Últimas" hasta conectar GA4 `[Frontend]`
+- [x] Sección "Texto enriquecido" (`RichText`) en las páginas, para las páginas informativas `[Backend]`
+- [ ] Módulo `RichText` de las páginas (`modules/RichText`): limpiar el HTML con `cleanHtml`, como el bloque de las noticias (hoy se pinta tal cual) `[Frontend]`
+- [x] Aviso de privacidad y Términos y condiciones: páginas con texto genérico (Banner Encabezado y Texto enriquecido) `[Backend]`
+- [ ] Aviso de privacidad y Términos y condiciones: ajustar con los datos que faltan del cliente `[Cliente]` `[Backend]`
+- [ ] Sitemap y robots.txt; reels y postales fuera del sitemap y con `noindex` `[Backend]` `[Frontend]` _(`src/app/sitemap.js` y `robots.js` existen; falta verificarlos en producción)_
+- [ ] Página 404 (viene de v1.1) `[Diseño]` `[Frontend]`
+- [ ] Banner de cookies (viene de v1.1) `[Diseño]` `[Frontend]`
+- [ ] Schemas para Google News y validación en Publisher Center (viene de v1.1) `[Backend]` `[Planeación]`
+- [ ] GA4: cuenta con el correo de Grupo Macro, tag en el frontend y configuración (propiedad y acceso a la API de datos) para "Más leídos" `[Infraestructura]` `[Frontend]` _(falta el ID de medición)_
+- [ ] "Más leídos" conectado a GA4 (viene de v1.1) `[Backend]`
+- [ ] "Más leídos": solo si no queda conectado a GA4 a tiempo, ocultar el bloque o cambiarlo a "Últimas" `[Frontend]`
 - [ ] Ocultar en el lanzamiento el newsletter (`SubscriptionForm`) y el enlace "Nuestros ojos" del TopBar `[Backend]` `[Frontend]`
 
 **Infraestructura**
 
-- [ ] Cloudflare R2: almacenamiento y CDN listos antes del lanzamiento `[Infraestructura]`
-- [ ] Integrar los uploads de WordPress con R2 `[Backend]`
-- [ ] Decidir el hosting del frontend (Cloudflare Pages o Vercel y migrar después) `[Infraestructura]` `[Planeación]`
+- [x] Cloudflare R2: almacenamiento; la media se sirve desde `media.macronews.mx` `[Infraestructura]`
+- [ ] Cloudflare R2: configurar correctamente el CDN de `media.macronews.mx` `[Infraestructura]`
+- [x] Integrar los uploads de WordPress con R2 `[Backend]`
+- [ ] Hosting del frontend en Vercel. **Decisión (29/12/2026):** se lanza en Vercel; la migración a Cloudflare Pages queda en v1.2+ `[Infraestructura]` `[Frontend]`
 
 **Corte de la migración** (plan de MacroPress Sync, §17)
 
-- [ ] Redirecciones de las URLs anteriores en Next.js con la exportación de "Redirecciones" (`redirect` → 301; `gone` → 410) `[Frontend]`
+- [ ] Redirecciones de las URLs anteriores en Next.js con la exportación final de "Redirecciones" (`redirect` → 301; `gone` → 410) `[Frontend]`
 - [ ] Rebuild completo del frontend al lanzar, después de desactivar MacroPress Sync `[Frontend]` `[Infraestructura]`
 - [ ] Crons después de la migración (quitar `action-scheduler`, cron genérico de WordPress, quitar el del WP antiguo) `[Infraestructura]` `[Backend]`
 
 ### v1.1 · Post-lanzamiento inmediato
 
-- [ ] Página 404 `[Diseño]` `[Frontend]`
-- [ ] Banner de cookies `[Diseño]` `[Frontend]`
-- [ ] Distribución justa de publicidad (round-robin) `[Planeación]` `[Backend]` `[Frontend]` _(sube a v1.0 si hay contratos que exijan exposición equitativa; pendiente de confirmar con el cliente)_
 - [ ] Endpoint de "más noticias" más allá de las 200 del listado `[Backend]` `[Frontend]`
-- [ ] "Más leídos" conectado a GA4 `[Backend]`
-- [ ] Schemas para Google News y validación en Publisher Center `[Backend]` `[Planeación]`
-- [ ] Resumen en 30 segundos, fase manual (bullet points en `summary`) `[Backend]` `[Frontend]`
-- [ ] Single post de reels, si se decide que lo tienen `[Diseño]` `[Backend]` `[Frontend]`
+- [ ] Reels y postales solo en modales, si el frontend lo decide (hoy tienen página propia) `[Diseño]` `[Frontend]`
 - [ ] Barra de avisos (Marquee): definir si se mueve y qué pasa con el botón `[Cliente]` `[Diseño]` `[Backend]` `[Frontend]` _(en el lanzamiento queda como está; la animación móvil ya está hecha)_
 
 ### v1.2+ · Complementarios
